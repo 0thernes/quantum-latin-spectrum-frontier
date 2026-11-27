@@ -180,7 +180,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
     s.add(sec1, "comparator.json lists exactly 22 theorem_names", isinstance(theorems_list, list) and len(theorems_list) == 22, "gap", f"len={len(theorems_list)}", "lean/comparator.json")
     s.add(sec1, "comparator.json targets all prefixed with Palomar.thm_", bool(theorems_list) and all(isinstance(t, str) and t.startswith("Palomar.thm_") for t in theorems_list), "issue", "", "lean/comparator.json")
     s.add(sec1, "comparator.json targets match canonical 22 list", set(theorems_list) == {f"Palomar.{t}" for t in PALOMAR_22}, "conflict", "", "lean/comparator.json")
-    s.add(sec1, "comparator.json enables all 6 kernels & strict permitted_axioms", comp.get("permitted_axioms") == ["propext", "Classical.choice", "Quot.sound"] and all(comp.get(k) is True for k in ("enable_nanoda", "enable_lean4lean", "enable_leanchecker", "enable_lean_kernel", "enable_safe_verify")), "hole", str(comp.get("permitted_axioms")), "lean/comparator.json")
+    s.add(sec1, "comparator.json defines definition_names & strict permitted_axioms", set(comp.get("permitted_axioms", [])) == {"propext", "Classical.choice", "Quot.sound"} and comp.get("definition_names") == [], "hole", str(comp.get("permitted_axioms")), "lean/comparator.json")
 
     pc_txt = read_text("lean/PalomarChallenge.lean")
     ps_txt = read_text("lean/PalomarSolution.lean")

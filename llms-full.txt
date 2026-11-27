@@ -9,7 +9,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Agent Instructions (`AGENTS.md`)
 
-- **Project:** `quantum-latin-spectrum-frontier` (`0TH-2026-020`, Alexander Stephen Donahue, Independent Researcher, Spokane, WA, USA — always use `Independent Researcher, Spokane, WA, USA` as affiliation, never any corporate or LLC suffix).
+- **Project:** `quantum-latin-spectrum-frontier` (`0TH-2026-022`, Alexander Stephen Donahue, Independent Researcher, Spokane, WA, USA — always use `Independent Researcher, Spokane, WA, USA` as affiliation, never any corporate or LLC suffix).
 - **Lean 4.35.0 Trust Base (`lean/`):** Zero Mathlib, `module` system (`@[expose] public section`), zero `sorry`/`admit`/`native_decide`/custom axioms in production files (`PalomarChallenge.lean` is intentionally excluded from `defaultTargets`). Always run `lake build && lake build PalomarChallenge && lake env lean VerifyAxioms.lean && lake env leanchecker --fresh PalomarSolution` after edits, and keep `results/lean_axioms.txt` and `README.md` synchronized (`python scripts/check_readme_axioms.py`).
 - **Epistemic Discipline:** Keep exact proofs (`data/exact_witnesses.json`, `data/spectrum_closure_ledger.json`) strictly separate from floating-point evidence (`data/numerical_frontier.json`) and classical simulations (`stack/`, `eshkol/`).
 - **Build Standard Rules (R1–R8):** Never add git hooks, branch protection, commit signing, Dependabot/Renovate, PR templates, or Copilot/CodeRabbit files. Commit and push straight to `main`.
@@ -47,7 +47,7 @@ Every mathematical and computational claim in this repository is strictly classi
 
 Any single item below would falsify a corresponding headline claim:
 
-1. **Formal Kernel Failure (falsifies C1–C6, C8–C12):** Any of the six independent Lean 4.35.0 kernels (`lean`, `leanchecker`, `nanoda`, `lean4lean`, `safe_verify`, `comparator`) rejecting a target in `lean/comparator.json`, or `lean/VerifyAxioms.lean` reporting `sorryAx`, `Lean.ofReduceBool`, or any custom axiom outside `[propext, Classical.choice, Quot.sound]`.
+1. **Formal Kernel Failure (falsifies C1–C6, C8–C12):** Any of the six independent Lean 4.35.0 kernels (`lean`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) rejecting a target in `lean/comparator.json`, or `lean/VerifyAxioms.lean` reporting `sorryAx`, `Lean.ofReduceBool`, or any custom axiom outside `[propext, Classical.choice, Quot.sound]`.
 2. **Statement-Fidelity Drift (falsifies C1–C12):** Exhibiting a mismatch between any mathematical definition in `lean/QlsFrontier/Definitions.lean` (`IsQLS`, `IsISQLS`, `ExactScalarRing`, `PositiveDefiniteField`) and the standard complex quantum Latin square definition in Musto & Vicary (2016) / Zhang, Lv & Cao (2026) — e.g., an empty or vacuous domain (ruled out by `NonVacuity.lean`).
 3. **Exact Arithmetic Counterexample (falsifies C7, C12 for $n=16$):** Any nonzero inner product or ray collision in `data/exact_witnesses.json` or `data/spectrum_closure_ledger.json` when re-evaluated in exact rational/algebraic arithmetic via `reference/oracle.py` or an independent computer algebra system.
 4. **Classical Stack Residual Regression (falsifies C13):** Any Moonlab 3-qubit UEB residual exceeding $10^{-12}$, any QGTL $g_{tt}(t)$ discrepancy exceeding $10^{-7}$, or any divergence between `stack/qls_qrng.c` and the JS BigInt mixer stream.

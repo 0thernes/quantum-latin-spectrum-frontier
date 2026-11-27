@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "repo": "quantum-latin-spectrum-frontier",
   "cycle": 3,
-  "timestamp_utc": "2026-11-27T13:35:17.665879+00:00",
+  "timestamp_utc": "2026-11-27T13:45:53.476713+00:00",
   "total_checks": 1000,
   "passed": 1000,
   "failed": 0,
@@ -194,11 +194,11 @@
     {
       "id": "H0015",
       "section": "Lean 4.35.0 Formalization",
-      "title": "comparator.json enables all 6 kernels & strict permitted_axioms",
+      "title": "comparator.json defines definition_names & strict permitted_axioms",
       "status": "PASS",
       "taxonomy": null,
       "target": "lean/comparator.json",
-      "detail": "['propext', 'Classical.choice', 'Quot.sound']"
+      "detail": "['propext', 'Quot.sound', 'Classical.choice']"
     },
     {
       "id": "H0016",

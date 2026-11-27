@@ -25,10 +25,10 @@
     "Palomar.thm_mcisqls_19_int",
     "Palomar.thm_adversarial_boundary_checks"
   ],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
-  "enable_nanoda": true,
-  "enable_lean4lean": true,
-  "enable_leanchecker": true,
-  "enable_lean_kernel": true,
-  "enable_safe_verify": true
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

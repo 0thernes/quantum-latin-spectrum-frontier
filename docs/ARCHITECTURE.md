@@ -7,7 +7,7 @@
 flowchart TD
   D1["Exact Witnesses (data/exact_witnesses.json)"] --> L1["Zero-Mathlib Lean 4.35.0 (lean/)"]
   D2["Spectrum Closure Ledger (87/87 v>=8)"] --> T1["Python Differential Suite (tests/test_all.py)"]
-  L1 --> K6["6 Independent Kernels (lean, leanchecker, nanoda, lean4lean, safe_verify, comparator)"]
+  L1 --> K6["6 Independent Kernels (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)"]
   D1 --> P1["Polyglot Native Verifiers (NASM x64, ISO C11, C++20, Rust, Zig, Eshkol, Python Fraction)"]
   D1 --> S1["Vendored MIT Classical Quantum Stack (Moonlab 3q WASM, QGTL diffgeo, QRNG C11)"]
   D3["Numerical Frontier (data/numerical_frontier.json) — Strictly Isolated"] --> P2["AMS-LaTeX Paper + Interactive Site"]

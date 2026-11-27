@@ -27,7 +27,7 @@ def verify_mcisqls7_point(p: int, q: int) -> tuple[Fraction, Fraction, Fraction,
 
 
 def main() -> int:
-    print("Quantum Latin Spectrum Frontier (0TH-2026-020) — Zero-Dependency Quickstart Demo")
+    print("Quantum Latin Spectrum Frontier (0TH-2026-022) — Zero-Dependency Quickstart Demo")
     print("=" * 78)
 
     ew = json.loads((ROOT / "data" / "exact_witnesses.json").read_text(encoding="utf-8"))
