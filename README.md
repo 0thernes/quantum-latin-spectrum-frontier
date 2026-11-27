@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Quantum Latin Spectrum Frontier (`0TH-2026-022`)
+# Quantum Latin Spectrum Frontier (`0TH-2026-023`)
 
 [![CI](https://github.com/0thernes/quantum-latin-spectrum-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/quantum-latin-spectrum-frontier/actions/workflows/ci.yml)
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20(6%20kernels)-0072B2.svg)](lean/)

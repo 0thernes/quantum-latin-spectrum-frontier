@@ -5,7 +5,7 @@ description: "Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine po
 owner: "0thernes"
 year: "2026"
 version: "1.0.0"
-archive_id: "0TH-2026-022"
+archive_id: "0TH-2026-023"
 project_type: research
 stack: [lean4, rust, zig, c11, cpp20, asm, eshkol, python, latex, web]
 author:

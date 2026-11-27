@@ -3,7 +3,7 @@
 
 ## Offsite Archival Mirrors & Backups
 1. **Primary Git Remote:** `https://github.com/0thernes/quantum-latin-spectrum-frontier`
-2. **Master Research Archive Submodule:** Pinned to exact release commit `v1.0.0` in `https://github.com/0thernes/0thernes-research-archive` under archive ID `0TH-2026-022`.
+2. **Master Research Archive Submodule:** Pinned to exact release commit `v1.0.0` in `https://github.com/0thernes/0thernes-research-archive` under archive ID `0TH-2026-023`.
 3. **Software Heritage Long-Term Preservation:** Submitted via Save Code Now for permanent SWHID preservation.
 4. **Offline Git Bundle Backup:**
    ```bash

@@ -1,4 +1,4 @@
-# quantum-latin-spectrum-frontier (0TH-2026-022)
+# quantum-latin-spectrum-frontier (0TH-2026-023)
 
 > Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all orders v >= 8 (87/87 cases) and resolving MCISQLS(n) across all open congruence classes modulo 4.
 

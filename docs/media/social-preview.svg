@@ -3,7 +3,7 @@
   <rect width="1280" height="640" fill="#0F172A"/>
   <rect x="0" y="0" width="1280" height="10" fill="#0072B2"/>
   <rect x="0" y="630" width="1280" height="10" fill="#009E73"/>
-  <text x="80" y="105" font-size="22" font-family="system-ui, sans-serif" font-weight="700" fill="#56B4E9" letter-spacing="2">0TH-2026-022 · ZERO-MATHLIB LEAN 4.35.0 (6 KERNELS) · 11-ENGINE POLYGLOT AUDIT</text>
+  <text x="80" y="105" font-size="22" font-family="system-ui, sans-serif" font-weight="700" fill="#56B4E9" letter-spacing="2">0TH-2026-023 · ZERO-MATHLIB LEAN 4.35.0 (6 KERNELS) · 11-ENGINE POLYGLOT AUDIT</text>
   <text x="80" y="185" font-size="58" font-weight="bold" fill="#F8FAFC">Quantum Latin Spectrum Frontier</text>
   <text x="80" y="245" font-size="28" fill="#CBD5E1">Exact Closure of All QLS Cardinality Spectra for v ≥ 8 (87 / 87 Cases)</text>
   <text x="80" y="286" font-size="28" fill="#CBD5E1">and Resolution of MCISQLS(n) Across All Congruence Classes Mod 4</text>
