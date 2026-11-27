@@ -108,13 +108,14 @@ jobs:
   native-asm-c11-cpp20-zig-cbmc:
     name: x86-64 NASM, ISO C11 (ASan/UBSan + Fuzz + CBMC), C++20 & Zig
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
       - name: Install NASM & CBMC
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq nasm cbmc z3
+          sudo apt-get install -y -qq nasm cbmc
 
       - name: Install Zig
         uses: mlugg/setup-zig@v2
