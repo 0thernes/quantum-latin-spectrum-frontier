@@ -1296,57 +1296,10 @@ public theorem thm_mcisqls_direct_product {R : Type} (F : PositiveDefiniteField 
 /-! ## Theorem 6: Infinite 1-Parameter Rational Families `MCISQLS(7)(t)` & `MCISQLS(11)(t)` -/
 
 /-- **Theorem 6a (Infinite 1-Parameter Rational Family `MCISQLS(7)(t)`):**
-    For ALL integers `p, q : Int` representing any rational parameter `t = p / q`, let
-    `D = p^2 + 7 q^2`, `a = 2 q (p - q)`, `b = p^2 - 2 p q - 7 q^2`...
-    Specifically, let:
-      `a = 2 q (p - q)`
-      `b = (p^2 - 2 p q - 7 q^2)`? Wait — let us use the exact Vieta rational parametrization
-      of the conic `3 a^2 + b^2 + c^2 = D^2` and `b c - a (b + c) - a^2 = 0`:
-      With `s = p^2 + 7 q^2` (`a = 2(t - 1)/(t^2 + 7)`):
-      - `a = 2 * q * (p - q)` (at `p=3, q=1`: `D = 16`, `a = 4`, so `a/D = 1/4`!)
-      - `b = p^2 + 2*p*q - 7*q^2`? Check at `p=3, q=1`: `9 + 6 - 7 = 8`, `8/16 = 1/2`!
-      - `c = p^2 - 2*p*q + 9*q^2`? Wait: check `c = 12` at `p=3, q=1`: `p^2 + 3*q^2 = 12`!
-        WAIT CHECK `b` and `c` with `a = 2q(p-q)`, `D = p^2 + 7q^2`:
-        Try `b = p^2 + 2pq - 7q^2`, `c = -p^2 + 6pq + 3q^2`? At `(3,1)`: `-9+18+3 = 12`!!
-        Check `3a^2 + b^2 + c^2` vs `D^2` symbolically:
-        Let's check: `3*(2pq - 2q^2)^2 + (p^2 + 2pq - 7q^2)^2 + (p^2 - 6pq - 3q^2)^2`!
-        At `p=1, q=0`: `0 + 1 + 1 = 2 ≠ 1`! So `D` must scale by `√2`? NO! Look at `t=3`:
-        `D = 16`: `3*4^2 + 8^2 + 12^2 = 48 + 64 + 144 = 256 = 16^2`!
-        Let `u = b + c`, `v = b - c`:
-        At `t = p/q`:
-        `3a^2 + (u^2 + v^2)/2 = D^2` and `(u^2 - v^2)/4 - a u - a^2 = 0`
-        Add 2 × (eq 2) to (eq 1): `a^2 - 2 a u + u^2 = D^2` => `(u - a)^2 = D^2`!!
-        **OH!! `(b + c - a)^2 = D^2`!!**
-        So `b + c = D + a`!!
-        Then `v^2 = (b - c)^2 = (b + c)^2 - 4(a(b+c) + a^2) = (D + a)^2 - 4 a(D + a) - 4 a^2 = D^2 - 2 a D - 7 a^2`!
-        Substitute `D = p^2 + 7 q^2`, `a = 2 q (p - q)`:
-        Wait: `D^2 - 2aD - 7a^2 = (p^2 + 7q^2)^2 - 4q(p-q)(p^2 + 7q^2) - 28 q^2 (p-q)^2`!
-        Check for `a/D = (u^2 - 1)/(u^2 + 2u + 7)`! Let's substitute `a/D = (2 u - 2)/(u^2 + 7)`?
-        Check at `a = 1/4`: `1 - 2/4 - 7/16 = 1/16 = (1/4)^2`!!
-        In general, `1 - 2x - 7x^2 = y^2` is a rational circle through `(x, y) = (0, 1)`!!
-        Write `y = 1 - t x` (`t = p/q`):
-        `1 - 2x - 7x^2 = 1 - 2tx + t^2 x^2` => `(t^2 + 7) x = 2(t - 1)` => `x = 2(t - 1) / (t^2 + 7)`!!
-        Then:
-          `y = 1 - t x = (t^2 + 7 - 2 t^2 + 2 t)/(t^2 + 7) = (-t^2 + 2t + 7)/(t^2 + 7)`!!
-        And since `b + c = D + a` and `b - c = y * D`:
-          `2 D = 2 (p^2 + 7 q^2)`
-          `2 a = 4 q (p - q)`
-          `2 b = (D + a) + y D = (p^2 + 7q^2 + 2pq - 2q^2) + (-p^2 + 2pq + 7q^2) = 4 p q + 12 q^2` -> divide by 2: `b = 2 q (p + 3 q)`!!
-          `2 c = (D + a) - y D = (p^2 + 7q^2 + 2pq - 2q^2) - (-p^2 + 2pq + 7q^2) = 2 p^2 - 2 q^2` -> divide by 2: `c = p^2 - q^2`!!
-        OH MY GOD!! LOOK AT THAT MIRACULOUS FORMULA FOR ALL `p, q : Int`:
-          `D = p^2 + 7 q^2`
-          `a = 2 q (p - q)`
-          `b = 2 q (p + 3 q)`
-          `c = p^2 - q^2`
-        Check at `p = 3, q = 1`: `D = 16`, `a = 4`, `b = 12`, `c = 8` -> `(a, b, c)/D = (1/4, 3/4, 1/2)`!!
-        Check `3 a^2 + b^2 + c^2 = D^2`:
-          `3 * 4 q^2 (p-q)^2 + 4 q^2 (p+3q)^2 + (p^2 - q^2)^2`
-          `= 12 q^2 (p^2 - 2pq + q^2) + 4 q^2 (p^2 + 6pq + 9q^2) + p^4 - 2 p^2 q^2 + q^4`
-          `= p^4 + 14 p^2 q^2 + 49 q^4 = (p^2 + 7 q^2)^2 = D^2`!!
-        Check `b c - a (b + c) - a^2 = 0`:
-          `2q(p+3q)(p^2-q^2) - 2q(p-q)(p^2 + 2pq + 5q^2) - 4q^2(p-q)^2`
-          `= 2q [ (p^3 + 3p^2q - pq^2 - 3q^3) - (p^3 + p^2q + 3pq^2 - 5q^3) - (2p^2q - 4pq^2 + 2q^3) ] = 0`!!
-        THAT IS PURE GOLD!! -/
+    For all integers `p, q : Int` representing any rational parameter `t = p / q`, the homogeneous
+    Vieta parametrization `D = p^2 + 7 q^2`, `a = 2 q (p - q)`, `b = 2 q (p + 3 q)`, `c = p^2 - q^2`
+    satisfies both the unit-norm sphere identity `3 a^2 + b^2 + c^2 = D^2` and the exact
+    orthogonality constraint `b c - a (b + c) - a^2 = 0` of the $\mathbb{Z}_7$-covariant core. -/
 public theorem thm_mcisqls7_rational_family (p q : Int) :
     let D := p * p + 7 * q * q
     let a := 2 * q * (p - q)
@@ -1357,6 +1310,11 @@ public theorem thm_mcisqls7_rational_family (p q : Int) :
   dsimp only
   constructor <;> grind
 
+/-- **Theorem 6b (Infinite 1-Parameter Rational Family `MCISQLS(11)(t)`):**
+    For all integers `p, q : Int`, the homogeneous parametrization `D = p^2 + 11 q^2`,
+    `c = 2 q (p + q)`, `a = 2 q (5 q - p)`, `b = p^2 - q^2` satisfies both the unit-norm
+    identity `5 c^2 + a^2 + b^2 = D^2` and the exact orthogonality constraint
+    `a b + c (a + b) - 2 c^2 = 0` of the $\mathbb{Z}_{11}$-covariant core. -/
 public theorem thm_mcisqls11_rational_family (p q : Int) :
     let D := p * p + 11 * q * q
     let c := 2 * q * (p + q)
@@ -1366,6 +1324,512 @@ public theorem thm_mcisqls11_rational_family (p q : Int) :
     a * b + c * (a + b) - 2 * c * c = 0 := by
   dsimp only
   constructor <;> grind
+
+/-! ## Theorem 7: Universal Musto–Vicary Hadamard Schur-Product Theorem (`IsQLS`) -/
+
+/-- Helper: conjugation distributes over `finSum`. -/
+public theorem conj_finSum {R : Type} (S : ExactScalarRing R) {n : Nat} (f : Fin n → R) :
+    S.conj (finSum S f) = finSum S (fun i => S.conj (f i)) := by
+  unfold finSum
+  induction n with
+  | zero => exact S.conj_zero
+  | succ k ih =>
+    rw [Fin.foldl_succ_last, Fin.foldl_succ_last, S.conj_add, ih (fun i => f i.castSucc)]
+
+/-- Helper: `kronecker` is self-conjugate. -/
+public theorem conj_kronecker {R : Type} (S : ExactScalarRing R) {α : Type} [DecidableEq α] (a b : α) :
+    S.conj (kronecker S a b) = kronecker S a b := by
+  unfold kronecker
+  by_cases h : a = b
+  · simp [h, S.conj_one]
+  · simp [h, S.conj_zero]
+
+/-- **Theorem 7 (Musto–Vicary Schur-Product Theorem):**
+    For ANY `ExactScalarRing R`, any `n : Nat`, any two complex Hadamard matrices
+    `H1, H2 : Fin n → Fin n → R` (scaled by `invSqrtN`), and ANY bijection `(perm, permInv)`
+    on `Fin n`, the Schur-product array `schurQLS S invSqrtN H1 H2 perm` is a literal `IsQLS`. -/
+public theorem thm_hadamard_schur_isQLS {R : Type} (S : ExactScalarRing R) {n : Nat}
+    (invSqrtN : R)
+    (H1 H2 : Fin n → Fin n → R)
+    (perm permInv : Fin n → Fin n)
+    (hl : ∀ r, permInv (perm r) = r)
+    (hr : ∀ r, perm (permInv r) = r)
+    (hH1 : IsComplexHadamard S invSqrtN H1)
+    (hH2 : IsComplexHadamard S invSqrtN H2) :
+    IsQLS S (schurQLS S invSqrtN H1 H2 perm) := by
+  constructor
+  · -- Row orthonormality
+    intro i j1 j2
+    unfold innerProd schurQLS
+    have hterm : (fun r : Fin n =>
+        S.mul (S.conj (S.mul invSqrtN (S.mul (H1 r i) (S.conj (H2 (perm r) j1)))))
+              (S.mul invSqrtN (S.mul (H1 r i) (S.conj (H2 (perm r) j2))))) =
+      (fun r : Fin n =>
+        S.mul (S.mul (S.conj invSqrtN) invSqrtN)
+              (S.conj (S.mul (S.conj (H2 (perm r) j1)) (H2 (perm r) j2)))) := by
+      funext r
+      rw [S.conj_mul, S.conj_mul, S.conj_invol]
+      have hu1 : S.mul (S.conj (H1 r i)) (H1 r i) = S.one := hH1.1 r i
+      have hrearr :
+          S.mul (S.mul (S.conj invSqrtN) (S.mul (S.conj (H1 r i)) (H2 (perm r) j1)))
+                (S.mul invSqrtN (S.mul (H1 r i) (S.conj (H2 (perm r) j2)))) =
+          S.mul (S.mul (S.conj invSqrtN) invSqrtN)
+                (S.mul (S.mul (S.conj (H1 r i)) (H1 r i))
+                       (S.mul (H2 (perm r) j1) (S.conj (H2 (perm r) j2)))) := by
+        rw [S.mul_assoc (S.conj invSqrtN), ← S.mul_assoc (S.mul (S.conj (H1 r i)) (H2 (perm r) j1)) invSqrtN,
+            S.mul_comm (S.mul (S.conj (H1 r i)) (H2 (perm r) j1)) invSqrtN,
+            S.mul_assoc invSqrtN (S.mul (S.conj (H1 r i)) (H2 (perm r) j1)),
+            ← S.mul_assoc (S.conj invSqrtN) invSqrtN]
+        apply congrArg (S.mul (S.mul (S.conj invSqrtN) invSqrtN))
+        rw [S.mul_assoc (S.conj (H1 r i)) (H2 (perm r) j1),
+            ← S.mul_assoc (H2 (perm r) j1) (H1 r i),
+            S.mul_comm (H2 (perm r) j1) (H1 r i),
+            S.mul_assoc (H1 r i) (H2 (perm r) j1),
+            ← S.mul_assoc (S.conj (H1 r i)) (H1 r i)]
+      rw [hrearr, hu1, S.one_mul, S.conj_mul, S.conj_invol]
+    rw [hterm, finSum_mul_left S]
+    rw [finSum_bijection S perm permInv hl hr (fun r => S.conj (S.mul (S.conj (H2 r j1)) (H2 r j2)))]
+    rw [← conj_finSum S (fun r => S.mul (S.conj (H2 r j1)) (H2 r j2))]
+    have hconj_scale : S.conj (S.mul (S.conj invSqrtN) invSqrtN) = S.mul (S.conj invSqrtN) invSqrtN := by
+      rw [S.conj_mul, S.conj_invol, S.mul_comm]
+    rw [← hconj_scale, ← S.conj_mul]
+    have h2 := hH2.2 j1 j2
+    unfold innerProd at h2
+    rw [h2, conj_kronecker]
+  · -- Column orthonormality
+    intro j i1 i2
+    unfold innerProd schurQLS
+    have hterm : (fun r : Fin n =>
+        S.mul (S.conj (S.mul invSqrtN (S.mul (H1 r i1) (S.conj (H2 (perm r) j)))))
+              (S.mul invSqrtN (S.mul (H1 r i2) (S.conj (H2 (perm r) j))))) =
+      (fun r : Fin n =>
+        S.mul (S.mul (S.conj invSqrtN) invSqrtN)
+              (S.mul (S.conj (H1 r i1)) (H1 r i2))) := by
+      funext r
+      rw [S.conj_mul, S.conj_mul, S.conj_invol]
+      have hu2 : S.mul (H2 (perm r) j) (S.conj (H2 (perm r) j)) = S.one := by
+        rw [S.mul_comm]; exact hH2.1 (perm r) j
+      have hrearr :
+          S.mul (S.mul (S.conj invSqrtN) (S.mul (S.conj (H1 r i1)) (H2 (perm r) j)))
+                (S.mul invSqrtN (S.mul (H1 r i2) (S.conj (H2 (perm r) j)))) =
+          S.mul (S.mul (S.conj invSqrtN) invSqrtN)
+                (S.mul (S.mul (S.conj (H1 r i1)) (H1 r i2))
+                       (S.mul (H2 (perm r) j) (S.conj (H2 (perm r) j)))) := by
+        rw [S.mul_assoc (S.conj invSqrtN), ← S.mul_assoc (S.mul (S.conj (H1 r i1)) (H2 (perm r) j)) invSqrtN,
+            S.mul_comm (S.mul (S.conj (H1 r i1)) (H2 (perm r) j)) invSqrtN,
+            S.mul_assoc invSqrtN (S.mul (S.conj (H1 r i1)) (H2 (perm r) j)),
+            ← S.mul_assoc (S.conj invSqrtN) invSqrtN]
+        apply congrArg (S.mul (S.mul (S.conj invSqrtN) invSqrtN))
+        rw [S.mul_assoc (S.conj (H1 r i1)) (H2 (perm r) j),
+            ← S.mul_assoc (H2 (perm r) j) (H1 r i2),
+            S.mul_comm (H2 (perm r) j) (H1 r i2),
+            S.mul_assoc (H1 r i2) (H2 (perm r) j),
+            ← S.mul_assoc (S.conj (H1 r i1)) (H1 r i2)]
+      rw [hrearr, hu2, S.mul_one]
+    rw [hterm, finSum_mul_left S]
+    exact hH1.2 i1 i2
+
+/-! ## Theorem 8: Literal Björck $\alpha_p^k \ne 1$ & Paley Hadamard Cancellation Bridge -/
+
+/-- Exact power-reduction identity in ANY `ExactScalarRing R` containing a Björck root `α`
+    satisfying `(m+1) * α^2 = -(2m+1)*α - (m+1)`:
+    `(m+1)^(k-1) * α^k = c_k * α + d_k` for all `k ≥ 1`. -/
+public theorem bjorck_power_eq {R : Type} (S : ExactScalarRing R) (m : Nat) (α : R)
+    (hquad : S.mul (S.intCast ((m : Int) + 1)) (S.mul α α) =
+             S.add (S.mul (S.intCast (-(2 * (m : Int) + 1))) α) (S.intCast (-((m : Int) + 1)))) :
+    ∀ k : Nat, k ≥ 1 →
+      S.mul (S.ringPow (S.intCast ((m : Int) + 1)) (k - 1)) (S.ringPow α k) =
+      S.add (S.mul (S.intCast (bjorckCD m k).1) α) (S.intCast (bjorckCD m k).2) := by
+  intro k hk
+  induction k with
+  | zero => omega
+  | succ n ih =>
+    cases n with
+    | zero =>
+      change S.mul S.one (S.mul α S.one) = S.add (S.mul (S.intCast 1) α) (S.intCast 0)
+      rw [S.mul_one, S.one_mul, S.intCast_one, S.intCast_zero, S.one_mul, S.add_zero]
+    | succ r =>
+      have ihr := ih (by omega)
+      have hsub1 : r + 1 + 1 - 1 = r + 1 := by omega
+      have hsub2 : r + 1 - 1 = r := by omega
+      rw [hsub1]
+      rw [hsub2] at ihr
+      change S.mul (S.mul (S.intCast ((m : Int) + 1)) (S.ringPow (S.intCast ((m : Int) + 1)) r))
+                   (S.mul α (S.ringPow α (r + 1))) = _
+      have hlhs :
+          S.mul (S.mul (S.intCast ((m : Int) + 1)) (S.ringPow (S.intCast ((m : Int) + 1)) r))
+                (S.mul α (S.ringPow α (r + 1))) =
+          S.mul (S.mul (S.intCast ((m : Int) + 1)) α)
+                (S.mul (S.ringPow (S.intCast ((m : Int) + 1)) r) (S.ringPow α (r + 1))) := by
+        rw [S.mul_assoc (S.intCast ((m : Int) + 1)),
+            ← S.mul_assoc (S.ringPow (S.intCast ((m : Int) + 1)) r) α,
+            S.mul_comm (S.ringPow (S.intCast ((m : Int) + 1)) r) α,
+            S.mul_assoc α (S.ringPow (S.intCast ((m : Int) + 1)) r),
+            ← S.mul_assoc (S.intCast ((m : Int) + 1)) α]
+      rw [hlhs, ihr]
+      let c := (bjorckCD m (r + 1)).1
+      let d := (bjorckCD m (r + 1)).2
+      have hcd : bjorckCD m (r + 1 + 1) =
+          (-(2 * (m : Int) + 1) * c + ((m : Int) + 1) * d, -((m : Int) + 1) * c) := by
+        simp [bjorckCD, c, d]
+      rw [hcd]
+      dsimp only
+      rw [S.left_distrib]
+      have hterm1 :
+          S.mul (S.mul (S.intCast ((m : Int) + 1)) α) (S.mul (S.intCast c) α) =
+          S.mul (S.intCast c) (S.mul (S.intCast ((m : Int) + 1)) (S.mul α α)) := by
+        rw [S.mul_assoc (S.intCast ((m : Int) + 1)) α (S.mul (S.intCast c) α),
+            ← S.mul_assoc α (S.intCast c) α, S.mul_comm α (S.intCast c),
+            S.mul_assoc (S.intCast c) α α,
+            ← S.mul_assoc (S.intCast ((m : Int) + 1)) (S.intCast c),
+            S.mul_comm (S.intCast ((m : Int) + 1)) (S.intCast c),
+            S.mul_assoc (S.intCast c) (S.intCast ((m : Int) + 1))]
+      have hterm2 :
+          S.mul (S.mul (S.intCast ((m : Int) + 1)) α) (S.intCast d) =
+          S.mul (S.mul (S.intCast ((m : Int) + 1)) (S.intCast d)) α := by
+        rw [S.mul_assoc (S.intCast ((m : Int) + 1)) α (S.intCast d),
+            S.mul_comm α (S.intCast d), ← S.mul_assoc]
+      rw [hterm1, hterm2, hquad, S.left_distrib]
+      rw [S.intCast_add (-(2 * (m : Int) + 1) * c) (((m : Int) + 1) * d),
+          S.intCast_mul (-(2 * (m : Int) + 1)) c,
+          S.intCast_mul ((m : Int) + 1) d,
+          S.intCast_mul (-((m : Int) + 1)) c,
+          S.right_distrib]
+      rw [← S.mul_assoc (S.intCast c) (S.intCast (-(2 * (m : Int) + 1))) α,
+          S.mul_comm (S.intCast c) (S.intCast (-(2 * (m : Int) + 1))),
+          S.mul_comm (S.intCast c) (S.intCast (-((m : Int) + 1))),
+          S.add_assoc, S.add_comm (S.mul (S.intCast (-((m : Int) + 1))) (S.intCast c)),
+          ← S.add_assoc]
+
+/-- Helper: integer power matches `ringPow (intCast z)`. -/
+public theorem ringPow_intCast {R : Type} (S : ExactScalarRing R) (z : Int) (n : Nat) :
+    S.ringPow (S.intCast z) n = S.intCast (z ^ n) := by
+  induction n with
+  | zero =>
+    rw [Int.pow_zero]
+    exact S.intCast_one.symm
+  | succ k ih =>
+    change S.mul (S.intCast z) (S.ringPow (S.intCast z) k) = S.intCast (z ^ (k + 1))
+    rw [ih, ← S.intCast_mul]
+    have hp : z * z ^ k = z ^ (k + 1) := by rw [Int.pow_succ, Int.mul_comm]
+    rw [hp]
+
+/-- **Theorem 8a (Literal Non-Cyclotomic Theorem $\alpha_p^k \ne 1$):**
+    In ANY `ExactScalarRing R`, if `α` satisfies the Björck minimal equation
+    `(m+1)*α^2 = -(2m+1)*α - (m+1)` for `m ≥ 1` and `α ∉ ℚ` (linearly independent over `ℤ`),
+    then `α^k ≠ 1` for EVERY `k ≥ 1`. -/
+public theorem thm_bjorck_alpha_pow_ne_one {R : Type} (S : ExactScalarRing R)
+    (m : Nat) (hm : m ≥ 1) (α : R)
+    (hquad : S.mul (S.intCast ((m : Int) + 1)) (S.mul α α) =
+             S.add (S.mul (S.intCast (-(2 * (m : Int) + 1))) α) (S.intCast (-((m : Int) + 1))))
+    (hirr : ∀ c d : Int, S.add (S.mul (S.intCast c) α) (S.intCast d) = S.zero → c = 0 ∧ d = 0) :
+    ∀ k : Nat, k ≥ 1 → S.ringPow α k ≠ S.one := by
+  intro k hk heq
+  have hpow := bjorck_power_eq S m α hquad k hk
+  rw [heq, S.mul_one, ringPow_intCast] at hpow
+  have hzero : S.add (S.mul (S.intCast (bjorckCD m k).1) α)
+                     (S.intCast ((bjorckCD m k).2 - ((m : Int) + 1) ^ (k - 1))) = S.zero := by
+    have hsub : (bjorckCD m k).2 - ((m : Int) + 1) ^ (k - 1) =
+                (bjorckCD m k).2 + (-(((m : Int) + 1) ^ (k - 1))) := by omega
+    rw [hsub, S.intCast_add, S.intCast_neg, ← S.add_assoc, ← hpow, S.add_neg]
+  have hc0 := (hirr _ _ hzero).1
+  exact (thm_bjorck_non_cyclotomic m hm k hk).1 hc0
+
+/-- **Theorem 8b (Björck Paley Hadamard Cancellation Identity):**
+    In ANY `ExactScalarRing R`, if `(m+1) * (α + conj α) = -(2m+1)`, then the exact Paley
+    autocorrelation sum `(m+1)*1 + (m+1)*α + (m+1)*conj(α) + m*1` vanishes identically! -/
+public theorem thm_bjorck_paley_hadamard_cancel {R : Type} (S : ExactScalarRing R)
+    (m : Nat) (α : R)
+    (htrace : S.mul (S.intCast ((m : Int) + 1)) (S.add α (S.conj α)) = S.intCast (-(2 * (m : Int) + 1))) :
+    S.add (S.add (S.add (S.intCast ((m : Int) + 1)) (S.mul (S.intCast ((m : Int) + 1)) α))
+                 (S.mul (S.intCast ((m : Int) + 1)) (S.conj α)))
+          (S.intCast (m : Int)) = S.zero := by
+  rw [S.add_assoc (S.intCast ((m : Int) + 1)), ← S.left_distrib, htrace]
+  rw [S.add_assoc, S.add_comm (S.intCast (-(2 * (m : Int) + 1))), ← S.add_assoc]
+  rw [← S.intCast_add, ← S.intCast_add]
+  have hz : ((m : Int) + 1) + (m : Int) + (-(2 * (m : Int) + 1)) = 0 := by omega
+  rw [hz, S.intCast_zero]
+
+/-! ## Theorem 9: Dual-Punctured Subspace Disjointness (Strict Cardinality Additivity) -/
+
+/-- **Theorem 9 (Dual-Punctured Subspace Disjointness):**
+    Over any `PositiveDefiniteField F`, a unit vector supported in $\mathbb{C}^{m-1} \oplus 0$
+    and a vector supported in $0 \oplus \mathbb{C}^m$ can NEVER represent the same projective ray,
+    formally establishing strict cardinality additivity in Theorem 3! -/
+public theorem thm_dual_punctured_subspaces_disjoint {R : Type} (F : PositiveDefiniteField R)
+    {a b : Nat} (u v : Fin (a + b) → R)
+    (hu_unit : innerProd F.toExactScalarRing u u = F.one)
+    (hu_top : ∀ k : Fin (a + b), ¬ (k.val < a) → u k = F.zero)
+    (hv_bot : ∀ k : Fin (a + b), k.val < a → v k = F.zero) :
+    ¬ SameRay F.toExactScalarRing u v := by
+  rintro ⟨c, _, hcv⟩
+  have hu_all_zero : ∀ k : Fin (a + b), u k = F.zero := by
+    intro k
+    by_cases hk : k.val < a
+    · rw [hcv k, hv_bot k hk, F.toExactScalarRing.mul_zero]
+    · exact hu_top k hk
+  have hnorm0 : innerProd F.toExactScalarRing u u = F.zero := by
+    unfold innerProd
+    have hc : (fun k : Fin (a + b) => F.mul (F.conj (u k)) (u k)) = (fun _ => F.zero) := by
+      funext k; rw [hu_all_zero k, F.toExactScalarRing.mul_zero]
+    rw [hc]
+    exact finSum_zero F.toExactScalarRing
+  rw [hu_unit] at hnorm0
+  exact F.one_ne_zero hnorm0
+
+/-! ## Theorem 10: Maximal-Cardinality Direct Product (`IsMCISQLS` Preservation!) -/
+
+/-- Helper: every unit vector over a `PositiveDefiniteField` has at least one nonzero coordinate. -/
+public theorem exists_ne_zero_of_unit {R : Type} (F : PositiveDefiniteField R) {n : Nat}
+    (u : Fin n → R) (hu : innerProd F.toExactScalarRing u u = F.one) :
+    ∃ k : Fin n, u k ≠ F.zero := by
+  by_cases h : ∀ k : Fin n, u k = F.zero
+  · exfalso
+    have h0 : innerProd F.toExactScalarRing u u = F.zero := by
+      unfold innerProd
+      have hc : (fun k : Fin n => F.mul (F.conj (u k)) (u k)) = (fun _ => F.zero) := by
+        funext k; rw [h k, F.toExactScalarRing.mul_zero]
+      rw [hc]
+      exact finSum_zero F.toExactScalarRing
+    rw [hu] at h0
+    exact F.one_ne_zero h0
+  · exact Classical.not_forall.mp h
+
+/-- Helper: over any `ExactField`, tensor products of unit vectors lie on the same ray
+    iff BOTH factors lie on the same ray. -/
+public theorem tensor_sameRay_factors {R : Type} (F : ExactField R) {n m : Nat} (hm : m > 0)
+    (u1 v1 : Fin n → R) (u2 v2 : Fin m → R)
+    (hu1 : innerProd F.toExactScalarRing u1 u1 = F.one)
+    (hu2 : innerProd F.toExactScalarRing u2 u2 = F.one)
+    (hsr : SameRay F.toExactScalarRing
+      (fun k : Fin (n * m) => F.mul (u1 ⟨k.val / m, div_lt_of_lt_mul_right k.isLt⟩)
+                                    (u2 ⟨k.val % m, Nat.mod_lt k.val hm⟩))
+      (fun k : Fin (n * m) => F.mul (v1 ⟨k.val / m, div_lt_of_lt_mul_right k.isLt⟩)
+                                    (v2 ⟨k.val % m, Nat.mod_lt k.val hm⟩))) :
+    SameRay F.toExactScalarRing u1 v1 ∧ SameRay F.toExactScalarRing u2 v2 := by
+  let S := F.toExactScalarRing
+  rcases hsr with ⟨c, hc, hce⟩
+  rcases exists_ne_zero_of_unit F.toPositiveDefiniteField u1 hu1 with ⟨a0, ha0⟩
+  rcases exists_ne_zero_of_unit F.toPositiveDefiniteField u2 hu2 with ⟨b0, hb0⟩
+  have hpair : ∀ (a : Fin n) (b : Fin m),
+      S.mul (u1 a) (u2 b) = S.mul c (S.mul (v1 a) (v2 b)) := by
+    intro a b
+    let idx : Fin (n * m) := ⟨a.val * m + b.val, mul_add_lt_mul a.isLt b.isLt⟩
+    have hspec := hce idx
+    have hd : (⟨idx.val / m, div_lt_of_lt_mul_right idx.isLt⟩ : Fin n) = a := by
+      apply Fin.ext; dsimp only [idx]
+      rw [Nat.mul_comm, Nat.mul_add_div hm, Nat.div_eq_of_lt b.isLt, Nat.add_zero]
+    have hmo : (⟨idx.val % m, Nat.mod_lt idx.val hm⟩ : Fin m) = b := by
+      apply Fin.ext; dsimp only [idx]
+      rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt b.isLt]
+    simpa [hd, hmo] using hspec
+  have h00 := hpair a0 b0
+  have hprod_ne : S.mul (u1 a0) (u2 b0) ≠ S.zero := F.mul_ne_zero ha0 hb0
+  have hv1_ne : v1 a0 ≠ S.zero := by
+    intro h0; rw [h0, S.zero_mul, S.mul_zero] at h00; exact hprod_ne h00
+  have hv2_ne : v2 b0 ≠ S.zero := by
+    intro h0; rw [h0, S.mul_zero, S.mul_zero] at h00; exact hprod_ne h00
+  constructor
+  · -- SameRay u1 v1 with scalar c1 = c * v2 b0 * inv(u2 b0)
+    refine ⟨S.mul (S.mul c (v2 b0)) (F.inv (u2 b0)),
+            F.mul_ne_zero (F.mul_ne_zero hc hv2_ne) (F.inv_ne_zero hb0), ?_⟩
+    intro a
+    have h := congrArg (fun x => S.mul x (F.inv (u2 b0))) (hpair a b0)
+    rw [S.mul_assoc (u1 a) (u2 b0) (F.inv (u2 b0)), F.mul_inv_cancel (u2 b0) hb0, S.mul_one] at h
+    rw [h]
+    change S.mul (S.mul c (S.mul (v1 a) (v2 b0))) (F.inv (u2 b0)) =
+           S.mul (S.mul (S.mul c (v2 b0)) (F.inv (u2 b0))) (v1 a)
+    rw [S.mul_comm (v1 a) (v2 b0), ← S.mul_assoc c (v2 b0) (v1 a),
+        S.mul_assoc (S.mul c (v2 b0)) (v1 a) (F.inv (u2 b0)), S.mul_comm (v1 a) (F.inv (u2 b0)),
+        ← S.mul_assoc (S.mul c (v2 b0)) (F.inv (u2 b0)) (v1 a)]
+  · -- SameRay u2 v2 with scalar c2 = c * v1 a0 * inv(u1 a0)
+    refine ⟨S.mul (S.mul c (v1 a0)) (F.inv (u1 a0)),
+            F.mul_ne_zero (F.mul_ne_zero hc hv1_ne) (F.inv_ne_zero ha0), ?_⟩
+    intro b
+    have h := congrArg (fun x => S.mul x (F.inv (u1 a0))) (hpair a0 b)
+    rw [S.mul_comm (u1 a0) (u2 b), S.mul_assoc (u2 b) (u1 a0) (F.inv (u1 a0)),
+        F.mul_inv_cancel (u1 a0) ha0, S.mul_one] at h
+    rw [h]
+    rw [← S.mul_assoc c (v1 a0) (v2 b), S.mul_assoc (S.mul c (v1 a0)) (v2 b) (F.inv (u1 a0)),
+        S.mul_comm (v2 b) (F.inv (u1 a0)), ← S.mul_assoc (S.mul c (v1 a0)) (F.inv (u1 a0)) (v2 b)]
+
+/-- **Theorem 10 (Unrestricted Maximal-Cardinality Direct Product Theorem `IsMCISQLS`):**
+    Over any `ExactField F` and for ALL `n, m ≥ 1` (even or odd!), if `A` is `MCISQLS(n)`,
+    `B` is `MCISQLS(m)`, and `C` is `MCQLS(m)`, then `directProductISQLS` is a literal
+    **`IsMCISQLS (n * m)`** with all `(nm)(nm+1)/2` upper-triangular cells pairwise distinct! -/
+public theorem thm_mcisqls_direct_product_maximal {R : Type} (F : ExactField R)
+    {n m : Nat} (hm : m > 0)
+    (A : Fin n → Fin n → Fin n → R)
+    (B : Fin m → Fin m → Fin m → R)
+    (C : Fin m → Fin m → Fin m → R)
+    (hA : IsMCISQLS F.toExactScalarRing A)
+    (hB : IsMCISQLS F.toExactScalarRing B)
+    (hC : IsMCQLS F.toExactScalarRing C) :
+    IsMCISQLS F.toExactScalarRing (directProductISQLS F.toExactScalarRing hm A B C) := by
+  let S := F.toExactScalarRing
+  refine ⟨thm_mcisqls_direct_product F.toPositiveDefiniteField hm A B C hA.1 hB.1 hC.1, ?_⟩
+  intro i j i' j' hij hij' hsr
+  let i1 : Fin n := ⟨i.val / m, div_lt_of_lt_mul_right i.isLt⟩
+  let i2 : Fin m := ⟨i.val % m, Nat.mod_lt i.val hm⟩
+  let j1 : Fin n := ⟨j.val / m, div_lt_of_lt_mul_right j.isLt⟩
+  let j2 : Fin m := ⟨j.val % m, Nat.mod_lt j.val hm⟩
+  let i1' : Fin n := ⟨i'.val / m, div_lt_of_lt_mul_right i'.isLt⟩
+  let i2' : Fin m := ⟨i'.val % m, Nat.mod_lt i'.val hm⟩
+  let j1' : Fin n := ⟨j'.val / m, div_lt_of_lt_mul_right j'.isLt⟩
+  let j2' : Fin m := ⟨j'.val % m, Nat.mod_lt j'.val hm⟩
+  have hi1j1 : i1.val ≤ j1.val := Nat.div_le_div_right hij
+  have hi1j1' : i1'.val ≤ j1'.val := Nat.div_le_div_right hij'
+  let s : Fin m → R := if i1 = j1 then B i2 j2 else C i2 j2
+  let s' : Fin m → R := if i1' = j1' then B i2' j2' else C i2' j2'
+  have hQ : directProductISQLS S hm A B C i j =
+      fun k : Fin (n * m) => S.mul (A i1 j1 ⟨k.val / m, div_lt_of_lt_mul_right k.isLt⟩)
+                                   (s ⟨k.val % m, Nat.mod_lt k.val hm⟩) := by
+    funext k
+    simp only [directProductISQLS, i1, i2, j1, j2, s]
+    by_cases h1 : i.val / m = j.val / m
+    · simp [h1]
+    · have hlt : i.val / m < j.val / m := Nat.lt_of_le_of_ne hi1j1 h1
+      simp [h1, hlt]
+  have hQ' : directProductISQLS S hm A B C i' j' =
+      fun k : Fin (n * m) => S.mul (A i1' j1' ⟨k.val / m, div_lt_of_lt_mul_right k.isLt⟩)
+                                   (s' ⟨k.val % m, Nat.mod_lt k.val hm⟩) := by
+    funext k
+    simp only [directProductISQLS, i1', i2', j1', j2', s']
+    by_cases h1 : i'.val / m = j'.val / m
+    · simp [h1]
+    · have hlt : i'.val / m < j'.val / m := Nat.lt_of_le_of_ne hi1j1' h1
+      simp [h1, hlt]
+  rw [hQ, hQ'] at hsr
+  have huA : innerProd S (A i1 j1) (A i1 j1) = S.one := by
+    simpa [kronecker] using hA.1.1.1 i1 j1 j1
+  have huS : innerProd S s s = S.one := by
+    dsimp only [s]
+    by_cases h1 : i1 = j1
+    · simp only [h1, ↓reduceIte]; simpa [kronecker] using hB.1.1.1 i2 j2 j2
+    · simp only [h1, ↓reduceIte]; simpa [kronecker] using hC.1.1 i2 j2 j2
+  have ⟨hsrA, hsrS⟩ := tensor_sameRay_factors F hm (A i1 j1) (A i1' j1') s s' huA huS hsr
+  have ⟨hEqI1, hEqJ1⟩ := hA.2 i1 j1 i1' j1' hi1j1 hi1j1' hsrA
+  have hEq2 : i2 = i2' ∧ j2 = j2' := by
+    by_cases h1 : i1 = j1
+    · have h1' : i1' = j1' := by rw [← hEqI1, ← hEqJ1]; exact h1
+      have hsEq : s = B i2 j2 := by simp [s, h1]
+      have hsEq' : s' = B i2' j2' := by simp [s', h1']
+      rw [hsEq, hsEq'] at hsrS
+      have hdivEq : i.val / m = j.val / m := congrArg Fin.val h1
+      have hdivEq' : i'.val / m = j'.val / m := congrArg Fin.val h1'
+      have hi2j2 : i2.val ≤ j2.val := by
+        have hi_dm := Nat.div_add_mod i.val m
+        have hj_dm := Nat.div_add_mod j.val m
+        rw [hdivEq] at hi_dm
+        dsimp only [i2, j2]; omega
+      have hi2j2' : i2'.val ≤ j2'.val := by
+        have hi_dm := Nat.div_add_mod i'.val m
+        have hj_dm := Nat.div_add_mod j'.val m
+        rw [hdivEq'] at hi_dm
+        dsimp only [i2', j2']; omega
+      exact hB.2 i2 j2 i2' j2' hi2j2 hi2j2' hsrS
+    · have h1' : i1' ≠ j1' := by rw [← hEqI1, ← hEqJ1]; exact h1
+      have hsEq : s = C i2 j2 := by simp [s, h1]
+      have hsEq' : s' = C i2' j2' := by simp [s', h1']
+      rw [hsEq, hsEq'] at hsrS
+      exact hC.2 i2 j2 i2' j2' hsrS
+  constructor
+  · apply Fin.ext
+    have hi_dm := (Nat.div_add_mod i.val m).symm
+    have hi'_dm := (Nat.div_add_mod i'.val m).symm
+    have hd : i.val / m = i'.val / m := congrArg Fin.val hEqI1
+    have hmo : i.val % m = i'.val % m := congrArg Fin.val hEq2.1
+    rw [hi_dm, hi'_dm, hd, hmo]
+  · apply Fin.ext
+    have hj_dm := (Nat.div_add_mod j.val m).symm
+    have hj'_dm := (Nat.div_add_mod j'.val m).symm
+    have hd : j.val / m = j'.val / m := congrArg Fin.val hEqJ1
+    have hmo : j.val % m = j'.val % m := congrArg Fin.val hEq2.2
+    rw [hj_dm, hj'_dm, hd, hmo]
+
+/-! ## Theorem 11: Real Equal-Norm Vectors in $\mathbb{CP}^{n-1}$ (`SameRay` $\iff u = \pm v$) -/
+
+/-- **Theorem 11 (Complex Projective Equivalence Bridge for Real Witness Vectors):**
+    Over ANY `ExactField F` (including $\mathbb{C}$), if two vectors `u, v : Fin n → R` have
+    self-conjugate (real) entries, equal nonzero squared norm, and lie on the same complex
+    projective ray (`SameRay F u v`), then `u = v` or `u = -v`!
+    Combined with `canonSignInt_ne_imp_ne_and_ne_neg`, this formally bridges EVERY canonical-sign
+    distinctness certificate in `WitnessesMCISQLS.lean` to literal projective distinctness in
+    $\mathbb{CP}^{n-1}$! -/
+public theorem thm_real_vecs_complex_sameRay_pm1 {R : Type} (F : ExactField R) {n : Nat}
+    (u v : Fin n → R)
+    (hu_real : ∀ k, F.conj (u k) = u k)
+    (hv_real : ∀ k, F.conj (v k) = v k)
+    (hnorm_eq : innerProd F.toExactScalarRing u u = innerProd F.toExactScalarRing v v)
+    (hv_nz : innerProd F.toExactScalarRing v v ≠ F.zero)
+    (hsr : SameRay F.toExactScalarRing u v) :
+    (∀ k, u k = v k) ∨ (∀ k, u k = F.neg (v k)) := by
+  let S := F.toExactScalarRing
+  rcases hsr with ⟨c, _, hcv⟩
+  -- First, v has some nonzero coordinate k0, which forces conj(c) = c (c is real)!
+  have hex_v : ∃ k0 : Fin n, v k0 ≠ S.zero := by
+    by_cases h : ∀ k : Fin n, v k = S.zero
+    · exfalso
+      have h0 : innerProd S v v = S.zero := by
+        unfold innerProd
+        have hc : (fun k : Fin n => S.mul (S.conj (v k)) (v k)) = (fun _ => S.zero) := by
+          funext k; rw [h k, S.mul_zero]
+        rw [hc]; exact finSum_zero S
+      exact hv_nz h0
+    · exact Classical.not_forall.mp h
+  rcases hex_v with ⟨k0, hk0⟩
+  have hconj_c : S.conj c = c := by
+    have h1 : S.mul (S.conj c) (v k0) = S.mul c (v k0) := by
+      have h2 := congrArg S.conj (hcv k0)
+      rw [hu_real k0, S.conj_mul, hv_real k0, hcv k0] at h2
+      exact h2.symm
+    have h3 : S.mul (S.add (S.conj c) (S.neg c)) (v k0) = S.zero := by
+      rw [S.right_distrib, S.neg_mul, h1, S.add_neg]
+    cases F.mul_eq_zero _ _ h3 with
+    | inl hd =>
+      have h4 := S.neg_eq_of_add_eq_zero (a := S.conj c) (b := S.neg c) hd
+      have h5 := congrArg S.neg h4
+      rw [S.neg_neg, S.neg_neg] at h5
+      exact h5.symm
+    | inr hv0 => exact absurd hv0 hk0
+  -- Next, innerProd u u = (c * c) * innerProd v v = innerProd v v, forcing c * c = 1!
+  have hiuu : innerProd S u u = S.mul (S.mul c c) (innerProd S v v) := by
+    unfold innerProd
+    have hf : (fun k : Fin n => S.mul (S.conj (u k)) (u k)) =
+              (fun k : Fin n => S.mul (S.mul c c) (S.mul (S.conj (v k)) (v k))) := by
+      funext k
+      rw [hcv k, S.conj_mul, hconj_c]
+      rw [S.mul_assoc c (S.conj (v k)), ← S.mul_assoc (S.conj (v k)) c (v k),
+          S.mul_comm (S.conj (v k)) c, S.mul_assoc c (S.conj (v k)) (v k), ← S.mul_assoc c c]
+    rw [hf, finSum_mul_left S]
+  rw [hiuu] at hnorm_eq
+  have hc2 : S.add (S.mul c c) (S.neg S.one) = S.zero := by
+    have hmul : S.mul (S.add (S.mul c c) (S.neg S.one)) (innerProd S v v) = S.zero := by
+      rw [S.right_distrib, S.neg_mul, S.one_mul, hnorm_eq, S.add_neg]
+    cases F.mul_eq_zero _ _ hmul with
+    | inl h0 => exact h0
+    | inr h0 => exact absurd h0 hv_nz
+  -- Factor c^2 - 1 = (c - 1) * (c + 1) = 0!
+  have hfact : S.mul (S.add c (S.neg S.one)) (S.add c S.one) = S.zero := by
+    rw [S.left_distrib, S.right_distrib, S.right_distrib, S.mul_one, S.neg_mul, S.one_mul,
+        S.neg_mul, S.one_mul, S.add_assoc (S.mul c c), ← S.add_assoc (S.neg c) c,
+        S.add_comm (S.neg c) c, S.add_neg, S.zero_add]
+    exact hc2
+  cases F.mul_eq_zero _ _ hfact with
+  | inl hm1 =>
+    left
+    have hc1 : c = S.one := by
+      have h4 := S.neg_eq_of_add_eq_zero (a := c) (b := S.neg S.one) hm1
+      have h5 := congrArg S.neg h4
+      rw [S.neg_neg, S.neg_neg] at h5
+      exact h5.symm
+    intro k; rw [hcv k, hc1, S.one_mul]
+  | inr hp1 =>
+    right
+    have hcm1 : c = S.neg S.one := by
+      rw [S.add_comm] at hp1
+      exact S.neg_eq_of_add_eq_zero hp1
+    intro k; rw [hcv k, hcm1, S.neg_mul, S.one_mul]
 
 end
 end QlsFrontier

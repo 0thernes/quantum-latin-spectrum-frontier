@@ -11,7 +11,7 @@ SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["paper/**", "dist/**", "docs/**", "data/**", "results/**", "*.md", "llms*.txt", "CITATION.cff", "VERSION", "MANIFEST.sha256"]
+path = ["paper/**", "dist/**", "docs/**", "data/**", "results/**", ".cursor/**", "*.md", "formalization.yaml", "llms*.txt", "CITATION.cff", "VERSION", "MANIFEST.sha256"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
 SPDX-License-Identifier = "CC-BY-4.0"

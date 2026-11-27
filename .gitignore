@@ -11,6 +11,8 @@ c/verify_qls_c11
 c/verify_qls_c11.exe
 c/fuzz_qls
 c/fuzz_qls.exe
+c/cbmc_qls
+c/cbmc_qls.exe
 cpp/verify_qls_cpp20
 cpp/verify_qls_cpp20.exe
 stack/qls_qgtl

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 [package]
 name = "qls-frontier-verifier"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Zero-dependency, #![forbid(unsafe_code)] exact algebraic verifier for QLS cardinality spectrum closure and MCISQLS witnesses."

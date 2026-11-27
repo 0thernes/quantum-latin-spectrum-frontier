@@ -2,6 +2,6 @@
 # Pinned Python dependencies for exact symbolic verification and test execution
 mpmath==1.3.0
 numpy==2.2.4
-pytest==8.3.5
+pytest==9.2.0
 scipy==1.15.2
 sympy==1.13.3

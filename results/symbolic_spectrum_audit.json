@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0.0",
+  "zero_floating_point": true,
+  "exact_number_field": "Q(i, sqrt(2), sqrt(3), sqrt(5)) + SymPy Das-Kumar POA(6,28)",
+  "unique_symbolic_blocks_verified": 56,
+  "v7_exact_verified": 14,
+  "v9_exact_verified": 13,
+  "v11_exact_verified": 73,
+  "v23_exact_verified": 1,
+  "total_v_ge_8_verified": 87,
+  "total_exact_verified": 101,
+  "all_passed": true
+}

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""Master Polyglot, Property-Based, Metamorphic, and Differential Test Suite."""
+"""Master Polyglot, Property-Based, Metamorphic, Mutation, and Differential Test Suite (v2.0.0)."""
 from __future__ import annotations
 
 import json
@@ -17,7 +17,26 @@ def test_stdlib_fraction_oracle() -> None:
     res = verify_exact_bundle_oracle()
     assert res["all_passed"] is True
     assert res["bjorck"]["p23_cyclic_venn"] == 528
+    assert res["petrescu_p7_card"] == 45
+    assert res["poa5_card"] == 20
+    assert res["qls5_25_card"] == 25
+    assert res["mcisqls"]["n8_zsqrt2"] == 36
+    assert res["mcisqls"]["n9_f32_golden"] == 45
+    assert res["mcisqls"]["n16_q_sqrt2_sqrt113"] == 136
     assert res["mcisqls"]["n19_div19Z"] == 190
+    assert res["wr_das_kumar_bridge"] is True
+
+
+def test_oracle_mutation_suite_kills_all() -> None:
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "mutation_check.py")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads(proc.stdout)
+    assert data["all_killed"] is True
+    assert data["mutants_killed"] == data["mutants_total"] == 10
 
 
 def test_spectrum_closure_ledger_complete_v_ge_8() -> None:
@@ -28,11 +47,27 @@ def test_spectrum_closure_ledger_complete_v_ge_8() -> None:
     assert all(v["status"] == "EXACT" for v in ledger["v23"].values())
     assert all(v["status"] == "EXACT" for v in ledger["v9"].values())
     assert all(v["status"] == "EXACT" for v in ledger["v11"].values())
+    # Ensure self-contained algebraic specs are persisted for v=9 and v=11
+    for rec in ledger["v9"].values():
+        assert "qls4_spec" in rec["C4_recipe"]
+    for rec in ledger["v11"].values():
+        if rec["method"] != "Bjorck C_11":
+            assert "q1_spec" in rec["C6_recipe"] and "q2_spec" in rec["C6_recipe"]
     exact7 = [k for k, v in ledger["v7"].items() if v["status"] == "EXACT"]
     num7 = [k for k, v in ledger["v7"].items() if v["status"] == "NUMERICAL_1E-15"]
     assert len(exact7) == 14
     assert len(num7) == 5
     assert sorted(int(k) for k in num7) == [37, 38, 39, 40, 42]
+
+
+def test_zero_float_symbolic_spectrum_audit() -> None:
+    audit_p = ROOT / "results" / "symbolic_spectrum_audit.json"
+    assert audit_p.exists(), "results/symbolic_spectrum_audit.json missing"
+    aud = json.loads(audit_p.read_text(encoding="utf-8"))
+    assert aud["all_passed"] is True
+    assert aud["zero_floating_point"] is True
+    assert aud["total_v_ge_8_verified"] == 87
+    assert aud["total_exact_verified"] == 101
 
 
 def test_numerical_frontier_honest_separation() -> None:
@@ -84,10 +119,21 @@ def test_lean_axioms_strict_zero_sorry() -> None:
     text = ax_file.read_text(encoding="utf-8")
     assert "sorryAx" not in text
     assert "ofReduceBool" not in text
-    assert "Palomar.thm_bjorck_p23_card_528" in text
-    assert "Palomar.thm_isqls4_impossible" in text
-    assert "Palomar.thm_mcisqls_direct_product" in text
-    for line in text.splitlines():
+    assert "_native" not in text
+    for req in [
+        "Palomar.thm_isqls4_impossible",
+        "Palomar.thm_bjorck_alpha_pow_ne_one",
+        "Palomar.thm_hadamard_schur_isQLS",
+        "Palomar.thm_dual_punctured_subspaces_disjoint",
+        "Palomar.thm_mcisqls_direct_product_maximal",
+        "Palomar.thm_real_vecs_complex_sameRay_pm1",
+        "Palomar.thm_bjorck_p23_card_528",
+        "Palomar.thm_mcisqls_16_biquad",
+    ]:
+        assert req in text, f"Missing audited declaration: {req}"
+    nonempty = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    assert len(nonempty) == 43
+    for line in nonempty:
         if "depends on axioms:" in line:
             rhs = line.split("depends on axioms:", 1)[1].strip().strip("[]")
             axioms = {a.strip() for a in rhs.split(",") if a.strip()}
@@ -102,15 +148,11 @@ def test_polyglot_differential_parity() -> None:
     assert moon["all_passed"] is True
     assert qgtl["all_passed"] is True
     assert qrng["kat_passed"] is True
-    # Exact bit-for-bit cross-language agreement between C11 QRNG mixer and JS BigInt Moonlab mixer!
     assert moon["stream_first5"] == qrng["first5"]
-    # Exact geometric cross-agreement: Moonlab max |<u|v>|^2 = 0.500000 <-> QGTL min d_FS = pi/4!
     assert abs(qgtl["mcisqls8_min_fs_distance"] - 0.785398163397) < 1e-9
-    # Check Eshkol pass report
     esk = (ROOT / "results" / "eshkol_report.txt").read_text(encoding="utf-8")
     assert "ESHKOL-PASS" in esk
 
-    # Run native compiled verifiers if present
     exe = ".exe" if sys.platform == "win32" else ""
     for rel in [
         f"asm/verify_asm{exe}",
@@ -123,6 +165,9 @@ def test_polyglot_differential_parity() -> None:
             proc = subprocess.run([str(p)], capture_output=True, text=True, check=True)
             data = json.loads(proc.stdout.strip().splitlines()[-1])
             assert data["all_passed"] is True, rel
+    cbmc_bin = ROOT / f"c/cbmc_qls{exe}"
+    if cbmc_bin.exists():
+        subprocess.run([str(cbmc_bin)], check=True)
 
 
 if __name__ == "__main__":
@@ -130,4 +175,4 @@ if __name__ == "__main__":
     for fn in fns:
         fn()
         print(f"  [PASS] {fn.__name__}")
-    print(f"All {len(fns)} differential & property tests passed!")
+    print(f"All {len(fns)} differential, mutation, symbolic & property tests passed!")

@@ -292,7 +292,7 @@ def main() -> None:
             for wname, W4 in W4_named:
                 cnt = count_rays(pvecs + [W4 @ v for v in q4v])
                 if cnt not in c4_recipes_v9:
-                    c4_recipes_v9[cnt] = {"poa": pname, "qls4_card": c4, "W4": wname}
+                    c4_recipes_v9[cnt] = {"poa": pname, "qls4_card": c4, "qls4_spec": list(p4spec), "W4": wname}
 
     open9 = [34, 60, 61, 62, 65, 66, 67, 68, 69, 70, 71, 73, 74]
     ledger9: dict[str, Any] = {}
@@ -351,7 +351,7 @@ def main() -> None:
                 D = np.array([w12**e for e in d_exps])
                 cnt = count_rays(e6 + B1 + [D * v for v in B2])
                 if cnt not in c6_recipes_v11:
-                    c6_recipes_v11[cnt] = {"q1_card": c1, "q2_card": c2, "D_mod12": list(d_exps)}
+                    c6_recipes_v11[cnt] = {"q1_card": c1, "q1_spec": s1, "q2_card": c2, "q2_spec": s2, "D_mod12": list(d_exps)}
 
     # Build concrete C^5 block recipes for v = 11: POA(6) in {cls(5), F6_2(8, 9, 13), Das-Kumar(28)} + W5 * QLS(5) in {cls(5), Q5_25(25)}!
     poa6_pool: dict[int, tuple[str, list[np.ndarray]]] = {
@@ -438,7 +438,7 @@ def main() -> None:
     print("  v = 23 ledger: 1/1 EXACT (100% CLOSED!!)")
 
     out = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "summary": {
             "v23_exact_closed": "1/1",
             "v9_exact_closed": "13/13",
@@ -454,7 +454,7 @@ def main() -> None:
         "v23": ledger23,
     }
     out_path = DATA_DIR / "spectrum_closure_ledger.json"
-    out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"\n=== WROTE CONCRETE SPECTRUM CLOSURE LEDGER TO {out_path} ({out_path.stat().st_size:,} bytes) ===")
 
 

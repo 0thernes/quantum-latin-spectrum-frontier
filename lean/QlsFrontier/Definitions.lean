@@ -70,6 +70,30 @@ public def IsISQLS {R : Type} (S : ExactScalarRing R) {n : Nat}
     (Q : Fin n → Fin n → Fin n → R) : Prop :=
   IsQLS S Q ∧ IsSymmetricQLS S Q ∧ IsIdempotentQLS S Q
 
+/-- Literal Maximum Cardinality Quantum Latin Square (`MCQLS(n)`):
+    a `QLS(n)` whose `n^2` cells are pairwise projectively distinct. -/
+public def IsMCQLS {R : Type} (S : ExactScalarRing R) {n : Nat}
+    (Q : Fin n → Fin n → Fin n → R) : Prop :=
+  IsQLS S Q ∧
+  ∀ i₁ j₁ i₂ j₂ : Fin n, SameRay S (Q i₁ j₁) (Q i₂ j₂) → (i₁ = i₂ ∧ j₁ = j₂)
+
+/-- Literal Complex Hadamard matrix of order `n` (scaled by `invSqrtN`, where
+    `conj(invSqrtN) * invSqrtN = 1/n`): all entries have unit modulus and distinct
+    columns are Hermitian orthogonal. -/
+public def IsComplexHadamard {R : Type} (S : ExactScalarRing R) {n : Nat}
+    (invSqrtN : R) (H : Fin n → Fin n → R) : Prop :=
+  (∀ r c : Fin n, S.mul (S.conj (H r c)) (H r c) = S.one) ∧
+  (∀ c₁ c₂ : Fin n,
+    S.mul (S.mul (S.conj invSqrtN) invSqrtN)
+      (innerProd S (fun r => H r c₁) (fun r => H r c₂)) = kronecker S c₁ c₂)
+
+/-- Musto–Vicary Schur-product array $\Phi(H_1, P_\pi \overline{H_2})$:
+    entry `(i, j)` has coordinate `r` equal to `invSqrtN * H1 r i * conj(H2 (perm r) j)`. -/
+public def schurQLS {R : Type} (S : ExactScalarRing R) {n : Nat}
+    (invSqrtN : R) (H1 H2 : Fin n → Fin n → R) (perm : Fin n → Fin n) :
+    Fin n → Fin n → Fin n → R :=
+  fun i j r => S.mul invSqrtN (S.mul (H1 r i) (S.conj (H2 (perm r) j)))
+
 /-- Literal Maximum Cardinality Idempotent Symmetric QLS (`MCISQLS(n)`):
     an `ISQLS(n)` whose `n(n+1)/2` upper-triangular cells `(i ≤ j)` are pairwise
     projectively distinct. -/

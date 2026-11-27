@@ -1,0 +1,8 @@
+---
+description: Build Standard v1.2.0 for LLMs. Canonical rules live in AGENTS.md
+alwaysApply: true
+---
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+Follow AGENTS.md at the repository root; it is the single source of truth for commands, hard rules (R1-R8), epistemic discipline, and the 10-class finding taxonomy.
+Do not duplicate or override those rules here.

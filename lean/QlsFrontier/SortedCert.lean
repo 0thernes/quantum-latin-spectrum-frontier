@@ -166,5 +166,19 @@ theorem canonSignInt_neg (v : List Int) (hne : ∃ x ∈ v, x ≠ 0) :
 def zsqrtCanonFlat {d : Int} (v : List (ZSqrt d)) : List Int :=
   canonSignInt (v.flatMap (fun z => [z.a, z.b]))
 
+/-- Flatten a `List ZBiQuad2_113` into `List Int` (`[c0, c1, c2, c3, ...]`) for `lexLtInt` sorting. -/
+def zbiquad2_113CanonFlat (v : List ZBiQuad2_113) : List Int :=
+  canonSignInt (v.flatMap (fun z => [z.c0, z.c1, z.c2, z.c3]))
+
+/-- Contrapositive of `canonSignInt_neg`: distinct canonical orientations of nonzero vectors
+    imply `u ≠ v ∧ u ≠ -v`. Combined with `thm_real_vecs_complex_sameRay_pm1`, this proves
+    literal projective distinctness (`¬ SameRay`) in $\mathbb{CP}^{n-1}$! -/
+public theorem canonSignInt_ne_imp_ne_and_ne_neg (u v : List Int)
+    (hne : ∃ x ∈ v, x ≠ 0) (hdiff : canonSignInt u ≠ canonSignInt v) :
+    u ≠ v ∧ u ≠ v.map (-·) := by
+  constructor
+  · intro heq; subst heq; exact hdiff rfl
+  · intro heq; subst heq; exact hdiff (canonSignInt_neg v hne)
+
 end
 end QlsFrontier

@@ -7,7 +7,7 @@ public import Challenge
 /-!
 # Complete Zero-`sorry` Solution (`Solution.lean`)
 
-Discharges all 22 headline theorem statements in `Challenge.lean`.
+Discharges all 28 headline theorem statements in `Challenge.lean`.
 -/
 
 namespace Solution
@@ -20,9 +20,22 @@ public theorem prove_isqls4_impossible : Stmt_isqls4_impossible :=
 public theorem prove_bjorck_non_cyclotomic : Stmt_bjorck_non_cyclotomic :=
   fun m hm k hk => thm_bjorck_non_cyclotomic m hm k hk
 
+public theorem prove_bjorck_alpha_pow_ne_one : Stmt_bjorck_alpha_pow_ne_one :=
+  ⟨fun {_} S m hm α hq hi k hk => thm_bjorck_alpha_pow_ne_one S m hm α hq hi k hk,
+   fun {_} S m α ht => thm_bjorck_paley_hadamard_cancel S m α ht,
+   bjorck_paley_autocorr_exact⟩
+
+public theorem prove_hadamard_schur_isQLS : Stmt_hadamard_schur_isQLS :=
+  fun {_} S {_} inv H1 H2 perm permInv hl hr h1 h2 =>
+    thm_hadamard_schur_isQLS S inv H1 H2 perm permInv hl hr h1 h2
+
 public theorem prove_dual_punctured_odd_order : Stmt_dual_punctured_odd_order :=
   fun {_} S m hm A P Q1 Q2 hA hP hQ1 hQ2 h1 h2 =>
     thm_dual_punctured_odd_order S m hm A P Q1 Q2 hA hP hQ1 hQ2 h1 h2
+
+public theorem prove_dual_punctured_subspaces_disjoint : Stmt_dual_punctured_subspaces_disjoint :=
+  fun {_} F {_} {_} u v hu htop hbot =>
+    thm_dual_punctured_subspaces_disjoint F u v hu htop hbot
 
 public theorem prove_group_covariant_mcisqls : Stmt_group_covariant_mcisqls :=
   fun {_} S h1ne0 {_} G M eps h0 hd ho hu hn hs =>
@@ -31,6 +44,14 @@ public theorem prove_group_covariant_mcisqls : Stmt_group_covariant_mcisqls :=
 public theorem prove_mcisqls_direct_product : Stmt_mcisqls_direct_product :=
   fun {_} F {_} {_} hm A B C hA hB hC =>
     thm_mcisqls_direct_product F hm A B C hA hB hC
+
+public theorem prove_mcisqls_direct_product_maximal : Stmt_mcisqls_direct_product_maximal :=
+  fun {_} F {_} {_} hm A B C hA hB hC =>
+    thm_mcisqls_direct_product_maximal F hm A B C hA hB hC
+
+public theorem prove_real_vecs_complex_sameRay_pm1 : Stmt_real_vecs_complex_sameRay_pm1 :=
+  fun {_} F {_} u v hur hvr hne hnz hsr =>
+    thm_real_vecs_complex_sameRay_pm1 F u v hur hvr hne hnz hsr
 
 public theorem prove_mcisqls7_rational_family : Stmt_mcisqls7_rational_family :=
   fun p q => thm_mcisqls7_rational_family p q
@@ -43,16 +64,20 @@ public theorem prove_bjorck_p23_card_528 : Stmt_bjorck_p23_card_528 :=
    bjorck_p23_528_reps_in_bounds, bjorck_p23_528_pairwise_distinct⟩
 
 public theorem prove_bjorck_p11_p19_p31_cyclic_venn : Stmt_bjorck_p11_p19_p31_cyclic_venn :=
-  ⟨⟨bjorck_p11_120_valid_perm, bjorck_p11_120_reps_len, bjorck_p11_120_pairwise_distinct⟩,
-   ⟨bjorck_p19_360_valid_perm, bjorck_p19_360_reps_len, bjorck_p19_360_pairwise_distinct⟩,
-   ⟨bjorck_p31_960_valid_perm, bjorck_p31_960_reps_len, bjorck_p31_960_pairwise_distinct⟩⟩
+  ⟨⟨bjorck_p11_120_valid_perm, bjorck_p11_120_reps_len,
+    bjorck_p11_120_reps_in_bounds, bjorck_p11_120_pairwise_distinct⟩,
+   ⟨bjorck_p19_360_valid_perm, bjorck_p19_360_reps_len,
+    bjorck_p19_360_reps_in_bounds, bjorck_p19_360_pairwise_distinct⟩,
+   ⟨bjorck_p31_960_valid_perm, bjorck_p31_960_reps_len,
+    bjorck_p31_960_reps_in_bounds, bjorck_p31_960_pairwise_distinct⟩⟩
 
 public theorem prove_bjorck_p7_card_41 : Stmt_bjorck_p7_card_41 :=
-  ⟨bjorck_p7_41_valid_perm, bjorck_p7_41_reps_len, bjorck_p7_41_pairwise_distinct⟩
+  ⟨bjorck_p7_41_valid_perm, bjorck_p7_41_reps_len,
+   bjorck_p7_41_reps_in_bounds, bjorck_p7_41_pairwise_distinct⟩
 
 public theorem prove_petrescu_p7_card_45 : Stmt_petrescu_p7_card_45 :=
   ⟨petrescu_bh76_is_hadamard, petrescu_p7_valid_perm,
-   petrescu_p7_reps_len, petrescu_p7_pairwise_distinct⟩
+   petrescu_p7_reps_len, petrescu_p7_reps_in_bounds, petrescu_p7_pairwise_distinct⟩
 
 public theorem prove_golden_poa5_card_20 : Stmt_golden_poa5_card_20 :=
   ⟨golden_poa5_exact_ortho, golden_poa5_card_20⟩
@@ -77,6 +102,9 @@ public theorem prove_mcisqls_11_third_int : Stmt_mcisqls_11_third_int :=
 
 public theorem prove_mcisqls_11_fifth_int : Stmt_mcisqls_11_fifth_int :=
   ⟨mcisqls11_fifth_valid, mcisqls11_fifth_upper, mcisqls11_fifth_distinct66⟩
+
+public theorem prove_mcisqls_16_biquad : Stmt_mcisqls_16_biquad :=
+  ⟨mcisqls16_biquad_valid, mcisqls16_biquad_upper, mcisqls16_biquad_distinct136⟩
 
 public theorem prove_mcisqls_17_int : Stmt_mcisqls_17_int :=
   ⟨mcisqls17_valid, mcisqls17_upper, mcisqls17_distinct153⟩

@@ -39,6 +39,31 @@ theorem paley_masks_exact :
     verifyPaleyMask 19 = true ∧ verifyPaleyMask 23 = true ∧
     verifyPaleyMask 31 = true := by decide
 
+/-- Exact Paley autocorrelation checker for $p = 4m + 3$: verifies that for EVERY nonzero
+    cyclic shift `d ∈ 1..p-1`, the 4 indicator-pair counts `(N11, N10, N01, N00)` of
+    `(r ∈ S_p, (r + d) % p ∈ S_p)` equal `(m+1, m+1, m+1, m)` identically. Combined with
+    `thm_bjorck_paley_hadamard_cancel` and `thm_hadamard_schur_isQLS`, this formally proves
+    that Björck's circulant matrix $C_p$ is an exact complex Hadamard matrix! -/
+def checkPaleyAutocorr (p : Nat) : Bool :=
+  let m := (p - 3) / 4
+  (List.range (p - 1)).all fun d0 =>
+    let d := d0 + 1
+    let counts := (List.range p).foldl (fun (c11, c10, c01, c00) r =>
+      let a := isPaleyQR p r == 1
+      let b := isPaleyQR p ((r + d) % p) == 1
+      match a, b with
+      | true, true => (c11 + 1, c10, c01, c00)
+      | true, false => (c11, c10 + 1, c01, c00)
+      | false, true => (c11, c10, c01 + 1, c00)
+      | false, false => (c11, c10, c01, c00 + 1)
+    ) (0, 0, 0, 0)
+    counts == (m + 1, m + 1, m + 1, m)
+
+theorem bjorck_paley_autocorr_exact :
+    checkPaleyAutocorr 7 = true ∧ checkPaleyAutocorr 11 = true ∧
+    checkPaleyAutocorr 19 = true ∧ checkPaleyAutocorr 23 = true ∧
+    checkPaleyAutocorr 31 = true := by decide
+
 /-- Check that `perm` is a bijection on `0..p-1`. -/
 def isPerm (p : Nat) (perm : List Nat) : Bool :=
   perm.length == p && (List.range p).all (fun k => perm.contains k)
@@ -317,6 +342,7 @@ def reps_petrescu_45 : List (Nat × Nat) := [(0,0), (2,2), (3,3), (6,6), (4,5), 
 
 theorem petrescu_p7_valid_perm : isPerm 7 petrescuPerm = true := by decide
 theorem petrescu_p7_reps_len : reps_petrescu_45.length = 45 := by decide
+theorem petrescu_p7_reps_in_bounds : reps_petrescu_45.all (fun (i, j) => i < 7 && j < 7) = true := by decide
 theorem petrescu_p7_strictly_sorted :
     isStrictlySortedBy (fun (i, j) => petrescuRaySig i j) reps_petrescu_45 = true := by decide
 theorem petrescu_p7_pairwise_distinct :

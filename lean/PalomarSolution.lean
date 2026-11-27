@@ -8,7 +8,7 @@ public import Solution
 /-!
 # Palomar Comparator Solution (`PalomarSolution.lean`)
 
-Complete zero-`sorry`, zero-`native_decide` implementation discharging all 22 Palomar
+Complete zero-`sorry`, zero-`native_decide` implementation discharging all 28 Palomar
 Comparator targets directly from `Solution.lean`.
 -/
 
@@ -18,9 +18,14 @@ open Challenge
 
 public theorem thm_isqls4_impossible : Stmt_isqls4_impossible := Solution.prove_isqls4_impossible
 public theorem thm_bjorck_non_cyclotomic : Stmt_bjorck_non_cyclotomic := Solution.prove_bjorck_non_cyclotomic
+public theorem thm_bjorck_alpha_pow_ne_one : Stmt_bjorck_alpha_pow_ne_one := Solution.prove_bjorck_alpha_pow_ne_one
+public theorem thm_hadamard_schur_isQLS : Stmt_hadamard_schur_isQLS := Solution.prove_hadamard_schur_isQLS
 public theorem thm_dual_punctured_odd_order : Stmt_dual_punctured_odd_order := Solution.prove_dual_punctured_odd_order
+public theorem thm_dual_punctured_subspaces_disjoint : Stmt_dual_punctured_subspaces_disjoint := Solution.prove_dual_punctured_subspaces_disjoint
 public theorem thm_group_covariant_mcisqls : Stmt_group_covariant_mcisqls := Solution.prove_group_covariant_mcisqls
 public theorem thm_mcisqls_direct_product : Stmt_mcisqls_direct_product := Solution.prove_mcisqls_direct_product
+public theorem thm_mcisqls_direct_product_maximal : Stmt_mcisqls_direct_product_maximal := Solution.prove_mcisqls_direct_product_maximal
+public theorem thm_real_vecs_complex_sameRay_pm1 : Stmt_real_vecs_complex_sameRay_pm1 := Solution.prove_real_vecs_complex_sameRay_pm1
 public theorem thm_mcisqls7_rational_family : Stmt_mcisqls7_rational_family := Solution.prove_mcisqls7_rational_family
 public theorem thm_mcisqls11_rational_family : Stmt_mcisqls11_rational_family := Solution.prove_mcisqls11_rational_family
 public theorem thm_bjorck_p23_card_528 : Stmt_bjorck_p23_card_528 := Solution.prove_bjorck_p23_card_528
@@ -35,6 +40,7 @@ public theorem thm_mcisqls_8_zsqrt2 : Stmt_mcisqls_8_zsqrt2 := Solution.prove_mc
 public theorem thm_mcisqls_9_f32_golden : Stmt_mcisqls_9_f32_golden := Solution.prove_mcisqls_9_f32_golden
 public theorem thm_mcisqls_11_third_int : Stmt_mcisqls_11_third_int := Solution.prove_mcisqls_11_third_int
 public theorem thm_mcisqls_11_fifth_int : Stmt_mcisqls_11_fifth_int := Solution.prove_mcisqls_11_fifth_int
+public theorem thm_mcisqls_16_biquad : Stmt_mcisqls_16_biquad := Solution.prove_mcisqls_16_biquad
 public theorem thm_mcisqls_17_int : Stmt_mcisqls_17_int := Solution.prove_mcisqls_17_int
 public theorem thm_mcisqls_19_int : Stmt_mcisqls_19_int := Solution.prove_mcisqls_19_int
 public theorem thm_adversarial_boundary_checks : Stmt_adversarial_boundary_checks := Solution.prove_adversarial_boundary_checks

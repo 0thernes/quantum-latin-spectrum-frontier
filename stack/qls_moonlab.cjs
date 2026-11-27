@@ -315,7 +315,7 @@ const hex16 = (x) => x.toString(16).padStart(16, '0');
     all_passed: failures === 0,
   };
   fs.mkdirSync(path.join(ROOT, 'results'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'results', 'moonlab_ueb_report.json'), JSON.stringify(summary, null, 2));
+  fs.writeFileSync(path.join(ROOT, 'results', 'moonlab_ueb_report.json'), JSON.stringify(summary, null, 2) + '\n');
   console.log('RESULT_JSON ' + JSON.stringify(summary));
   process.exit(failures === 0 ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(2); });

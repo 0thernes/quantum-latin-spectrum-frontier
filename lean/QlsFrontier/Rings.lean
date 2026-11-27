@@ -96,6 +96,43 @@ public def proportional (u v : List ZBiQuad) : Bool :=
 
 end ZBiQuad
 
+/-- Exact biquadratic ring $\mathbb{Z}[\sqrt{2}, \sqrt{113}]$ with basis
+    `c0 + c1*√2 + c2*√113 + c3*√226`, used for exact `MCISQLS(16)` scaled by $30\sqrt{113}$. -/
+public structure ZBiQuad2_113 where
+  c0 : Int
+  c1 : Int
+  c2 : Int
+  c3 : Int
+  deriving DecidableEq, Repr
+
+namespace ZBiQuad2_113
+
+public def zero : ZBiQuad2_113 := ⟨0, 0, 0, 0⟩
+public def one : ZBiQuad2_113 := ⟨1, 0, 0, 0⟩
+public def ofInt (n : Int) : ZBiQuad2_113 := ⟨n, 0, 0, 0⟩
+public def neg (x : ZBiQuad2_113) : ZBiQuad2_113 := ⟨-x.c0, -x.c1, -x.c2, -x.c3⟩
+public def add (x y : ZBiQuad2_113) : ZBiQuad2_113 :=
+  ⟨x.c0 + y.c0, x.c1 + y.c1, x.c2 + y.c2, x.c3 + y.c3⟩
+public def sub (x y : ZBiQuad2_113) : ZBiQuad2_113 :=
+  ⟨x.c0 - y.c0, x.c1 - y.c1, x.c2 - y.c2, x.c3 - y.c3⟩
+public def mul (x y : ZBiQuad2_113) : ZBiQuad2_113 :=
+  ⟨ x.c0 * y.c0 + 2 * x.c1 * y.c1 + 113 * x.c2 * y.c2 + 226 * x.c3 * y.c3,
+    x.c0 * y.c1 + x.c1 * y.c0 + 113 * (x.c2 * y.c3 + x.c3 * y.c2),
+    x.c0 * y.c2 + x.c2 * y.c0 + 2 * (x.c1 * y.c3 + x.c3 * y.c1),
+    x.c0 * y.c3 + x.c3 * y.c0 + x.c1 * y.c2 + x.c2 * y.c1 ⟩
+
+public instance : Zero ZBiQuad2_113 := ⟨zero⟩
+public instance : One ZBiQuad2_113 := ⟨one⟩
+public instance : Neg ZBiQuad2_113 := ⟨neg⟩
+public instance : Add ZBiQuad2_113 := ⟨add⟩
+public instance : Sub ZBiQuad2_113 := ⟨sub⟩
+public instance : Mul ZBiQuad2_113 := ⟨mul⟩
+
+public def dot (u v : List ZBiQuad2_113) : ZBiQuad2_113 :=
+  (u.zip v).foldl (fun acc (x, y) => acc + x * y) zero
+
+end ZBiQuad2_113
+
 /-- Exact Eisenstein cyclotomic ring $\mathbb{Z}[\eta_6]$ where $\eta_6 = e^{i\pi/3}$
     satisfies $\eta_6^2 = \eta_6 - 1$ and $\overline{\eta_6} = 1 - \eta_6$. -/
 public structure Zeta6 where
@@ -229,17 +266,179 @@ public theorem conj_neg {R : Type} (S : ExactScalarRing R) (a : R) :
   apply S.neg_eq_of_add_eq_zero
   rw [← S.conj_add, S.add_neg, S.conj_zero]
 
+public theorem neg_add_rev {R : Type} (S : ExactScalarRing R) (a b : R) :
+    S.neg (S.add a b) = S.add (S.neg a) (S.neg b) := by
+  apply Eq.symm
+  apply S.neg_eq_of_add_eq_zero
+  rw [S.add_assoc, ← S.add_assoc b (S.neg a) (S.neg b), S.add_comm b (S.neg a),
+      S.add_assoc (S.neg a) b (S.neg b), S.add_neg, S.add_zero, S.add_neg]
+
+public theorem neg_zero {R : Type} (S : ExactScalarRing R) : S.neg S.zero = S.zero := by
+  symm
+  apply S.neg_eq_of_add_eq_zero
+  exact S.zero_add S.zero
+
+/-- Canonical natural-number embedding into an `ExactScalarRing`. -/
+public def natCast {R : Type} (S : ExactScalarRing R) : Nat → R
+  | 0 => S.zero
+  | n + 1 => S.add (natCast S n) S.one
+
+public theorem natCast_zero {R : Type} (S : ExactScalarRing R) : S.natCast 0 = S.zero := rfl
+
+public theorem natCast_one {R : Type} (S : ExactScalarRing R) : S.natCast 1 = S.one := by
+  change S.add S.zero S.one = S.one
+  exact S.zero_add S.one
+
+public theorem natCast_add {R : Type} (S : ExactScalarRing R) (a b : Nat) :
+    S.natCast (a + b) = S.add (S.natCast a) (S.natCast b) := by
+  induction b with
+  | zero => simp [natCast, S.add_zero]
+  | succ k ih =>
+    rw [Nat.add_succ, natCast, ih, natCast, S.add_assoc]
+
+public theorem natCast_mul {R : Type} (S : ExactScalarRing R) (a b : Nat) :
+    S.natCast (a * b) = S.mul (S.natCast a) (S.natCast b) := by
+  induction b with
+  | zero => simp [natCast, S.mul_zero]
+  | succ k ih =>
+    rw [Nat.mul_succ, natCast_add, ih, natCast, S.left_distrib, S.mul_one]
+
+/-- Canonical integer embedding $\mathbb{Z} \to R$ into any `ExactScalarRing`. -/
+public def intCast {R : Type} (S : ExactScalarRing R) : Int → R
+  | Int.ofNat n => S.natCast n
+  | Int.negSucc n => S.neg (S.natCast (n + 1))
+
+public theorem intCast_zero {R : Type} (S : ExactScalarRing R) : S.intCast 0 = S.zero := rfl
+
+public theorem intCast_one {R : Type} (S : ExactScalarRing R) : S.intCast 1 = S.one :=
+  S.natCast_one
+
+public theorem intCast_ofNat {R : Type} (S : ExactScalarRing R) (n : Nat) :
+    S.intCast (n : Int) = S.natCast n := rfl
+
+public theorem intCast_neg {R : Type} (S : ExactScalarRing R) (z : Int) :
+    S.intCast (-z) = S.neg (S.intCast z) := by
+  cases z with
+  | ofNat n =>
+    cases n with
+    | zero => exact S.neg_zero.symm
+    | succ k => rfl
+  | negSucc n =>
+    change S.natCast (n + 1) = S.neg (S.neg (S.natCast (n + 1)))
+    exact (S.neg_neg _).symm
+
+public theorem intCast_sub_nat {R : Type} (S : ExactScalarRing R) (a b : Nat) :
+    S.intCast ((a : Int) - (b : Int)) = S.add (S.natCast a) (S.neg (S.natCast b)) := by
+  by_cases h : b ≤ a
+  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
+    have heq : (((b + k : Nat) : Int) - (b : Int)) = (k : Int) := by omega
+    rw [heq, intCast_ofNat, natCast_add, S.add_comm (S.natCast b), S.add_assoc, S.add_neg, S.add_zero]
+  · have hlt : a < b := Nat.lt_of_not_ge h
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt hlt
+    have heq : ((a : Int) - (b : Int)) = Int.negSucc k := by omega
+    rw [heq]
+    change S.neg (S.natCast (k + 1)) = S.add (S.natCast a) (S.neg (S.natCast b))
+    have hbk : b = a + (k + 1) := by omega
+    rw [hbk, S.natCast_add a (k + 1), S.neg_add_rev (S.natCast a) (S.natCast (k + 1)),
+        ← S.add_assoc, S.add_neg, S.zero_add]
+
+public theorem intCast_add {R : Type} (S : ExactScalarRing R) (x y : Int) :
+    S.intCast (x + y) = S.add (S.intCast x) (S.intCast y) := by
+  cases x with
+  | ofNat a =>
+    cases y with
+    | ofNat b => exact S.natCast_add a b
+    | negSucc b =>
+      have h : (Int.ofNat a + Int.negSucc b) = ((a : Int) - ((b + 1 : Nat) : Int)) := by
+        change (a : Int) + (-((b + 1 : Nat) : Int)) = _; omega
+      rw [h, S.intCast_sub_nat]
+      rfl
+  | negSucc a =>
+    cases y with
+    | ofNat b =>
+      have h : (Int.negSucc a + Int.ofNat b) = ((b : Int) - ((a + 1 : Nat) : Int)) := by
+        change (-((a + 1 : Nat) : Int)) + (b : Int) = _; omega
+      rw [h, S.intCast_sub_nat, S.add_comm]
+      rfl
+    | negSucc b =>
+      have h : (Int.negSucc a + Int.negSucc b) = -(((a + 1 + (b + 1) : Nat) : Int)) := by
+        change (-((a + 1 : Nat) : Int)) + (-((b + 1 : Nat) : Int)) = _; omega
+      rw [h, S.intCast_neg, S.intCast_ofNat, S.natCast_add, S.neg_add_rev]
+      rfl
+
+public theorem intCast_mul {R : Type} (S : ExactScalarRing R) (x y : Int) :
+    S.intCast (x * y) = S.mul (S.intCast x) (S.intCast y) := by
+  cases x with
+  | ofNat a =>
+    cases y with
+    | ofNat b => exact S.natCast_mul a b
+    | negSucc b =>
+      have h : Int.ofNat a * Int.negSucc b = -(((a * (b + 1) : Nat) : Int)) := by
+        change (a : Int) * (-((b + 1 : Nat) : Int)) = _; grind
+      rw [h, S.intCast_neg, S.intCast_ofNat, S.natCast_mul]
+      change S.neg (S.mul (S.natCast a) (S.natCast (b + 1))) = S.mul (S.natCast a) (S.neg (S.natCast (b + 1)))
+      exact (S.mul_neg _ _).symm
+  | negSucc a =>
+    cases y with
+    | ofNat b =>
+      have h : Int.negSucc a * Int.ofNat b = -((((a + 1) * b : Nat) : Int)) := by
+        change (-((a + 1 : Nat) : Int)) * (b : Int) = _; grind
+      rw [h, S.intCast_neg, S.intCast_ofNat, S.natCast_mul]
+      change S.neg (S.mul (S.natCast (a + 1)) (S.natCast b)) = S.mul (S.neg (S.natCast (a + 1))) (S.natCast b)
+      exact (S.neg_mul _ _).symm
+    | negSucc b =>
+      have h : Int.negSucc a * Int.negSucc b = (((a + 1) * (b + 1) : Nat) : Int) := by
+        change (-((a + 1 : Nat) : Int)) * (-((b + 1 : Nat) : Int)) = _; grind
+      rw [h, S.intCast_ofNat, S.natCast_mul]
+      change S.mul (S.natCast (a + 1)) (S.natCast (b + 1)) =
+             S.mul (S.neg (S.natCast (a + 1))) (S.neg (S.natCast (b + 1)))
+      rw [S.neg_mul, S.mul_neg, S.neg_neg]
+
+/-- Natural-number exponentiation in an `ExactScalarRing`. -/
+public def ringPow {R : Type} (S : ExactScalarRing R) (a : R) : Nat → R
+  | 0 => S.one
+  | k + 1 => S.mul a (ringPow S a k)
+
 end ExactScalarRing
 
-/-- Positive-definite exact field extension (e.g., $\mathbb{R}$, $\mathbb{C}$, or any
-    subfield of $\mathbb{C}$), capturing literal Hilbert-space inner-product positivity
-    needed for `ISQLS(4)` non-existence. -/
+/-- Positive-definite exact integral domain with Hermitian conjugation (e.g., $\mathbb{Z}$,
+    $\mathbb{R}$, $\mathbb{C}$, or any subring of $\mathbb{C}$), capturing literal Hilbert-space
+    inner-product positivity needed for `ISQLS(4)` non-existence. -/
 public structure PositiveDefiniteField (R : Type) extends ExactScalarRing R where
   one_ne_zero : one ≠ zero
   mul_eq_zero : ∀ a b, mul a b = zero → a = zero ∨ b = zero
   sum_sq_eq_zero : ∀ {n : Nat} (f : Fin n → R),
     (Fin.foldl n (fun acc i => add acc (mul (conj (f i)) (f i))) zero) = zero →
     ∀ i, f i = zero
+
+/-- True positive-definite division field (with multiplicative inverses, e.g., $\mathbb{Q}$,
+    $\mathbb{R}$, $\mathbb{C}$, $\mathbb{Q}(\sqrt{d})$), supporting projective ray scaling and
+    maximal-cardinality preservation under Quantum Direct Product. -/
+public structure ExactField (R : Type) extends PositiveDefiniteField R where
+  inv : R → R
+  mul_inv_cancel : ∀ a, a ≠ zero → mul a (inv a) = one
+
+namespace ExactField
+
+public theorem inv_mul_cancel {R : Type} (F : ExactField R) {a : R} (ha : a ≠ F.zero) :
+    F.mul (F.inv a) a = F.one := by
+  rw [F.mul_comm, F.mul_inv_cancel a ha]
+
+public theorem mul_ne_zero {R : Type} (F : ExactField R) {a b : R}
+    (ha : a ≠ F.zero) (hb : b ≠ F.zero) : F.mul a b ≠ F.zero := by
+  intro h
+  cases F.mul_eq_zero a b h with
+  | inl h0 => exact ha h0
+  | inr h0 => exact hb h0
+
+public theorem inv_ne_zero {R : Type} (F : ExactField R) {a : R} (ha : a ≠ F.zero) :
+    F.inv a ≠ F.zero := by
+  intro h0
+  have h1 := F.mul_inv_cancel a ha
+  rw [h0, F.toExactScalarRing.mul_zero] at h1
+  exact F.one_ne_zero h1.symm
+
+end ExactField
 
 end
 end QlsFrontier

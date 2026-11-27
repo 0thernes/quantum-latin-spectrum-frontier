@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Informational-only 6-kernel Lean, 11-engine polyglot, paper & provenance CI (Build Standard R1-R4)
+# Informational-only 6-kernel Lean, 11-engine polyglot, CBMC, paper & provenance CI (Build Standard R1-R4)
 name: CI
 
 on:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install bubblewrap for paranoid kernel sandboxing
         run: |
@@ -37,7 +37,7 @@ jobs:
           lake build
           lake build PalomarChallenge
 
-      - name: Audit axioms (32/32 strictly within propext, Classical.choice, Quot.sound)
+      - name: Audit axioms (43/43 strictly within propext, Classical.choice, Quot.sound + verbatim README parity)
         working-directory: lean
         run: |
           lake env lean VerifyAxioms.lean > ../results/ci_lean_axioms.txt
@@ -51,7 +51,7 @@ jobs:
           lake env leanchecker --fresh PalomarSolution
           lake env leanchecker-paranoid --fresh PalomarSolution
 
-      - name: Replay all 22 Palomar targets across all 6 independent kernels
+      - name: Replay all 28 Palomar targets across all 6 independent kernels
         working-directory: lean
         run: |
           lake check --paranoid
@@ -94,7 +94,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -105,16 +105,16 @@ jobs:
           cargo test --release
           cargo run --release
 
-  native-asm-c11-cpp20-zig:
-    name: x86-64 NASM, ISO C11 (ASan/UBSan + Fuzz), C++20 & Zig
+  native-asm-c11-cpp20-zig-cbmc:
+    name: x86-64 NASM, ISO C11 (ASan/UBSan + Fuzz + CBMC), C++20 & Zig
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Install NASM
+      - name: Install NASM & CBMC
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq nasm
+          sudo apt-get install -y -qq nasm cbmc
 
       - name: Install Zig
         uses: mlugg/setup-zig@v2
@@ -127,13 +127,14 @@ jobs:
           make clean
           make test
 
-      - name: ISO C11 (-Werror), 100k Fuzz & ASan+UBSan
+      - name: ISO C11 (-Werror), 100k Fuzz, ASan+UBSan & CBMC Bounded Model Checking
         working-directory: c
         run: |
           make clean
           make test
           make clean
           make SAN_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" test
+          make cbmc
 
       - name: C++20 (-Werror) quadratic ring verifier
         working-directory: cpp
@@ -151,13 +152,13 @@ jobs:
     name: Tsotchke Quantum Stack (Moonlab, QGTL, QRNG) & Python Exact Suite
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -178,9 +179,11 @@ jobs:
           gcc -std=c11 -O2 -Wall -Wextra -Werror qls_qrng.c -o qls_qrng
           ./qls_qrng
 
-      - name: Run Python exact oracle, differential test suite & anti-drift checks
+      - name: Run Python exact oracle, surgical mutation suite, differential tests & anti-drift checks
         run: |
           python examples/quickstart_demo.py
+          python reference/oracle.py
+          python scripts/mutation_check.py
           python tests/test_all.py
           pytest -v tests/test_all.py
           python scripts/check_readme_axioms.py
@@ -189,7 +192,7 @@ jobs:
     name: AMS-LaTeX, Clean-Room arXiv, Timestamps & SLSA Provenance
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Tectonic
         run: |
@@ -219,7 +222,8 @@ jobs:
 
       - name: Generate SLSA build provenance attestation
         if: github.event_name == 'push'
-        uses: actions/attest-build-provenance@v2
+        continue-on-error: true
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             dist/Donahue_2026_Quantum_Latin_Spectrum_Frontier.pdf
@@ -229,13 +233,47 @@ jobs:
             data/MANIFEST.sha256.ots
 
   lint-audit-security:
-    name: Build Standard v1.2.0 Audit & Secret Scan (Report-Only)
+    name: Build Standard v1.2.0 Audit, Ruff/Mypy & Security Scan (Report-Only)
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
       - name: Build Standard v1.2.0 Audit
-        run: bash scripts/audit-repo.sh .
-      - name: Secret & placeholder scan
+        run: bash scripts/audit-repo.sh --json audit.json --markdown "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Python Static Analysis (ruff & mypy, report-only B17/B18)
         run: |
-          ! grep -rnE "(ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" . --exclude-dir=.git --exclude-dir=.lake --exclude-dir=target
+          pip install -q ruff mypy
+          ruff check reference/ tests/ examples/ scripts/ python/ || true
+          mypy --ignore-missing-imports reference/oracle.py tests/test_all.py scripts/check_readme_axioms.py scripts/mutation_check.py || true
+
+      - name: gitleaks full-history secret scan (pinned SHA-256, report-only B35)
+        run: |
+          curl -sSfL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz" | sha256sum -c -
+          tar xzf gitleaks.tgz gitleaks
+          ./gitleaks detect --source . --redact --no-banner --exit-code 0 --report-format json --report-path gitleaks.json
+          echo "gitleaks findings: $(grep -c '"RuleID"' gitleaks.json || true)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: osv-scanner dependency vulnerability scan (pinned SHA-256, report-only B35)
+        run: |
+          curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  osv-scanner" | sha256sum -c -
+          chmod +x osv-scanner
+          ./osv-scanner --recursive . > osv.txt 2>&1 || true
+          { echo '### osv-scanner'; echo '```'; tail -n 40 osv.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: audit-and-security-reports
+          path: |
+            audit.json
+            gitleaks.json
+            osv.txt

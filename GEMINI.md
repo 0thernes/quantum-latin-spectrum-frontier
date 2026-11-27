@@ -1,3 +1,4 @@
-# Gemini Instructions (`GEMINI.md`)
+@./AGENTS.md
 
-See [`AGENTS.md`](AGENTS.md) for canonical repository rules, Lean 4.35.0 six-kernel verification commands, polyglot build checks, and strict epistemic integrity rules.
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Gemini CLI / Antigravity: AGENTS.md above is canonical. Keep this file a pointer only. -->

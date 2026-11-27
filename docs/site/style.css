@@ -56,6 +56,19 @@ figure img { width: 100%; height: auto; display: block; }
 figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.5rem; }
 .control-row { margin: 1rem 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .readout-box { background: #f1f5f9; border-left: 4px solid var(--green); padding: 0.8rem 1rem; border-radius: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; margin-bottom: 1rem; }
+.dag-shell { margin: 1rem 0 1.4rem; padding: 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; }
+.dag-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.dag-btn { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.65rem; font-size: 0.82rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+.dag-btn[aria-pressed="true"] { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+.dag-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+#dag-svg { width: 100%; height: auto; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.75rem; }
+.dag-edge { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+.dag-edge.active { stroke: var(--orange); stroke-width: 2.6; }
+.dag-node rect { fill: #f1f5f9; stroke: var(--blue); stroke-width: 1.8; rx: 6; }
+.dag-node.selected rect { fill: var(--blue); stroke: #0f172a; stroke-width: 2.4; }
+.dag-node.dep rect { fill: #e0f2fe; stroke: var(--green); stroke-width: 2.2; }
+.dag-node text { font-family: ui-monospace, Consolas, monospace; font-size: 11px; fill: #0f172a; font-weight: 600; pointer-events: none; }
+.dag-node.selected text { fill: #ffffff; }
 #mc7-canvas { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; background: #ffffff; }
 .site-footer { background: #0f172a; color: #cbd5e1; padding: 1.25rem 0; font-size: 0.875rem; }
 @media (max-width: 640px) {

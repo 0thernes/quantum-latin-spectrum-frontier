@@ -4,7 +4,7 @@ name: "quantum-latin-spectrum-frontier"
 description: "Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all orders v >= 8 (87/87 cases) and resolving MCISQLS(n) across all open congruence classes modulo 4."
 owner: "0thernes"
 year: "2026"
-version: "1.0.0"
+version: "2.0.0"
 archive_id: "0TH-2026-023"
 project_type: research
 stack: [lean4, rust, zig, c11, cpp20, asm, eshkol, python, latex, web]
@@ -40,14 +40,14 @@ items:
   A38: {status: done, note: "Interactive Proof Blueprint & Quantum-Latin Observatory satisfy WCAG 2.2 AA: skip-link, keyboard tablist, aria-live polite announcements, prefers-reduced-motion, strict CSP, Okabe-Ito palette."}
   B03: {status: done, note: "Deterministic bit-for-bit witness JSON, Lean certificates, vector figures, PDF, and arXiv tarball reproduction."}
   B05: {status: done, note: "Every headline theorem has explicit falsifiable Lean theorems and tests in tests/test_all.py."}
-  B06: {status: done, note: "AdversarialTests.lean (6 formal boundary refutations), 72/72 C11 mutation kill, Rust tamper test, and CI comparator tamper gate."}
+  B06: {status: done, note: "AdversarialTests.lean (7 formal boundary refutations incl. MCISQLS(16)), 72/72 C11 mutation kill, 10/10 Python oracle mutation kill (scripts/mutation_check.py), Rust tamper test, and CI comparator tamper gate."}
   B07: {status: done, note: "Regression suite locks p=23 card 528, v=9 (13/13), v=11 (73/73), ISQLS(4) impossibility, and MCISQLS(7,8,9,11,16,17,19)."}
   B08: {status: done, note: "Frozen golden JSON datasets in data/ verified against SHA-256 manifest, DigiCert RFC 3161 .tsr, and Bitcoin .ots timestamps."}
-  B11: {status: done, note: "11-engine differential verification across Lean 4.35.0, x86-64 NASM, ISO C11, C++20, safe Rust, Zig, Eshkol, Python Fraction oracle, Moonlab, QGTL, and QRNG."}
-  B12: {status: done, note: "reference/oracle.py independently verifies exact Fraction and Q(sqrt(d)) arithmetic with zero third-party dependencies."}
+  B11: {status: done, note: "11-engine differential verification across Lean 4.35.0, x86-64 NASM, ISO C11+CBMC, C++20, safe Rust, Zig, Eshkol, Python Fraction/SymPy oracle, Moonlab, QGTL, and QRNG."}
+  B12: {status: done, note: "reference/oracle.py dynamically verifies all 9 MCISQLS, POA(5,20), QLS(5,25), Petrescu, Björck, and W_R with zero third-party deps; verify_spectrum_exact_symbolic.py verifies 101/101 recipes zero-float."}
   B14: {status: done, note: "Property-based and metamorphic tests verify Björck shift invariance and 961-point rational family identities."}
-  B20: {status: done, note: "Exact integer, quadratic-ring, biquadratic-ring, and Eisenstein cyclotomic arithmetic in all proof engines; numerical frontier isolated in data/numerical_frontier.json."}
-  B22: {status: done, note: "Zero-Mathlib Lean 4.35.0 formalization (22 Palomar targets, 32 audited declarations) verified across 6 independent kernels."}
-  B23: {status: n/a, note: "Full deductive Lean 4.35.0 proofs supersede finite-state model checking."}
+  B20: {status: done, note: "Exact integer, quadratic-ring, biquadratic-ring, 16-dim number-field, and Eisenstein cyclotomic arithmetic in all proof engines; numerical frontier isolated in data/numerical_frontier.json."}
+  B22: {status: done, note: "Zero-Mathlib Lean 4.35.0 formalization (28 Palomar targets, 43 audited declarations) verified across 6 independent kernels."}
+  B23: {status: n/a, note: "Full deductive Lean 4.35.0 proofs supersede finite-state protocol model checking."}
   B24: {status: done, note: "Mathematical core proved in Lean 4.35.0; independent verifiers in zero-dependency #![forbid(unsafe_code)] Rust and Zig."}
-  B25: {status: n/a, note: "Mathematical core proved in Lean 4; C11/C++20/ASM verifiers audited with -Werror -Wconversion -Wshadow, ASan+UBSan, and 100k fuzzing."}
+  B25: {status: done, note: "CBMC bounded model checking (c/cbmc_qls.c) verifies signed-overflow freedom and exact algebraic ring laws, plus -Werror -Wconversion -Wshadow, ASan+UBSan, and 100k fuzzing."}

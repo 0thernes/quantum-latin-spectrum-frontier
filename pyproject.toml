@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 [project]
 name = "quantum-latin-spectrum-frontier"
-version = "1.0.0"
+version = "2.0.0"
 description = "Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the QLS cardinality spectrum for all v >= 8 and resolving MCISQLS(n) across all congruence classes mod 4."
 readme = "README.md"
 license = {text = "Apache-2.0"}

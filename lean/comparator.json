@@ -4,9 +4,14 @@
   "theorem_names": [
     "Palomar.thm_isqls4_impossible",
     "Palomar.thm_bjorck_non_cyclotomic",
+    "Palomar.thm_bjorck_alpha_pow_ne_one",
+    "Palomar.thm_hadamard_schur_isQLS",
     "Palomar.thm_dual_punctured_odd_order",
+    "Palomar.thm_dual_punctured_subspaces_disjoint",
     "Palomar.thm_group_covariant_mcisqls",
     "Palomar.thm_mcisqls_direct_product",
+    "Palomar.thm_mcisqls_direct_product_maximal",
+    "Palomar.thm_real_vecs_complex_sameRay_pm1",
     "Palomar.thm_mcisqls7_rational_family",
     "Palomar.thm_mcisqls11_rational_family",
     "Palomar.thm_bjorck_p23_card_528",
@@ -21,6 +26,7 @@
     "Palomar.thm_mcisqls_9_f32_golden",
     "Palomar.thm_mcisqls_11_third_int",
     "Palomar.thm_mcisqls_11_fifth_int",
+    "Palomar.thm_mcisqls_16_biquad",
     "Palomar.thm_mcisqls_17_int",
     "Palomar.thm_mcisqls_19_int",
     "Palomar.thm_adversarial_boundary_checks"

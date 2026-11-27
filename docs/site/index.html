@@ -4,17 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all v >= 8 (87/87 cases) and resolving MCISQLS(n) across all congruence classes modulo 4.">
+  <meta name="description" content="Zero-Mathlib Lean 4.35.0 six-kernel formalization (28 Palomar targets, 43 audited declarations) and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all v >= 8 (87/87 cases) and resolving MCISQLS(n) across all congruence classes modulo 4.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
-  <title>Quantum Latin Spectrum Frontier (0TH-2026-023) — Interactive Proof Blueprint</title>
+  <title>Quantum Latin Spectrum Frontier (0TH-2026-023 · v2.0.0) — Interactive Proof Blueprint</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" role="banner">
     <div class="container">
-      <p class="eyebrow">0TH-2026-023 · Zero-Mathlib Lean 4.35.0 Six-Kernel Formalization · 11-Engine Polyglot Audit</p>
+      <p class="eyebrow">0TH-2026-023 · v2.0.0 · Zero-Mathlib Lean 4.35.0 Six-Kernel Formalization · 11-Engine Polyglot &amp; CBMC Audit</p>
       <h1>Quantum Latin Spectrum Frontier</h1>
       <p class="subtitle">Exact Closure of the Quantum Latin Square Cardinality Spectrum for All Orders <em>v</em> ≥ 8 (87/87 Cases, including QLS(23, 528)) and Resolution of MCISQLS(<em>n</em>) Across All Congruence Classes Modulo 4</p>
       <p class="author-line">Alexander Stephen Donahue · Independent Researcher, Spokane, WA, USA · <a href="https://orcid.org/0009-0006-8168-9648" rel="noopener noreferrer">ORCID 0009-0006-8168-9648</a> · <a href="https://github.com/0thernes/quantum-latin-spectrum-frontier" rel="noopener noreferrer">GitHub Repository</a></p>
@@ -24,20 +24,20 @@
   <main id="main-content" class="container" role="main">
     <section aria-labelledby="kpi-heading" class="kpi-grid">
       <h2 id="kpi-heading" class="sr-only">Key Research Metrics</h2>
-      <article class="kpi-card"><span class="kpi-val">87 / 87</span><span class="kpi-lbl">All open QLS cases v ≥ 8 closed (100%, incl. QLS(23, 528))</span></article>
-      <article class="kpi-card"><span class="kpi-val">7 Orders</span><span class="kpi-lbl">Exact MCISQLS across 0, 1, 3 mod 4</span></article>
-      <article class="kpi-card"><span class="kpi-val">22 Targets</span><span class="kpi-lbl">Lean 4.35.0 6-kernel Palomar (0 sorry)</span></article>
-      <article class="kpi-card"><span class="kpi-val">11 Engines</span><span class="kpi-lbl">Lean · ASM · C11 · C++20 · Rust · Zig · Eshkol · Stack</span></article>
+      <article class="kpi-card"><span class="kpi-val">87 / 87</span><span class="kpi-lbl">All open QLS cases v ≥ 8 closed zero-float (incl. QLS(23, 528))</span></article>
+      <article class="kpi-card"><span class="kpi-val">7 / 7 Lean</span><span class="kpi-lbl">All MCISQLS(7,8,9,11,16,17,19) kernel-verified</span></article>
+      <article class="kpi-card"><span class="kpi-val">28 Targets</span><span class="kpi-lbl">Lean 4.35.0 6-kernel Palomar (43 audited decls, 0 sorry)</span></article>
+      <article class="kpi-card"><span class="kpi-val">11 Engines</span><span class="kpi-lbl">Lean · ASM · C11/CBMC · C++20 · Rust · Zig · Eshkol · Stack</span></article>
     </section>
 
     <section aria-labelledby="tier-heading" class="tier-banner">
       <h2 id="tier-heading" class="sr-only">Epistemic Verification Tiers</h2>
-      <p><strong>Epistemic Tiers:</strong> <code>[LEAN-6K]</code> Six-kernel Lean 4.35.0 proof · <code>[EXACT-COMP]</code> Exact symbolic / rational computation · <code>[PAPER]</code> Analytic proof · <code>[NUMERICAL]</code> Double-precision witness (not exact proof) · <code>[OPEN]</code> Unresolved frontier (QLS(7) 14/19 exact + 5 numerical; MCOQLS(d&lt;64) open).</p>
+      <p><strong>Epistemic Tiers:</strong> <code>[LEAN-6K]</code> Six-kernel Lean 4.35.0 proof · <code>[EXACT-COMP]</code> Zero-float exact algebraic computation (101/101 spectrum recipes over Q(i,√2,√3,√5) + SymPy POA(6,28)) · <code>[PAPER]</code> Analytic proof · <code>[NUMERICAL]</code> Double-precision witness (not exact proof) · <code>[OPEN]</code> Unresolved frontier (QLS(7) 14/19 exact + 5 numerical; MCOQLS(d&lt;64) open).</p>
     </section>
 
     <nav aria-label="Interactive Research Views">
       <div role="tablist" aria-label="Interactive Research Views" class="tablist">
-        <button type="button" role="tab" id="tab-blueprint" aria-selected="true" aria-controls="panel-blueprint" tabindex="0">Proof Blueprint (22 Lean Targets)</button>
+        <button type="button" role="tab" id="tab-blueprint" aria-selected="true" aria-controls="panel-blueprint" tabindex="0">Proof Blueprint &amp; DAG (28 Targets)</button>
         <button type="button" role="tab" id="tab-spectrum" aria-selected="false" aria-controls="panel-spectrum" tabindex="-1">Spectrum Closure &amp; Figures</button>
         <button type="button" role="tab" id="tab-mcisqls" aria-selected="false" aria-controls="panel-mcisqls" tabindex="-1">Interactive MCISQLS(7)(t) Explorer</button>
         <button type="button" role="tab" id="tab-stack" aria-selected="false" aria-controls="panel-stack" tabindex="-1">11-Engine Polyglot &amp; Quantum Stack</button>
@@ -46,8 +46,13 @@
     <div id="live-status" class="sr-only" aria-live="polite"></div>
 
     <section id="panel-blueprint" role="tabpanel" aria-labelledby="tab-blueprint" class="panel">
-      <h2>Formal Proof Dependency Graph &amp; Axiom Ledger</h2>
-      <p>Every production Lean 4.35.0 module compiles with zero Mathlib, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and axioms strictly within <code>{propext, Classical.choice, Quot.sound}</code>.</p>
+      <h2>Interactive Formal Proof Dependency DAG &amp; Axiom Ledger</h2>
+      <p>Every production Lean 4.35.0 module compiles with zero Mathlib, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and axioms strictly within <code>{propext, Classical.choice, Quot.sound}</code>. Select any module node below to inspect its formal dependencies and exported declarations.</p>
+      <div class="dag-shell">
+        <div id="dag-controls" class="dag-controls" role="group" aria-label="Lean 4.35.0 Module Dependency Nodes"></div>
+        <svg id="dag-svg" viewBox="0 0 920 290" role="img" aria-label="Directed acyclic dependency graph of the zero-Mathlib Lean 4.35.0 formalization modules from Rings to PalomarSolution"></svg>
+        <div id="dag-detail" class="readout-box" aria-live="polite"></div>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Palomar Target</th><th scope="col">Tier</th><th scope="col">Mathematical Statement</th><th scope="col">Axiom Footprint</th></tr></thead>
@@ -59,8 +64,8 @@
     <section id="panel-spectrum" role="tabpanel" aria-labelledby="tab-spectrum" class="panel" hidden>
       <h2>Complete Spectrum Closure (v ≥ 8) &amp; Vector Figures</h2>
       <div class="fig-grid">
-        <figure><img src="figures/fig1_spectrum_closure.svg" alt="Bar chart showing 87 of 87 open QLS cardinality cases closed for v greater than or equal to 8 and complete QLS(7) spectrum map"><figcaption>Fig. 1 — Complete closure of all v ≥ 8 QLS spectra (including QLS(23, 528)) and QLS(7) map (14/19 exact, 5 honest 10⁻¹⁵ tail).</figcaption></figure>
-        <figure><img src="figures/fig2_mcisqls_matrices.svg" alt="Heatmaps of the 7 exact MCISQLS core matrices for orders 7, 8, 9, 11, 16, 17, 19 and mod-4 closure summary"><figcaption>Fig. 2 — Seven brand-new exact MCISQLS(n) covariant matrices spanning all open residue classes modulo 4.</figcaption></figure>
+        <figure><img src="figures/fig1_spectrum_closure.svg" alt="Bar chart showing 87 of 87 open QLS cardinality cases closed for v greater than or equal to 8 and complete QLS(7) spectrum map"><figcaption>Fig. 1 — Complete zero-float closure of all v ≥ 8 QLS spectra (including QLS(23, 528)) and QLS(7) map (14/19 exact, 5 honest 10⁻¹⁵ tail).</figcaption></figure>
+        <figure><img src="figures/fig2_mcisqls_matrices.svg" alt="Heatmaps of the 7 exact MCISQLS core matrices for orders 7, 8, 9, 11, 16, 17, 19 and mod-4 closure summary"><figcaption>Fig. 2 — Seven brand-new exact MCISQLS(n) covariant matrices spanning all open residue classes modulo 4 (all 7 kernel-verified in Lean 4.35.0).</figcaption></figure>
         <figure><img src="figures/fig3_odd_order_poa5.svg" alt="Dual-Punctured Odd-Order block decomposition diagram and 20-ray Golden-Ratio POA(5) matrix"><figcaption>Fig. 3 — Dual-Punctured Odd-Order Decomposition (v = 2m - 1) and Golden-Ratio POA(5, 20).</figcaption></figure>
         <figure><img src="figures/fig4_qgtl_moonlab_stack.svg" alt="QGTL Fubini-Study quantum metric curve g_tt(t) and Moonlab 3-qubit UEB residual bars"><figcaption>Fig. 4 — Classical QGTL Fubini–Study metric g_tt(t) and Moonlab 3-qubit 64-operator UEB simulation.</figcaption></figure>
       </div>
@@ -91,7 +96,7 @@
 
   <footer class="site-footer" role="contentinfo">
     <div class="container">
-      <p>Code: Apache-2.0 · Paper, Docs, Figures, Data: CC-BY-4.0 · Vendored third_party/: MIT · © 2026 Alexander Stephen Donahue</p>
+      <p>Code: Apache-2.0 · Paper, Docs, Figures, Data: CC-BY-4.0 · Vendored third_party/: MIT · © 2026 Alexander Stephen Donahue · v2.0.0</p>
     </div>
   </footer>
   <script src="app.js" defer></script>

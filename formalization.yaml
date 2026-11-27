@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Palomar Registry metadata (Playbook v1.3 / submit.palomar-registry.org)
+schema_version: "1.0"
+title: "Exact Closure of the Quantum Latin Square Cardinality Spectrum (v >= 8) and Resolution of MCISQLS(n) Across All Congruence Classes Modulo 4"
+archive_id: "0TH-2026-023"
+version: "2.0.0"
+repository: "https://github.com/0thernes/quantum-latin-spectrum-frontier"
+lean_directory: "lean"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+comparator_config: "lean/comparator.json"
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+    role: "Conceptualization, Methodology, Formal Statement Audit, Validation, Writing"
+origin:
+  type: "original-research-and-formalization"
+  related_preprints:
+    - id: "arXiv:2607.19969"
+      authors: "Zhang, Lv, Cao (2026)"
+      relevance: "Open QLS cardinality spectrum cases at v in {7, 9, 11, 23}"
+    - id: "arXiv:2608.12607"
+      authors: "Das, Kumar (2026)"
+      relevance: "POA(6, 28) building block re-verified symbolically"
+    - id: "arXiv:2609.24653"
+      authors: "Zhang, Cao (2026)"
+      relevance: "Open MCISQLS(n) classes n = 0, 1, 3 (mod 4) and direct-product parity restriction"
+    - id: "arXiv:2609.29070"
+      authors: "Lv, Zhang, Cao (2026)"
+      relevance: "MCOQLS(d < 64) explicitly left open"
+automation_and_ai:
+  disclosed: true
+  tools:
+    - name: "Google Antigravity / Gemini"
+      scope: "Algebraic ansatz exploration, Lean 4 tactic synthesis, polyglot verifier engineering, manuscript drafting"
+      human_oversight: "Author directed problem selection, audited statement fidelity, inspected definitions/non-vacuity/adversarial tests, and verified all machine-checked outputs."
+  ai_authorship: false
+verification_trust_base:
+  kernels:
+    - "lean (4.35.0)"
+    - "leanchecker-paranoid"
+    - "lean4lean"
+    - "nanoda"
+    - "con-leche"
+    - "con-ron"
+  targets_count: 28
+  audited_declarations_count: 43
+  non_vacuity_witnesses_count: 8
+  adversarial_refutations_count: 7
+  sorry_count_production: 0
+  native_decide_count: 0
+limitations:
+  - "QLS(7) values {37, 38, 39, 40, 42} have 10^-15 double-precision numerical witnesses only; exact algebraic closure remains OPEN."
+  - "86 individual block-combination recipes for QLS(9) (13/13) and QLS(11) (73/73) are verified in exact zero-float symbolic arithmetic (SymPy + Python Fraction oracle), while the underlying Dual-Punctured Odd-Order theorem, Björck C_23 (528), POA(5, 20), QLS(5, 25), QLS(7, 41), QLS(7, 45), and all seven MCISQLS(7,8,9,11,16,17,19) witnesses are kernel-checked in Lean 4.35.0."
+  - "Small-order MCISQLS(n) exceptions n in {5, 12, 13, 15, 20, 32}, non-symmetric MCIQLS(6), and MCOQLS(d < 64) remain OPEN."
+  - "Moonlab, QGTL, QRNG, and Eshkol stages are classical CPU computations outside the Lean 4 proof trust base."
+review_status: "Independent preprint; no external peer review or journal acceptance claimed."
+licenses:
+  code: "Apache-2.0"
+  documentation_and_data: "CC-BY-4.0"
