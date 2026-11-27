@@ -1,0 +1,7 @@
+ESHKOL exact algebraic + tangent-space verification (classical computation, outside Lean trust base)
+ESHKOL mcisqls7_ortho 1
+ESHKOL mcisqls7_sym 1
+ESHKOL mcisqls11_ortho 1
+ESHKOL rational_curves_1681_pts_and_tangents 1
+ESHKOL bjorck_p23_mod_invariant_50_steps 1
+ESHKOL-PASS

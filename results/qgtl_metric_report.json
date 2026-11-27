@@ -1,0 +1,33 @@
+{
+  "engine": "qgtl-diffgeo",
+  "honest_label": "Classical double-precision Fubini-Study geometry (outside Lean proof base)",
+  "mcisqls8_rays": 36,
+  "mcisqls8_orth_pairs": 450,
+  "mcisqls8_min_fs_distance": 0.785398163397,
+  "mcisqls8_max_orth_dev": 0.000e+00,
+  "mcisqls7_curve_max_g_tt_err": 1.291e-08,
+  "mcisqls7_curve_samples": [
+    {"t": -5.00, "g_tt_qgtl": 0.0156250068, "g_tt_analytic": 0.0156250000},
+    {"t": -4.50, "g_tt_qgtl": 0.0215470031, "g_tt_analytic": 0.0215470078},
+    {"t": -4.00, "g_tt_qgtl": 0.0302457448, "g_tt_analytic": 0.0302457467},
+    {"t": -3.50, "g_tt_qgtl": 0.0431776004, "g_tt_analytic": 0.0431776016},
+    {"t": -3.00, "g_tt_qgtl": 0.0624999941, "g_tt_analytic": 0.0625000000},
+    {"t": -2.50, "g_tt_qgtl": 0.0911356380, "g_tt_analytic": 0.0911356355},
+    {"t": -2.00, "g_tt_qgtl": 0.1322314148, "g_tt_analytic": 0.1322314050},
+    {"t": -1.50, "g_tt_qgtl": 0.1869978062, "g_tt_analytic": 0.1869978086},
+    {"t": -1.00, "g_tt_qgtl": 0.2499999987, "g_tt_analytic": 0.2500000000},
+    {"t": -0.50, "g_tt_qgtl": 0.3043995115, "g_tt_analytic": 0.3043995244},
+    {"t": 0.00, "g_tt_qgtl": 0.3265306029, "g_tt_analytic": 0.3265306122},
+    {"t": 0.50, "g_tt_qgtl": 0.3043995170, "g_tt_analytic": 0.3043995244},
+    {"t": 1.00, "g_tt_qgtl": 0.2499999987, "g_tt_analytic": 0.2500000000},
+    {"t": 1.50, "g_tt_qgtl": 0.1869978062, "g_tt_analytic": 0.1869978086},
+    {"t": 2.00, "g_tt_qgtl": 0.1322313926, "g_tt_analytic": 0.1322314050},
+    {"t": 2.50, "g_tt_qgtl": 0.0911356269, "g_tt_analytic": 0.0911356355},
+    {"t": 3.00, "g_tt_qgtl": 0.0624999941, "g_tt_analytic": 0.0625000000},
+    {"t": 3.50, "g_tt_qgtl": 0.0431775948, "g_tt_analytic": 0.0431776016},
+    {"t": 4.00, "g_tt_qgtl": 0.0302457504, "g_tt_analytic": 0.0302457467},
+    {"t": 4.50, "g_tt_qgtl": 0.0215470031, "g_tt_analytic": 0.0215470078},
+    {"t": 5.00, "g_tt_qgtl": 0.0156250013, "g_tt_analytic": 0.0156250000}
+  ],
+  "all_passed": true
+}

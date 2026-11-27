@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Ten-class hardening finding taxonomy (Build Standard v1.2.0 Rule R7)
+name	color	description
+bug	d73a4a	Broken or incorrect logic/implementation
+error	b60205	Hard failure, compile error, or test rejection
+issue	fbca04	Hygiene, formatting, SPDX, or non-critical defect
+problem	d93f0b	Structural or algorithmic obstacle
+concern	f9d0c4	Epistemic, security, or maintainability risk
+dilemma	5319e7	Design tradeoff requiring explicit architectural decision
+conflict	e99695	Contradiction across files, versions, licenses, or claims
+gap	0075ca	Missing required artifact, test, or documentation
+hole	000000	Verification, CSP, or axiom soundness loophole
+blindspot	7057ff	Previously uninspected failure mode or edge case
+errata	0052cc	Mathematical erratum or citation correction

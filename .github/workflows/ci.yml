@@ -1,0 +1,241 @@
+# SPDX-License-Identifier: Apache-2.0
+# Informational-only 6-kernel Lean, 11-engine polyglot, paper & provenance CI (Build Standard R1-R4)
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  lean-6kernel:
+    name: Lean 4.35.0 (6 Independent Proof Kernels + Negative Tamper Gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install bubblewrap for paranoid kernel sandboxing
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build zero-Mathlib library & PalomarChallenge
+        working-directory: lean
+        run: |
+          lake build
+          lake build PalomarChallenge
+
+      - name: Audit axioms (32/32 strictly within propext, Classical.choice, Quot.sound)
+        working-directory: lean
+        run: |
+          lake env lean VerifyAxioms.lean > ../results/ci_lean_axioms.txt
+          cat ../results/ci_lean_axioms.txt
+          diff -u ../results/lean_axioms.txt ../results/ci_lean_axioms.txt
+          python3 ../scripts/check_readme_axioms.py
+
+      - name: Standalone leanchecker & leanchecker-paranoid
+        working-directory: lean
+        run: |
+          lake env leanchecker --fresh PalomarSolution
+          lake env leanchecker-paranoid --fresh PalomarSolution
+
+      - name: Replay all 22 Palomar targets across all 6 independent kernels
+        working-directory: lean
+        run: |
+          lake check --paranoid
+          lake comparator --config comparator.json --paranoid
+
+      - name: Tamper-injecting negative comparator & axiom-gate test
+        run: |
+          rm -rf /tmp/neg_lean_test
+          cp -r lean /tmp/neg_lean_test
+          # Test 1: Inject sorry into PalomarSolution.lean and assert comparator rejects it
+          python3 -c '
+          p = "/tmp/neg_lean_test/PalomarSolution.lean"
+          s = open(p).read()
+          old = "public theorem thm_isqls4_impossible : Stmt_isqls4_impossible := Solution.prove_isqls4_impossible"
+          assert old in s, "target line not found"
+          open(p, "w").write(s.replace(old, "public theorem thm_isqls4_impossible : Stmt_isqls4_impossible := by sorry", 1))
+          '
+          (cd /tmp/neg_lean_test && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
+          # Test 2: Inject custom axiom into PalomarSolution.lean and assert comparator + axiom gate reject it
+          cp lean/PalomarSolution.lean /tmp/neg_lean_test/PalomarSolution.lean
+          python3 -c '
+          p = "/tmp/neg_lean_test/PalomarSolution.lean"
+          s = open(p).read()
+          old = "public theorem thm_isqls4_impossible : Stmt_isqls4_impossible := Solution.prove_isqls4_impossible"
+          assert old in s, "target line not found"
+          rep = "public axiom bogus_ci_axiom : Stmt_isqls4_impossible\npublic theorem thm_isqls4_impossible : Stmt_isqls4_impossible := bogus_ci_axiom"
+          open(p, "w").write(s.replace(old, rep, 1))
+          '
+          (cd /tmp/neg_lean_test && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
+          (cd /tmp/neg_lean_test && lake env lean VerifyAxioms.lean > /tmp/neg_axioms.txt)
+          grep -q "bogus_ci_axiom" /tmp/neg_axioms.txt
+          ! diff -u results/lean_axioms.txt /tmp/neg_axioms.txt >/dev/null
+          rm -rf /tmp/neg_lean_test /tmp/neg_axioms.txt
+
+  rust-matrix:
+    name: Rust Verifier (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Clippy (-D warnings), release tests & exact witness verification
+        working-directory: rust
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test --release
+          cargo run --release
+
+  native-asm-c11-cpp20-zig:
+    name: x86-64 NASM, ISO C11 (ASan/UBSan + Fuzz), C++20 & Zig
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install NASM
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nasm
+
+      - name: Install Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.14.1
+
+      - name: x86-64 NASM 128-bit Gram kernel (SysV ELF64)
+        working-directory: asm
+        run: |
+          make clean
+          make test
+
+      - name: ISO C11 (-Werror), 100k Fuzz & ASan+UBSan
+        working-directory: c
+        run: |
+          make clean
+          make test
+          make clean
+          make SAN_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" test
+
+      - name: C++20 (-Werror) quadratic ring verifier
+        working-directory: cpp
+        run: |
+          make clean
+          make test
+
+      - name: Zig zero-dependency verifier & unit tests
+        working-directory: zig
+        run: |
+          zig test verify_qls.zig
+          zig run verify_qls.zig
+
+  quantum-stack-and-python:
+    name: Tsotchke Quantum Stack (Moonlab, QGTL, QRNG) & Python Exact Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned Python dependencies
+        run: pip install -r requirements.lock.txt
+
+      - name: Moonlab 3-qubit WASM simulation (classical CPU)
+        working-directory: stack
+        run: node qls_moonlab.cjs
+
+      - name: QGTL Fubini-Study quantum metric & QRNG bit-exact C11 mixer
+        working-directory: stack
+        run: |
+          gcc -std=gnu11 -O2 -I ../third_party/qgtl/include -I ../third_party/qgtl/stub \
+            ../third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c \
+            qls_qgtl.c -o qls_qgtl -lm
+          ./qls_qgtl
+          gcc -std=c11 -O2 -Wall -Wextra -Werror qls_qrng.c -o qls_qrng
+          ./qls_qrng
+
+      - name: Run Python exact oracle, differential test suite & anti-drift checks
+        run: |
+          python examples/quickstart_demo.py
+          python tests/test_all.py
+          pytest -v tests/test_all.py
+          python scripts/check_readme_axioms.py
+
+  latex-and-provenance:
+    name: AMS-LaTeX, Clean-Room arXiv, Timestamps & SLSA Provenance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tectonic
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/tectonic
+
+      - name: Compile manuscript & assert zero TeX warnings/overfulls
+        run: |
+          mkdir -p paper/build
+          tectonic -X compile paper/main.tex --outdir paper/build --keep-logs
+          ! grep -E "Overfull|Underfull|LaTeX Warning|Package .* Warning|^! |Undefined" paper/build/main.log
+
+      - name: Clean-room compile dist/arxiv_submission.tar.gz
+        run: |
+          mkdir -p /tmp/arxiv_cleanroom/out
+          tar -xzf dist/arxiv_submission.tar.gz -C /tmp/arxiv_cleanroom
+          tectonic -X compile /tmp/arxiv_cleanroom/main.tex --outdir /tmp/arxiv_cleanroom/out
+          test -s /tmp/arxiv_cleanroom/out/main.pdf
+
+      - name: Verify SHA-256 manifests, RFC 3161/OTS timestamps & emit release SHA256SUMS
+        run: |
+          sha256sum -c data/MANIFEST.sha256
+          sha256sum -c MANIFEST.sha256
+          python3 scripts/stamp_timestamps.py --verify --negative-test
+          sha256sum dist/Donahue_2026_Quantum_Latin_Spectrum_Frontier.pdf dist/arxiv_submission.tar.gz MANIFEST.sha256 data/MANIFEST.sha256.tsr data/MANIFEST.sha256.ots > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Generate SLSA build provenance attestation
+        if: github.event_name == 'push'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_Quantum_Latin_Spectrum_Frontier.pdf
+            dist/arxiv_submission.tar.gz
+            MANIFEST.sha256
+            data/MANIFEST.sha256.tsr
+            data/MANIFEST.sha256.ots
+
+  lint-audit-security:
+    name: Build Standard v1.2.0 Audit & Secret Scan (Report-Only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Standard v1.2.0 Audit
+        run: bash scripts/audit-repo.sh .
+      - name: Secret & placeholder scan
+        run: |
+          ! grep -rnE "(ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" . --exclude-dir=.git --exclude-dir=.lake --exclude-dir=target

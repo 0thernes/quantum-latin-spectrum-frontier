@@ -1,0 +1,79 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\begin{tikzpicture}[scale=0.95]
+% Panel A: Bar chart of open vs closed QLS cases
+\begin{scope}[xshift=0cm,yshift=0.3cm]
+  \node[font=\small\bfseries] at (2.8,4.15) {A. Open QLS Cases Resolved ($v\ge 8$: $87/87 = 100\%$)};
+  \draw[oiDark,thick] (0,0) -- (5.7,0);
+  \draw[oiDark,thick] (0,0) -- (0,3.65);
+  \foreach \y/\yl in {0/0, 0.9/20, 1.8/40, 2.7/60, 3.6/80} {
+    \draw[gray!30,densely dotted] (0,\y) -- (5.7,\y);
+    \node[left,font=\scriptsize] at (0,\y) {\yl};
+  }
+  \node[rotate=90,font=\scriptsize] at (-0.65,1.8) {Cardinality values};
+  % v=7 (19,14,5), v=9 (13,13,0), v=11 (73,73,0), v=23 (1,1,0)  scale: 0.045 cm/unit
+  \foreach \x/\lbl/\a/\b/\c in {0.8/$v=7$/19/14/5, 2.2/$v=9$/13/13/0, 3.6/$v=11$/73/73/0, 5.0/$v=23$/1/1/0} {
+    \fill[oiGray!85] (\x-0.42,0) rectangle (\x-0.16,\a*0.045);
+    \node[above,font=\tiny\bfseries] at (\x-0.29,\a*0.045) {\a};
+    \fill[oiBlue] (\x-0.13,0) rectangle (\x+0.13,\b*0.045);
+    \node[above,font=\tiny\bfseries,oiBlue] at (\x,\b*0.045) {\b};
+    \fill[oiOrange] (\x+0.16,0) rectangle (\x+0.42,\c*0.045);
+    \node[above,font=\tiny\bfseries,oiVermilion] at (\x+0.29,\c*0.045) {\c};
+    \node[below,font=\scriptsize] at (\x,0) {\lbl};
+  }
+  \fill[oiGray!85] (0.2,3.25) rectangle (0.42,3.42); \node[right,font=\tiny] at (0.45,3.34) {Open in \cite{ZhangLvCao2026}};
+  \fill[oiBlue] (0.2,2.95) rectangle (0.42,3.12); \node[right,font=\tiny] at (0.45,3.04) {Exact closure (this work)};
+  \fill[oiOrange] (0.2,2.65) rectangle (0.42,2.82); \node[right,font=\tiny] at (0.45,2.74) {Numerical $10^{-15}$ tail (open)};
+\end{scope}
+% Panel B: QLS(7) complete spectrum grid
+\begin{scope}[xshift=7.0cm,yshift=0.55cm]
+  \node[font=\small\bfseries] at (2.05,3.90) {B. Complete $\mathrm{QLS}(7)$ Spectrum ($c=7\dots 49$)};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.00,3.12) {7};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiDark,text=white] at (0.68,3.12) {8};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (1.36,3.12) {9};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (2.04,3.12) {10};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (2.72,3.12) {11};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (3.40,3.12) {12};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (4.08,3.12) {13};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.00,2.60) {14};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.68,2.60) {15};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (1.36,2.60) {16};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (2.04,2.60) {17};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (2.72,2.60) {18};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (3.40,2.60) {19};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (4.08,2.60) {20};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.00,2.08) {21};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.68,2.08) {22};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (1.36,2.08) {23};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (2.04,2.08) {24};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (2.72,2.08) {25};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (3.40,2.08) {26};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (4.08,2.08) {27};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.00,1.56) {28};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (0.68,1.56) {29};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (1.36,1.56) {30};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (2.04,1.56) {31};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (2.72,1.56) {32};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (3.40,1.56) {33};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (4.08,1.56) {34};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (0.00,1.04) {35};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (0.68,1.04) {36};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiOrange,text=oiDark] at (1.36,1.04) {37};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiOrange,text=oiDark] at (2.04,1.04) {38};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiOrange,text=oiDark] at (2.72,1.04) {39};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiOrange,text=oiDark] at (3.40,1.04) {40};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (4.08,1.04) {41};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiOrange,text=oiDark] at (0.00,0.52) {42};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.68,0.52) {43};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (1.36,0.52) {44};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiBlue,text=white] at (2.04,0.52) {45};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (2.72,0.52) {46};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (3.40,0.52) {47};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (4.08,0.52) {48};
+  \node[draw=white,rounded corners=2pt,minimum width=0.62cm,minimum height=0.45cm,font=\scriptsize\bfseries,fill=oiSky!75,text=oiDark] at (0.00,0.00) {49};
+  \node[fill=oiSky!75,minimum width=0.25cm,minimum height=0.2cm] at (0.0,-0.65) {}; \node[right,font=\tiny] at (0.16,-0.65) {Known (23)};
+  \node[fill=oiBlue,minimum width=0.25cm,minimum height=0.2cm] at (1.35,-0.65) {}; \node[right,font=\tiny] at (1.51,-0.65) {Exact here (14)};
+  \node[fill=oiOrange,minimum width=0.25cm,minimum height=0.2cm] at (2.95,-0.65) {}; \node[right,font=\tiny] at (3.11,-0.65) {$10^{-15}$ tail (5)};
+  \node[fill=oiDark,minimum width=0.25cm,minimum height=0.2cm] at (4.35,-0.65) {}; \node[right,font=\tiny] at (4.51,-0.65) {$c=8$ imposs.};
+\end{scope}
+\end{tikzpicture}

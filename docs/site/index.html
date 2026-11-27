@@ -1,0 +1,99 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all v >= 8 (87/87 cases) and resolving MCISQLS(n) across all congruence classes modulo 4.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>Quantum Latin Spectrum Frontier (0TH-2026-020) — Interactive Proof Blueprint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container">
+      <p class="eyebrow">0TH-2026-020 · Zero-Mathlib Lean 4.35.0 Six-Kernel Formalization · 11-Engine Polyglot Audit</p>
+      <h1>Quantum Latin Spectrum Frontier</h1>
+      <p class="subtitle">Exact Closure of the Quantum Latin Square Cardinality Spectrum for All Orders <em>v</em> ≥ 8 (87/87 Cases, including QLS(23, 528)) and Resolution of MCISQLS(<em>n</em>) Across All Congruence Classes Modulo 4</p>
+      <p class="author-line">Alexander Stephen Donahue · Independent Researcher, Spokane, WA, USA · <a href="https://orcid.org/0009-0006-8168-9648" rel="noopener noreferrer">ORCID 0009-0006-8168-9648</a> · <a href="https://github.com/0thernes/quantum-latin-spectrum-frontier" rel="noopener noreferrer">GitHub Repository</a></p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <section aria-labelledby="kpi-heading" class="kpi-grid">
+      <h2 id="kpi-heading" class="sr-only">Key Research Metrics</h2>
+      <article class="kpi-card"><span class="kpi-val">87 / 87</span><span class="kpi-lbl">All open QLS cases v ≥ 8 closed (100%, incl. QLS(23, 528))</span></article>
+      <article class="kpi-card"><span class="kpi-val">7 Orders</span><span class="kpi-lbl">Exact MCISQLS across 0, 1, 3 mod 4</span></article>
+      <article class="kpi-card"><span class="kpi-val">22 Targets</span><span class="kpi-lbl">Lean 4.35.0 6-kernel Palomar (0 sorry)</span></article>
+      <article class="kpi-card"><span class="kpi-val">11 Engines</span><span class="kpi-lbl">Lean · ASM · C11 · C++20 · Rust · Zig · Eshkol · Stack</span></article>
+    </section>
+
+    <section aria-labelledby="tier-heading" class="tier-banner">
+      <h2 id="tier-heading" class="sr-only">Epistemic Verification Tiers</h2>
+      <p><strong>Epistemic Tiers:</strong> <code>[LEAN-6K]</code> Six-kernel Lean 4.35.0 proof · <code>[EXACT-COMP]</code> Exact symbolic / rational computation · <code>[PAPER]</code> Analytic proof · <code>[NUMERICAL]</code> Double-precision witness (not exact proof) · <code>[OPEN]</code> Unresolved frontier (QLS(7) 14/19 exact + 5 numerical; MCOQLS(d&lt;64) open).</p>
+    </section>
+
+    <nav aria-label="Interactive Research Views">
+      <div role="tablist" aria-label="Interactive Research Views" class="tablist">
+        <button type="button" role="tab" id="tab-blueprint" aria-selected="true" aria-controls="panel-blueprint" tabindex="0">Proof Blueprint (22 Lean Targets)</button>
+        <button type="button" role="tab" id="tab-spectrum" aria-selected="false" aria-controls="panel-spectrum" tabindex="-1">Spectrum Closure &amp; Figures</button>
+        <button type="button" role="tab" id="tab-mcisqls" aria-selected="false" aria-controls="panel-mcisqls" tabindex="-1">Interactive MCISQLS(7)(t) Explorer</button>
+        <button type="button" role="tab" id="tab-stack" aria-selected="false" aria-controls="panel-stack" tabindex="-1">11-Engine Polyglot &amp; Quantum Stack</button>
+      </div>
+    </nav>
+    <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+    <section id="panel-blueprint" role="tabpanel" aria-labelledby="tab-blueprint" class="panel">
+      <h2>Formal Proof Dependency Graph &amp; Axiom Ledger</h2>
+      <p>Every production Lean 4.35.0 module compiles with zero Mathlib, zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and axioms strictly within <code>{propext, Classical.choice, Quot.sound}</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Palomar Target</th><th scope="col">Tier</th><th scope="col">Mathematical Statement</th><th scope="col">Axiom Footprint</th></tr></thead>
+          <tbody id="blueprint-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-spectrum" role="tabpanel" aria-labelledby="tab-spectrum" class="panel" hidden>
+      <h2>Complete Spectrum Closure (v ≥ 8) &amp; Vector Figures</h2>
+      <div class="fig-grid">
+        <figure><img src="figures/fig1_spectrum_closure.svg" alt="Bar chart showing 87 of 87 open QLS cardinality cases closed for v greater than or equal to 8 and complete QLS(7) spectrum map"><figcaption>Fig. 1 — Complete closure of all v ≥ 8 QLS spectra (including QLS(23, 528)) and QLS(7) map (14/19 exact, 5 honest 10⁻¹⁵ tail).</figcaption></figure>
+        <figure><img src="figures/fig2_mcisqls_matrices.svg" alt="Heatmaps of the 7 exact MCISQLS core matrices for orders 7, 8, 9, 11, 16, 17, 19 and mod-4 closure summary"><figcaption>Fig. 2 — Seven brand-new exact MCISQLS(n) covariant matrices spanning all open residue classes modulo 4.</figcaption></figure>
+        <figure><img src="figures/fig3_odd_order_poa5.svg" alt="Dual-Punctured Odd-Order block decomposition diagram and 20-ray Golden-Ratio POA(5) matrix"><figcaption>Fig. 3 — Dual-Punctured Odd-Order Decomposition (v = 2m - 1) and Golden-Ratio POA(5, 20).</figcaption></figure>
+        <figure><img src="figures/fig4_qgtl_moonlab_stack.svg" alt="QGTL Fubini-Study quantum metric curve g_tt(t) and Moonlab 3-qubit UEB residual bars"><figcaption>Fig. 4 — Classical QGTL Fubini–Study metric g_tt(t) and Moonlab 3-qubit 64-operator UEB simulation.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="panel-mcisqls" role="tabpanel" aria-labelledby="tab-mcisqls" class="panel" hidden>
+      <h2>Interactive Rational Curve Explorer: MCISQLS(7)(t)</h2>
+      <p>Slide rational parameter <em>t = p / 4</em> ∈ [-5, 5] to inspect exact coordinates <code>(a, b, c) / D</code>, exact Fubini–Study quantum metric <code>g_tt(t)</code>, and real-time orthogonality residual of the 6×6 covariant core <code>M(t)</code>.</p>
+      <div class="control-row">
+        <label for="t-slider">Parameter <strong>t = <span id="t-val">3.00</span></strong></label>
+        <input id="t-slider" type="range" min="-5" max="5" step="0.25" value="3">
+      </div>
+      <div id="mc7-readout" class="readout-box" aria-live="polite"></div>
+      <canvas id="mc7-canvas" width="520" height="240" aria-label="Visualization of MCISQLS(7)(t) Fubini-Study metric curve and current parameter point"></canvas>
+    </section>
+
+    <section id="panel-stack" role="tabpanel" aria-labelledby="tab-stack" class="panel" hidden>
+      <h2>11-Engine Polyglot Differential Audit &amp; Epistemic Boundaries</h2>
+      <p><strong>Strict Epistemic Notice:</strong> Moonlab WASM, QGTL, QRNG mixers, and Eshkol stages are classical CPU computations strictly outside the Lean 4.35.0 proof trust base. The 5 cases <code>QLS(7) {37,38,39,40,42}</code> and 2-unitary <code>OQLS(8,9)</code> pairs are strictly numerical.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Engine</th><th scope="col">Class</th><th scope="col">Verified Artifacts</th><th scope="col">Result</th></tr></thead>
+          <tbody id="engines-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>Code: Apache-2.0 · Paper, Docs, Figures, Data: CC-BY-4.0 · Vendored third_party/: MIT · © 2026 Alexander Stephen Donahue</p>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

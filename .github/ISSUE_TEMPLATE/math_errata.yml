@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: Mathematical Errata or Proof Audit
+description: Report a potential error, statement-fidelity gap, or citation discrepancy
+title: "[Errata]: "
+labels: ["errata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for auditing this research repository. Please cite the exact theorem, Lean declaration, or witness file.
+  - type: input
+    id: target
+    attributes:
+      label: Affected Theorem / File / Target
+      placeholder: "e.g., Palomar.thm_isqls4_impossible or paper/main.tex Section 4"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Mathematical or Verification Details
+      placeholder: "Describe the issue, counterexample, or discrepancy."
+    validations:
+      required: true

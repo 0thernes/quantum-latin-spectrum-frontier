@@ -1,0 +1,1 @@
+{"engine":"qrng-c11-mixer","honest_label":"Deterministic classical 64-bit mixer (NOT quantum randomness)","seed":2026,"first5":["e25aada802f76bc6","7af75fe4343cbf15","fb2a7ef1f5b290b2","15f2b4968ccc6e80","cf757c5761648a52"],"kat_passed":true}

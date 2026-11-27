@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: Build or Verifier Bug Report
+description: Report a failure in Lean, NASM, C11, C++20, Rust, Zig, Eshkol, Python, Moonlab, QGTL, or CI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: engine
+    attributes:
+      label: Affected Engine / Toolchain
+      placeholder: "e.g., Lean 4.35.0, NASM x86-64, C11, Rust, Zig, Moonlab"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps and Output
+      placeholder: "Command run, OS/compiler versions, and verbatim error log."
+    validations:
+      required: true

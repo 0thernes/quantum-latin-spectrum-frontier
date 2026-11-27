@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "quantum-latin-spectrum-frontier"
+version = "1.0.0"
+description = "Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the QLS cardinality spectrum for all v >= 8 and resolving MCISQLS(n) across all congruence classes mod 4."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Alexander Stephen Donahue", email = "0_0@0thernes.art"}]
+requires-python = ">=3.11"
+dependencies = ["sympy>=1.12", "numpy>=1.26", "scipy>=1.11"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

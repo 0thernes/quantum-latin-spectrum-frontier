@@ -1,0 +1,2553 @@
+{
+  "schema_version": "1.0.0",
+  "summary": {
+    "v23_exact_closed": "1/1",
+    "v9_exact_closed": "13/13",
+    "v11_exact_closed": "73/73",
+    "v_ge_8_total_exact_closed": "87/87 (100% of all orders v >= 8 in Z_{>=1}!)",
+    "v7_exact_closed": "14/19",
+    "v7_numerical_1e15": "5/19 ([37, 38, 39, 40, 42])",
+    "overall_exact_closed": "101/106"
+  },
+  "v7": {
+    "24": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 16,
+      "c_C3": 8,
+      "C4_recipe": {
+        "q1_card": 4,
+        "q1_spec": [
+          4,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_xy*R(3,2)_yz*QLS3(3)"
+    },
+    "25": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 18,
+      "c_C3": 7,
+      "C4_recipe": {
+        "q1_card": 6,
+        "q1_spec": [
+          6,
+          1,
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_yz*QLS3(3)"
+    },
+    "26": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 18,
+      "c_C3": 8,
+      "C4_recipe": {
+        "q1_card": 6,
+        "q1_spec": [
+          6,
+          1,
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_xy*R(3,2)_yz*QLS3(3)"
+    },
+    "27": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 20,
+      "c_C3": 7,
+      "C4_recipe": {
+        "q1_card": 8,
+        "q1_spec": [
+          4,
+          0,
+          1,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          4,
+          0,
+          6,
+          9
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_yz*QLS3(3)"
+    },
+    "29": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 24,
+      "c_C3": 5,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          4,
+          6,
+          6
+        ]
+      },
+      "C3_recipe": "POA4(5) + I_3*QLS3(3)"
+    },
+    "30": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 24,
+      "c_C3": 6,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          4,
+          6,
+          6
+        ]
+      },
+      "C3_recipe": "POA4(3) + R(2,1)_xy*R(3,2)_yz*QLS3(3)"
+    },
+    "31": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 24,
+      "c_C3": 7,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          4,
+          6,
+          6
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_yz*QLS3(3)"
+    },
+    "32": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 24,
+      "c_C3": 8,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          0,
+          4,
+          6,
+          6
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_xy*R(3,2)_yz*QLS3(3)"
+    },
+    "33": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 26,
+      "c_C3": 7,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          2,
+          0,
+          4,
+          4
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_yz*QLS3(3)"
+    },
+    "34": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 26,
+      "c_C3": 8,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          2,
+          0,
+          4,
+          4
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_xy*R(3,2)_yz*QLS3(3)"
+    },
+    "35": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 28,
+      "c_C3": 7,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          2,
+          6,
+          4,
+          0
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_yz*QLS3(3)"
+    },
+    "36": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (4+3)",
+      "c_C4": 28,
+      "c_C3": 8,
+      "C4_recipe": {
+        "q1_card": 16,
+        "q1_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "q2_card": 16,
+        "q2_spec": [
+          4,
+          1,
+          1,
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "D_mod12": [
+          2,
+          6,
+          4,
+          0
+        ]
+      },
+      "C3_recipe": "POA4(5) + R(2,1)_xy*R(3,2)_yz*QLS3(3)"
+    },
+    "37": {
+      "status": "NUMERICAL_1E-15",
+      "method": "DPOA(7)/POA(7) L-BFGS (open for exact algebraic closure)"
+    },
+    "38": {
+      "status": "NUMERICAL_1E-15",
+      "method": "DPOA(7)/POA(7) L-BFGS (open for exact algebraic closure)"
+    },
+    "39": {
+      "status": "NUMERICAL_1E-15",
+      "method": "DPOA(7)/POA(7) L-BFGS (open for exact algebraic closure)"
+    },
+    "40": {
+      "status": "NUMERICAL_1E-15",
+      "method": "DPOA(7)/POA(7) L-BFGS (open for exact algebraic closure)"
+    },
+    "41": {
+      "status": "EXACT",
+      "method": "Bjorck C_7",
+      "perm": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5
+      ]
+    },
+    "42": {
+      "status": "NUMERICAL_1E-15",
+      "method": "DPOA(7)/POA(7) L-BFGS (open for exact algebraic closure)"
+    },
+    "45": {
+      "status": "EXACT",
+      "method": "Petrescu P_7(0) BH(7,6)",
+      "perm": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4,
+        6
+      ]
+    }
+  },
+  "v9": {
+    "34": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 25,
+      "c_C4": 9,
+      "C5_recipe": {
+        "q1": "Q5_cls",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_cls(4)",
+        "qls4_card": 6,
+        "W4": "fix1"
+      }
+    },
+    "60": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 25,
+      "c_C4": 35,
+      "C5_recipe": {
+        "q1": "Q5_cls",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix1"
+      }
+    },
+    "61": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 25,
+      "c_C4": 36,
+      "C5_recipe": {
+        "q1": "Q5_cls",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix0"
+      }
+    },
+    "62": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 37,
+      "c_C4": 25,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          6,
+          0,
+          6,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 6,
+        "W4": "fix1"
+      }
+    },
+    "65": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 33,
+      "c_C4": 32,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "I_4"
+      }
+    },
+    "66": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 40,
+      "c_C4": 26,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 6,
+        "W4": "fix0"
+      }
+    },
+    "67": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 33,
+      "c_C4": 34,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix2"
+      }
+    },
+    "68": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 33,
+      "c_C4": 35,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix1"
+      }
+    },
+    "69": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 33,
+      "c_C4": 36,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix0"
+      }
+    },
+    "70": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 42,
+      "c_C4": 28,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 8,
+        "W4": "fix0"
+      }
+    },
+    "71": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 37,
+      "c_C4": 34,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          6,
+          0,
+          6,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix2"
+      }
+    },
+    "73": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 37,
+      "c_C4": 36,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          6,
+          0,
+          6,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix0"
+      }
+    },
+    "74": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (5+4)",
+      "c_C5": 40,
+      "c_C4": 34,
+      "C5_recipe": {
+        "q1": "Q5_25",
+        "q2": "Q5_25",
+        "D_mod12": [
+          0,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "C4_recipe": {
+        "poa": "POA5_golden(20)",
+        "qls4_card": 16,
+        "W4": "fix2"
+      }
+    }
+  },
+  "v11": {
+    "13": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 7,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_cls(5)",
+        "poa6_card": 5,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix4_dk_R"
+      }
+    },
+    "14": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 8,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_cls(5)",
+        "poa6_card": 5,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix2"
+      }
+    },
+    "15": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 9,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_cls(5)",
+        "poa6_card": 5,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix1"
+      }
+    },
+    "16": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 10,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_cls(5)",
+        "poa6_card": 5,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix0"
+      }
+    },
+    "17": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 11,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=1,T=True)",
+        "poa6_card": 8,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix2"
+      }
+    },
+    "18": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 12,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=1,T=True)",
+        "poa6_card": 8,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix1"
+      }
+    },
+    "19": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 13,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=1,T=True)",
+        "poa6_card": 8,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix0"
+      }
+    },
+    "21": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 15,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=1,T=False)",
+        "poa6_card": 13,
+        "qls5": "Q5_cls(5)",
+        "W5": "fix4_dk_R"
+      }
+    },
+    "48": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 36,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=1,T=False)",
+        "poa6_card": 13,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "50": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 44,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "I_5"
+      }
+    },
+    "54": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 48,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix1"
+      }
+    },
+    "55": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 49,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix0"
+      }
+    },
+    "56": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 50,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix3"
+      }
+    },
+    "57": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "58": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "59": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 6,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 6,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "60": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 48,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix1"
+      }
+    },
+    "61": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 49,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix0"
+      }
+    },
+    "62": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 50,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix3"
+      }
+    },
+    "63": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "64": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "65": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 12,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "66": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 14,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          2,
+          6,
+          0,
+          2,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "67": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 14,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          2,
+          6,
+          0,
+          2,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "68": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 16,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 12,
+        "D_mod12": [
+          6,
+          6,
+          10,
+          10,
+          6,
+          3
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "69": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 16,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 12,
+        "D_mod12": [
+          6,
+          6,
+          10,
+          10,
+          6,
+          3
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "70": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 18,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          8,
+          6,
+          8,
+          6,
+          3
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "71": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 18,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 12,
+        "D_mod12": [
+          0,
+          8,
+          6,
+          8,
+          6,
+          3
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "72": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 24,
+      "c_C5": 48,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix1"
+      }
+    },
+    "73": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 24,
+      "c_C5": 49,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix0"
+      }
+    },
+    "74": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 24,
+      "c_C5": 50,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix3"
+      }
+    },
+    "75": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 24,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "76": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 24,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "77": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 24,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "78": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 30,
+      "c_C5": 48,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix1"
+      }
+    },
+    "79": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 30,
+      "c_C5": 49,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix0"
+      }
+    },
+    "80": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 30,
+      "c_C5": 50,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix3"
+      }
+    },
+    "81": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 30,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "82": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 30,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "83": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 30,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 24,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "84": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 36,
+      "c_C5": 48,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix1"
+      }
+    },
+    "85": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 36,
+      "c_C5": 49,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix0"
+      }
+    },
+    "86": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 36,
+      "c_C5": 50,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix3"
+      }
+    },
+    "87": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 36,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "88": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 36,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "89": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 36,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 6,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "90": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 39,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 24,
+        "D_mod12": [
+          9,
+          2,
+          10,
+          2,
+          9,
+          2
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "91": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 39,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 24,
+        "D_mod12": [
+          9,
+          2,
+          10,
+          2,
+          9,
+          2
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "92": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 39,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 24,
+        "D_mod12": [
+          9,
+          2,
+          10,
+          2,
+          9,
+          2
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "93": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 42,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "94": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 42,
+      "c_C5": 52,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix1"
+      }
+    },
+    "95": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 42,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 12,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "96": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 63,
+      "c_C5": 33,
+      "C6_recipe": {
+        "q1_card": 36,
+        "q2_card": 36,
+        "D_mod12": [
+          4,
+          3,
+          4,
+          2,
+          4,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=1,T=True)",
+        "poa6_card": 8,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "97": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 63,
+      "c_C5": 34,
+      "C6_recipe": {
+        "q1_card": 36,
+        "q2_card": 36,
+        "D_mod12": [
+          4,
+          3,
+          4,
+          2,
+          4,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_F6_2(a=0,b=3,T=False)",
+        "poa6_card": 9,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "98": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 44,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "I_5"
+      }
+    },
+    "99": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 45,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix4_dk_R"
+      }
+    },
+    "100": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 46,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix3"
+      }
+    },
+    "101": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 47,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix2"
+      }
+    },
+    "102": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": true,
+      "perm": [
+        0,
+        4,
+        5,
+        7,
+        1,
+        2,
+        6,
+        3,
+        8,
+        9,
+        10
+      ]
+    },
+    "103": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 49,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix0"
+      }
+    },
+    "104": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 50,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix3"
+      }
+    },
+    "105": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": false,
+      "perm": [
+        8,
+        7,
+        3,
+        4,
+        2,
+        5,
+        6,
+        1,
+        10,
+        9,
+        0
+      ]
+    },
+    "106": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": false,
+      "perm": [
+        0,
+        4,
+        5,
+        7,
+        1,
+        2,
+        6,
+        3,
+        8,
+        9,
+        10
+      ]
+    },
+    "107": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 54,
+      "c_C5": 53,
+      "C6_recipe": {
+        "q1_card": 24,
+        "q2_card": 36,
+        "D_mod12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix0"
+      }
+    },
+    "108": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 63,
+      "c_C5": 45,
+      "C6_recipe": {
+        "q1_card": 36,
+        "q2_card": 36,
+        "D_mod12": [
+          4,
+          3,
+          4,
+          2,
+          4,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix4_dk_R"
+      }
+    },
+    "109": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 63,
+      "c_C5": 46,
+      "C6_recipe": {
+        "q1_card": 36,
+        "q2_card": 36,
+        "D_mod12": [
+          4,
+          3,
+          4,
+          2,
+          4,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix3"
+      }
+    },
+    "110": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 63,
+      "c_C5": 47,
+      "C6_recipe": {
+        "q1_card": 36,
+        "q2_card": 36,
+        "D_mod12": [
+          4,
+          3,
+          4,
+          2,
+          4,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_21_golden(21)",
+        "W5": "fix2"
+      }
+    },
+    "111": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": true,
+      "perm": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "112": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": true,
+      "perm": [
+        8,
+        1,
+        10,
+        9,
+        5,
+        4,
+        6,
+        7,
+        0,
+        3,
+        2
+      ]
+    },
+    "113": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": false,
+      "perm": [
+        8,
+        1,
+        10,
+        9,
+        5,
+        4,
+        6,
+        7,
+        0,
+        3,
+        2
+      ]
+    },
+    "114": {
+      "status": "EXACT",
+      "method": "Dual-Punctured Odd-Order (6+5)",
+      "c_C6": 63,
+      "c_C5": 51,
+      "C6_recipe": {
+        "q1_card": 36,
+        "q2_card": 36,
+        "D_mod12": [
+          4,
+          3,
+          4,
+          2,
+          4,
+          0
+        ]
+      },
+      "C5_recipe": {
+        "poa6": "POA6_DasKumar(28)",
+        "poa6_card": 28,
+        "qls5": "Q5_25(25)",
+        "W5": "fix2"
+      }
+    },
+    "115": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": false,
+      "perm": [
+        0,
+        1,
+        3,
+        2,
+        10,
+        5,
+        6,
+        7,
+        8,
+        9,
+        4
+      ]
+    },
+    "119": {
+      "status": "EXACT",
+      "method": "Bjorck C_11",
+      "conj": true,
+      "perm": [
+        5,
+        0,
+        8,
+        3,
+        6,
+        9,
+        2,
+        4,
+        7,
+        10,
+        1
+      ]
+    }
+  },
+  "v23": {
+    "528": {
+      "status": "EXACT",
+      "method": "Bjorck C_23 deterministic cyclic-Venn",
+      "perm": [
+        6,
+        2,
+        3,
+        4,
+        9,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        20,
+        18,
+        19,
+        0,
+        5,
+        21,
+        22,
+        11
+      ]
+    }
+  }
+}

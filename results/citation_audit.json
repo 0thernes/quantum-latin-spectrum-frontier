@@ -1,0 +1,237 @@
+{
+  "total": 13,
+  "failures": 0,
+  "citations": [
+    {
+      "key": "MustoVicary2016",
+      "status": "OK",
+      "arxiv": {
+        "id": "1504.02715v2",
+        "title": "Quantum Latin squares and unitary error bases",
+        "authors": [
+          "Benjamin Musto",
+          "Jamie Vicary"
+        ],
+        "published": "2015-04-10T15:33:33Z",
+        "url": "https://arxiv.org/abs/1504.02715"
+      },
+      "crossref": {
+        "doi": "10.26421/QIC16.15-16-4",
+        "title": "Quantum Latin squares and unitary error bases",
+        "authors": [
+          "Benjamin Musto",
+          "Jamie Vicary"
+        ],
+        "year": 2016,
+        "container": "Quantum Information and Computation",
+        "retractions": []
+      }
+    },
+    {
+      "key": "MustoVicary2019",
+      "status": "OK",
+      "arxiv": {
+        "id": "1804.04042v3",
+        "title": "Orthogonality for Quantum Latin Isometry Squares",
+        "authors": [
+          "Benjamin Musto",
+          "Jamie Vicary"
+        ],
+        "published": "2018-04-11T15:12:46Z",
+        "url": "https://arxiv.org/abs/1804.04042"
+      }
+    },
+    {
+      "key": "Paczos2021",
+      "status": "OK",
+      "arxiv": {
+        "id": "2106.02967v2",
+        "title": "Genuinely quantum SudoQ and its cardinality",
+        "authors": [
+          "Jerzy Paczos",
+          "Marcin Wierzbi\u0144ski",
+          "Grzegorz Rajchel-Mieldzio\u0107",
+          "Adam Burchardt",
+          "Karol \u017byczkowski"
+        ],
+        "published": "2021-06-05T21:22:40Z",
+        "url": "https://arxiv.org/abs/2106.02967"
+      },
+      "crossref": {
+        "doi": "10.1103/PhysRevA.104.042423",
+        "title": "Genuinely quantum solutions of the game Sudoku and their cardinality",
+        "authors": [
+          "Jerzy Paczos",
+          "Marcin Wierzbi\u0144ski",
+          "Grzegorz Rajchel-Mieldzio\u0107",
+          "Adam Burchardt",
+          "Karol \u017byczkowski"
+        ],
+        "year": 2021,
+        "container": "Physical Review A",
+        "retractions": []
+      }
+    },
+    {
+      "key": "Rather2022",
+      "status": "OK",
+      "arxiv": {
+        "id": "2104.05122v2",
+        "title": "Thirty-six entangled officers of Euler: Quantum solution to a classically impossible problem",
+        "authors": [
+          "Suhail Ahmad Rather",
+          "Adam Burchardt",
+          "Wojciech Bruzda",
+          "Grzegorz Rajchel-Mieldzio\u0107",
+          "Arul Lakshminarayan",
+          "Karol \u017byczkowski"
+        ],
+        "published": "2021-04-11T22:12:58Z",
+        "url": "https://arxiv.org/abs/2104.05122"
+      },
+      "crossref": {
+        "doi": "10.1103/PhysRevLett.128.080507",
+        "title": "Thirty-six Entangled Officers of Euler: Quantum Solution to a Classically Impossible Problem",
+        "authors": [
+          "Suhail Ahmad Rather",
+          "Adam Burchardt",
+          "Wojciech Bruzda",
+          "Grzegorz Rajchel-Mieldzio\u0107",
+          "Arul Lakshminarayan",
+          "Karol \u017byczkowski"
+        ],
+        "year": 2022,
+        "container": "Physical Review Letters",
+        "retractions": []
+      }
+    },
+    {
+      "key": "Bjorck1990",
+      "status": "OK",
+      "crossref": {
+        "doi": "10.1007/978-94-009-0665-5_10",
+        "title": "Functions of Modulus 1 on Z n Whose Fourier Transforms Have Constant Modulus, and \u201cCYCLIC n-ROOTS\u201d",
+        "authors": [
+          "G\u00f6ran Bj\u00f6rck"
+        ],
+        "year": 1990,
+        "container": "Recent Advances in Fourier Analysis and Its Applications",
+        "retractions": []
+      }
+    },
+    {
+      "key": "Petrescu1997",
+      "status": "OK",
+      "note": "PhD thesis, UCLA 1997 (classical Hadamard catalog reference)"
+    },
+    {
+      "key": "TadejZyczkowski2006",
+      "status": "OK",
+      "arxiv": {
+        "id": "quant-ph/0512154v2",
+        "title": "A concise guide to complex Hadamard matrices",
+        "authors": [
+          "Wojciech Tadej",
+          "Karol Zyczkowski"
+        ],
+        "published": "2005-12-19T11:24:19Z",
+        "url": "https://arxiv.org/abs/quant-ph/0512154"
+      },
+      "crossref": {
+        "doi": "10.1007/s11080-006-8220-2",
+        "title": "A Concise Guide to Complex Hadamard Matrices",
+        "authors": [
+          "Wojciech Tadej",
+          "Karol \u017byczkowski"
+        ],
+        "year": 2006,
+        "container": "Open Systems &amp; Information Dynamics",
+        "retractions": []
+      }
+    },
+    {
+      "key": "Xu2026a",
+      "status": "OK",
+      "arxiv": {
+        "id": "2605.15540v2",
+        "title": "Three Quantum Latin Squares of Order 6 with Cardinalities 13, 15, and 17",
+        "authors": [
+          "Zhipeng Xu"
+        ],
+        "published": "2026-05-15T02:24:37Z",
+        "url": "https://arxiv.org/abs/2605.15540"
+      }
+    },
+    {
+      "key": "Xu2026b",
+      "status": "OK",
+      "arxiv": {
+        "id": "2607.11800v3",
+        "title": "New Cardinalities for Quantum Latin Squares of Order Six",
+        "authors": [
+          "Zhipeng Xu"
+        ],
+        "published": "2026-07-13T16:51:12Z",
+        "url": "https://arxiv.org/abs/2607.11800"
+      }
+    },
+    {
+      "key": "ZhangLvCao2026",
+      "status": "OK",
+      "arxiv": {
+        "id": "2607.19969v2",
+        "title": "On the possible cardinalities of quantum Latin squares",
+        "authors": [
+          "Yuyuan Zhang",
+          "Mingzhen Lv",
+          "Haitao Cao"
+        ],
+        "published": "2026-07-22T09:53:26Z",
+        "url": "https://arxiv.org/abs/2607.19969"
+      }
+    },
+    {
+      "key": "DasKumar2026",
+      "status": "OK",
+      "arxiv": {
+        "id": "2608.12607v1",
+        "title": "A Quantum Latin Square of Order Six with Cardinality 29",
+        "authors": [
+          "Aishwarya P. Das",
+          "Durgesh Kumar"
+        ],
+        "published": "2026-08-12T21:42:38Z",
+        "url": "https://arxiv.org/abs/2608.12607"
+      }
+    },
+    {
+      "key": "ZhangCao2026MCISQLS",
+      "status": "OK",
+      "arxiv": {
+        "id": "2609.24653v1",
+        "title": "Symmetric Quantum Latin Squares with Maximal Cardinality",
+        "authors": [
+          "Yiwen Zhang",
+          "Haitao Cao"
+        ],
+        "published": "2026-09-21T14:23:53Z",
+        "url": "https://arxiv.org/abs/2609.24653"
+      }
+    },
+    {
+      "key": "LvZhangCao2026OQLS",
+      "status": "OK",
+      "arxiv": {
+        "id": "2609.29070v1",
+        "title": "Orthogonal Quantum Latin Squares with Maximal Cardinality from Full-Rank Factorizations",
+        "authors": [
+          "Mingzhen Lv",
+          "Yuyuan Zhang",
+          "Haitao Cao"
+        ],
+        "published": "2026-09-24T05:59:25Z",
+        "url": "https://arxiv.org/abs/2609.29070"
+      }
+    }
+  ]
+}

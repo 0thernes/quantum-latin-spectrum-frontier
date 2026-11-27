@@ -1,0 +1,12 @@
+# quantum-latin-spectrum-frontier (0TH-2026-020)
+
+> Zero-Mathlib Lean 4.35.0 six-kernel formalization and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all orders v >= 8 (87/87 cases) and resolving MCISQLS(n) across all open congruence classes modulo 4.
+
+## Key Documents
+- [README.md](README.md): Overview, verbatim Lean 4.35.0 `#print axioms` output, and reproduction commands.
+- [CLAIMS.md](CLAIMS.md): Epistemic tier ledger (`[LEAN-6K]`, `[EXACT-COMP]`, `[PAPER]`, `[NUMERICAL]`, `[OPEN]`) and statement-fidelity map.
+- [LIMITATIONS.md](LIMITATIONS.md): Explicit boundaries (5 numerical `v=7` cases, sporadic `MCISQLS`, open `MCOQLS(d<64)`).
+- [REPLICATION.md](REPLICATION.md): Cold-start verification steps across all 11 engines.
+- [paper/main.tex](paper/main.tex): Complete AMS-LaTeX preprint source.
+- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): 22 Palomar Comparator theorem targets.
+- [HARDENING_INDEX.md](HARDENING_INDEX.md): Complete 1,000-check hardening index across 3 cycles.

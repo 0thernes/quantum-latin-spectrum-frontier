@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Compiled artifacts & caches
+lean/.lake/
+rust/target/
+zig/.zig-cache/
+zig/zig-out/
+asm/*.o
+asm/verify_asm
+asm/verify_asm.exe
+c/verify_qls_c11
+c/verify_qls_c11.exe
+c/fuzz_qls
+c/fuzz_qls.exe
+cpp/verify_qls_cpp20
+cpp/verify_qls_cpp20.exe
+stack/qls_qgtl
+stack/qls_qgtl.exe
+stack/qls_qrng
+stack/qls_qrng.exe
+paper/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env

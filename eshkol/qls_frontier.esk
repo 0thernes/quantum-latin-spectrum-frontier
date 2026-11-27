@@ -1,0 +1,174 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Stage 4 of the Tsotchke Quantum Stack Demonstration:
+;; Independent Eshkol Exact-Integer & Tangent-Space Re-Verification
+;; Run with: eshkol-run -r eshkol/qls_frontier.esk
+;;
+;; HONEST LABELLING: Classical integer & rational arithmetic in Eshkol;
+;; independent differential check, NOT inside the Lean 4 formal proof trust base.
+
+;; ---------------------------------------------------------------------------
+;; 1. Exact integer verification of MCISQLS(7) over (1/2)Z (scaled by 2, s^2 = 4)
+;; ---------------------------------------------------------------------------
+(define mc7
+  (vector
+    (vector  0  1  1 -1  0  1)
+    (vector  1  0  1  1  1  0)
+    (vector -1  1  0  0  1  1)
+    (vector  1  1  0  0 -1  1)
+    (vector  0  1  1 -1  0  1)
+    (vector  1  0 -1  1  1  0)))
+
+;; Wait: rebuild MCISQLS(7) directly from f(u) = [0, 0, 1, 1, -1, 0, 1] with exact mod-7 inverse!
+(define f7 (vector 0 0 1 1 -1 0 1))
+(define inv7 (vector 0 1 4 5 2 3 6))
+(define qr7 (vector 0 1 1 0 1 0 0))
+
+(define (m7-entry d r)
+  (cond ((= d r) 0)
+        (else
+          (let ((u (modulo (* r (vector-ref inv7 d)) 7)))
+            (if (= (vector-ref qr7 d) 1)
+                (vector-ref f7 u)
+                (vector-ref f7 (modulo (- 8 u) 7)))))))
+
+(define (m7-dot-k d1 d2 k)
+  (if (= k 7)
+      0
+      (+ (* (m7-entry d1 k) (m7-entry d2 k))
+         (m7-dot-k d1 d2 (+ k 1)))))
+
+(define (m7-check-j d1 d2)
+  (cond ((= d2 7) 1)
+        (else
+          (let ((ip (m7-dot-k d1 d2 1))
+                (tgt (if (= d1 d2) 4 0)))
+            (if (= ip tgt) (m7-check-j d1 (+ d2 1)) 0)))))
+
+(define (m7-check-i d1)
+  (if (= d1 7) 1 (if (= (m7-check-j d1 1) 1) (m7-check-i (+ d1 1)) 0)))
+
+(define mc7-ortho-ok (m7-check-i 1))
+
+;; Check exact group-involution symmetry M[-d, r - d] == M[d, r] for MCISQLS(7)
+(define (m7-sym-r d r)
+  (cond ((= r 7) 1)
+        ((= r d) (m7-sym-r d (+ r 1)))
+        (else
+          (let ((d2 (modulo (- 7 d) 7))
+                (r2 (modulo (+ (- r d) 7) 7)))
+            (if (= (m7-entry d2 r2) (m7-entry d r))
+                (m7-sym-r d (+ r 1))
+                0)))))
+
+(define (m7-sym-d d)
+  (if (= d 7) 1 (if (= (m7-sym-r d 1) 1) (m7-sym-d (+ d 1)) 0)))
+
+(define mc7-sym-ok (m7-sym-d 1))
+
+;; ---------------------------------------------------------------------------
+;; 2. Exact integer verification of MCISQLS(11) over (1/3)Z (scaled by 3, s^2 = 9)
+;; ---------------------------------------------------------------------------
+(define f11 (vector 0 0 1 1 1 -1 1 1 -1 -1 1))
+(define inv11 (vector 0 1 6 4 3 9 2 8 7 5 10))
+(define qr11 (vector 0 1 0 1 1 1 0 0 0 1 0))
+
+(define (m11-entry d r)
+  (cond ((= d r) 0)
+        (else
+          (let ((u (modulo (* r (vector-ref inv11 d)) 11)))
+            (if (= (vector-ref qr11 d) 1)
+                (vector-ref f11 u)
+                (vector-ref f11 (modulo (- 12 u) 11)))))))
+
+(define (m11-dot-k d1 d2 k)
+  (if (= k 11)
+      0
+      (+ (* (m11-entry d1 k) (m11-entry d2 k))
+         (m11-dot-k d1 d2 (+ k 1)))))
+
+(define (m11-check-j d1 d2)
+  (cond ((= d2 11) 1)
+        (else
+          (let ((ip (m11-dot-k d1 d2 1))
+                (tgt (if (= d1 d2) 9 0)))
+            (if (= ip tgt) (m11-check-j d1 (+ d2 1)) 0)))))
+
+(define (m11-check-i d1)
+  (if (= d1 11) 1 (if (= (m11-check-j d1 1) 1) (m11-check-i (+ d1 1)) 0)))
+
+(define mc11-ortho-ok (m11-check-i 1))
+
+;; ---------------------------------------------------------------------------
+;; 3. Exact Tangent-Space / Rational-Curve Verification on MCISQLS(7)(t) & MCISQLS(11)(t)
+;;    Verifies BOTH curve algebraic invariants AND exact tangent orthogonality
+;;    <M(t), dM(t)/dt> = 0 (3*a*a' + b*b' + c*c' = D*D') across integer grid (p, q)!
+;; ---------------------------------------------------------------------------
+(define (rat7-ok p q)
+  (let ((D (+ (* p p) (* 7 (* q q))))
+        (a (* 2 (* q (- p q))))
+        (b (* 2 (* q (+ p (* 3 q)))))
+        (c (- (* p p) (* q q))))
+    (let ((eq1 (- (+ (* 3 (* a a)) (+ (* b b) (* c c))) (* D D)))
+          (eq2 (- (- (* b c) (* a (+ b c))) (* a a)))
+          ;; Exact p-derivative tangent orthogonality: 3*a*(da/dp) + b*(db/dp) + c*(dc/dp) - D*(dD/dp) == 0
+          (da (* 2 q))
+          (db (* 2 q))
+          (dc (* 2 p))
+          (dD (* 2 p)))
+      (let ((tang (- (+ (* 3 (* a da)) (+ (* b db) (* c dc))) (* D dD))))
+        (if (and (= eq1 0) (and (= eq2 0) (= tang 0))) 1 0)))))
+
+(define (rat11-ok p q)
+  (let ((D (+ (* p p) (* 11 (* q q))))
+        (c (* 2 (* q (+ p q))))
+        (a (* 2 (* q (- (* 5 q) p))))
+        (b (- (* p p) (* q q))))
+    (let ((eq1 (- (+ (* 5 (* c c)) (+ (* a a) (* b b))) (* D D)))
+          (eq2 (- (+ (* a b) (* c (+ a b))) (* 2 (* c c))))
+          (dc (* 2 q))
+          (da (* -2 q))
+          (db (* 2 p))
+          (dD (* 2 p)))
+      (let ((tang (- (+ (* 5 (* c dc)) (+ (* a da) (* b db))) (* D dD))))
+        (if (and (= eq1 0) (and (= eq2 0) (= tang 0))) 1 0)))))
+
+(define (sweep-rat p q)
+  (cond ((= p 21) 1)
+        ((= q 21) (sweep-rat (+ p 1) -20))
+        (else
+          (if (and (= (rat7-ok p q) 1) (= (rat11-ok p q) 1))
+              (sweep-rat p (+ q 1))
+              0))))
+
+(define rat-curve-ok (sweep-rat -20 -20))
+
+;; ---------------------------------------------------------------------------
+;; 4. Exact Björck Non-Cyclotomic Modular Invariant c_k == 1 (mod m+1) for p = 23 (m = 5)
+;; ---------------------------------------------------------------------------
+(define (bjorck-loop m k c d)
+  (let ((M (+ m 1)))
+    (cond ((= k 0) 1)
+          ((not (= (modulo (+ (modulo c M) M) M) 1)) 0)
+          (else
+            (let ((nc (+ (* (- 0 (+ (* 2 m) 1)) c) (* M d)))
+                  (nd (* (- 0 M) c)))
+              (bjorck-loop m (- k 1) (modulo (+ (modulo nc M) M) M) (modulo (+ (modulo nd M) M) M)))))))
+
+(define bjorck-m5-ok (bjorck-loop 5 50 1 0))
+
+(display "ESHKOL exact algebraic + tangent-space verification (classical computation, outside Lean trust base)")
+(newline)
+(display "ESHKOL mcisqls7_ortho ") (display mc7-ortho-ok) (newline)
+(display "ESHKOL mcisqls7_sym ") (display mc7-sym-ok) (newline)
+(display "ESHKOL mcisqls11_ortho ") (display mc11-ortho-ok) (newline)
+(display "ESHKOL rational_curves_1681_pts_and_tangents ") (display rat-curve-ok) (newline)
+(display "ESHKOL bjorck_p23_mod_invariant_50_steps ") (display bjorck-m5-ok) (newline)
+(if (and (= mc7-ortho-ok 1)
+         (and (= mc7-sym-ok 1)
+              (and (= mc11-ortho-ok 1)
+                   (and (= rat-curve-ok 1) (= bjorck-m5-ok 1)))))
+    (display "ESHKOL-PASS")
+    (display "ESHKOL-FAIL"))
+(newline)

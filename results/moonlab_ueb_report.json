@@ -1,0 +1,27 @@
+{
+  "engine": "moonlab-wasm-3qubit",
+  "honest_label": "Classical CPU state-vector simulator (NOT quantum hardware; outside Lean trust base)",
+  "qubits": 3,
+  "dim": 8,
+  "distinct_rays": 36,
+  "ueb_operators": 64,
+  "n_states": 500,
+  "stream_seed": 2026,
+  "stream_first5": [
+    "e25aada802f76bc6",
+    "7af75fe4343cbf15",
+    "fb2a7ef1f5b290b2",
+    "15f2b4968ccc6e80",
+    "cf757c5761648a52"
+  ],
+  "max_ortho_err": 4.440892098500626e-16,
+  "max_sym_err": 4.440892098500626e-16,
+  "max_idemp_err": 0,
+  "max_distinct_overlap2": 0.5000000000000001,
+  "max_ueb_unitary_err": 2.220446049250313e-16,
+  "max_ueb_hs_err": 2.220446049250313e-16,
+  "max_gate_invariance_dev": 6.106226635438361e-16,
+  "max_born_completeness_dev": 1.3322676295501878e-15,
+  "max_teleport_fidelity_err": 8.881784197001252e-16,
+  "all_passed": true
+}

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: CC-BY-4.0
+version = 1
+SPDX-PackageName = "quantum-latin-spectrum-frontier"
+SPDX-PackageSupplier = "Alexander Stephen Donahue <0_0@0thernes.art>"
+SPDX-PackageDownloadLocation = "https://github.com/0thernes/quantum-latin-spectrum-frontier"
+
+[[annotations]]
+path = ["lean/**", "rust/**", "zig/**", "c/**", "cpp/**", "asm/**", "eshkol/**", "stack/**", "python/**", "reference/**", "tests/**", "examples/**", "scripts/**", ".github/**", "justfile", "pyproject.toml", "requirements.lock.txt", "repo.yaml", "repo-standard.schema.json", ".editorconfig", ".gitattributes", ".gitignore", ".env.example"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["paper/**", "dist/**", "docs/**", "data/**", "results/**", "*.md", "llms*.txt", "CITATION.cff", "VERSION", "MANIFEST.sha256"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["third_party/moonlab/**", "third_party/qgtl/**", "third_party/quantum_rng/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2024-2026 Tsotchke (upstream MIT-licensed libraries)"
+SPDX-License-Identifier = "MIT"

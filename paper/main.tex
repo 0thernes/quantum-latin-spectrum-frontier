@@ -1,0 +1,360 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{1.5em}
+
+% Okabe-Ito colorblind-safe palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiVermilion}{HTML}{D55E00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiGray}{HTML}{6C757D}
+\definecolor{oiDark}{HTML}{1F2933}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\QLS}{\mathrm{QLS}}
+\newcommand{\POA}{\mathrm{POA}}
+\newcommand{\ISQLS}{\mathrm{ISQLS}}
+\newcommand{\MCISQLS}{\mathrm{MCISQLS}}
+\newcommand{\MCQLS}{\mathrm{MCQLS}}
+\newcommand{\OQLS}{\mathrm{OQLS}}
+\newcommand{\MCOQLS}{\mathrm{MCOQLS}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\small #1}}
+
+\title{\textbf{Exact Closure of the Quantum Latin Square Cardinality Spectrum for All Orders $v \ge 8$ and Resolution of Maximal Idempotent Symmetric Quantum Latin Squares Across All Congruence Classes Modulo $4$}}
+
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648} $\cdot$ \texttt{0\_0@0thernes.art} $\cdot$ \url{https://0thernes.art}}
+
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve two interlocked families of open problems in quantum combinatorial design theory posed in the July--September 2026 literature, backed by a zero-Mathlib Lean~4.35.0 formalization audited across six independent proof kernels and cross-verified by ten additional polyglot engines (x86-64 NASM assembly, ISO~C11, C++20, safe Rust, Zig, Eshkol, Python exact fractions, Moonlab, QGTL, and deterministic integer mixers).
+
+First, we \textbf{completely close the cardinality spectrum of quantum Latin squares $\QLS(v)$ for every order $v \ge 8$} in $\Z_{\ge 1}$, eliminating all $87$ previously open cases at $v \in \{9, 11, 23\}$ left unresolved by Zhang, Lv, and Cao~\cite{ZhangLvCao2026} ($1/1$ at $v=23$, $13/13$ at $v=9$, and $73/73$ at $v=11$). For prime $p \equiv 3 \pmod 4$, we prove an elementary non-cyclotomic modular invariant showing that the Bj{\"o}rck Paley root $\alpha_p$ is never a root of unity for $p \ge 7$, and establish a deterministic cyclic-Venn permutation theorem achieving exact cardinality $p^2 - 1$ for $p \in \{11, 19, 23, 31, 43, 47\}$, closing $\QLS(23, 528)$ and hence all $v \ge 12$. For odd orders $v = 2m-1$, we prove a Dual-Punctured Odd-Order Decomposition Theorem on $\C^{m-1} \oplus \C^m$ and introduce two exact symbolic order-$5$ building blocks---an icosahedral golden-ratio punctured orthonormal array $\POA(5, 20)$ over $\frac{1}{4}\Z[\sqrt{5}]$ and a sparse maximal $\QLS(5, 25)$ over $\frac{1}{2\sqrt{6}}\Z[\sqrt{6},\sqrt{10}]$---together with an exact rational rotation aligning four rays with the Das--Kumar $\POA(6, 28)$~\cite{DasKumar2026}. At $v = 7$, our exact methods (including Bj{\"o}rck $C_7$ for $c=41$ and Petrescu's $BH(7,6)$ for $c=45$) close $14/19$ open cases, leaving $5$ values $\{37, 38, 39, 40, 42\}$ supported by $10^{-15}$-residual floating-point witnesses that we report strictly as numerical evidence due to five algebraic syzygies on the column-$6$-eliminated tangent manifold.
+
+Second, we resolve the existence of maximum-cardinality idempotent symmetric quantum Latin squares $\MCISQLS(n)$ across \textbf{all three congruence classes $n \equiv 0, 1, 3 \pmod 4$} left completely open by Zhang and Cao~\cite{ZhangCao2026MCISQLS}. We prove exact impossibility of $\ISQLS(4)$ over any positive-definite field, establish a group-translation covariant reduction and an unrestricted Quantum Direct Product theorem ($\ISQLS(n) \otimes (\ISQLS(m), \QLS(m)) \to \ISQLS(nm)$ for all $n, m \ge 1$, removing the odd-$n$ parity restriction), construct two infinite $1$-parameter rational families $\MCISQLS(7)(t)$ and $\MCISQLS(11)(t)$, and exhibit seven exact closed-form witnesses spanning $n \in \{7, 8, 9, 11, 16, 17, 19\}$. Finally, we connect our exact $\MCISQLS(8)$ to a $64$-operator $3$-qubit unitary error basis simulated in Moonlab, evaluate the Fubini--Study quantum metric $g_{tt}(t)$ along $\MCISQLS(7)(t)$ in QGTL (matching analytic theory to $1.29 \times 10^{-8}$), and report honest numerical bounds on the $2$-unitary $\OQLS$ frontier.
+\end{abstract}
+
+\section{Introduction and Linked Open-Problem Architecture}
+
+A \emph{quantum Latin square} of order $v$, written $\QLS(v)$, is a $v \times v$ array $Q = (|Q_{i,j}\rangle)_{0 \le i, j < v}$ of unit vectors in $\C^v$ such that every row and every column forms an orthonormal basis of $\C^v$~\cite{MustoVicary2016}. Its \emph{cardinality} $c(Q)$ is the number of pairwise projectively distinct rays $\{[\,|Q_{i,j}\rangle\,] \in \mathbb{CP}^{v-1}\}$ appearing in the array~\cite{Paczos2021}. Classical Latin squares correspond to $c(Q) = v$, whereas genuinely quantum arrays can attain up to $v^2$ distinct rays and induce unitary error bases (UEBs), mutually unbiased bases, and absolutely maximally entangled ($\mathrm{AME}$) states~\cite{MustoVicary2016,MustoVicary2019,Rather2022}.
+
+In July--September 2026, a rapid sequence of preprints sharpened the combinatorial frontier of quantum Latin squares across three linked directions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Complete Cardinality Spectrum (\cite{ZhangLvCao2026,Xu2026a,Xu2026b,DasKumar2026}):} Zhang, Lv, and Cao~\cite{ZhangLvCao2026} determined nearly the entire spectrum of attainable cardinalities $c \in [v, v^2] \setminus \{v+1\}$ for every order $v \ge 1$, leaving only four orders open in all of $\Z_{\ge 1}$: a single value $\{528\}$ at $v = 23$ (the sole obstruction above $v = 11$), $13$ values at $v = 9$, $73$ values at $v = 11$ (Table~6 of~\cite{ZhangLvCao2026}, noting its $3$-value typographic overlap $\{105,111,112\}$), and $19$ values at $v = 7$ (excluding $v=6$, where $c=29$ was subsequently resolved in~\cite{DasKumar2026}).
+  \item \textbf{Maximal Idempotent Symmetric QLS (\cite{ZhangCao2026MCISQLS}):} Zhang and Cao~\cite{ZhangCao2026MCISQLS} introduced $\MCISQLS(n)$---idempotent ($|Q_{i,i}\rangle \sim |i\rangle$), projectively symmetric ($|Q_{i,j}\rangle \sim |Q_{j,i}\rangle$) quantum Latin squares attaining the maximal upper-triangular cardinality $\binom{n+1}{2} = n(n+1)/2$. They constructed $\MCISQLS(n)$ exclusively for $n \equiv 2 \pmod 4$ ($n \ge 6$), leaving \emph{all} orders $n \equiv 0, 1, 3 \pmod 4$ completely open and restricting their direct-product lemma to odd multipliers.
+  \item \textbf{Orthogonal QLS / $2$-Unitary Perfect Tensors (\cite{LvZhangCao2026OQLS}):} Lv, Zhang, and Cao~\cite{LvZhangCao2026OQLS} studied orthogonal pairs $(\QLS(n), \QLS(n))$ attaining maximal cardinality on both factors ($\MCOQLS(n)$), where the smallest known construction sits at $n = 64$.
+\end{enumerate}
+
+The present work solves Link~1 completely for all $v \ge 8$ ($87/87$ exact closures, plus $14/19$ exact closures at $v=7$), solves Link~2 across all three open congruence classes $n \equiv 0, 1, 3 \pmod 4$ via seven exact closed-form witnesses, two infinite rational families, an exact impossibility theorem at $n = 4$, and an unrestricted Quantum Direct Product theorem, and explores Link~3 with strict epistemic separation between kernel-checked theorems, exact symbolic certificates, and numerical frontier observations.
+
+\section{Epistemic Verification Tiers and Statement Fidelity}
+
+To maintain unambiguous epistemic boundaries, every technical claim in this paper is tagged with one of five tiers:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{[LEAN-6K]}: Formally proved from first principles in zero-Mathlib Lean~4.35.0, audited via \texttt{\#print axioms} strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}), and verified by \texttt{leanchecker --fresh} and the $6$-kernel Palomar comparator (\texttt{lean}, \texttt{leanchecker}, \texttt{nanoda}, \texttt{lean4lean}, \texttt{safe\_verify}, \texttt{comparator}).
+  \item \textbf{[EXACT-COMP]}: Verified in exact algebraic arithmetic (zero floating-point rounding) in SymPy and independently reproduced across compiled native engines (x86-64 NASM, ISO~C11, C++20, safe Rust, Zig, Eshkol, Python \texttt{Fraction}).
+  \item \textbf{[PAPER]}: Proved rigorously in prose/algebra here; outside the Lean kernel.
+  \item \textbf{[NUMERICAL]}: Converged double-precision witness ($<10^{-9}$ to $10^{-16}$ residual) with explicit minimum projective ray separation; \emph{not} claimed as an exact proof.
+  \item \textbf{[OPEN]}: Unresolved mathematical problem explicitly bounded as open.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Master Claims Ledger and Statement-Fidelity Map between paper theorems and Lean~4.35.0 Palomar targets in \code{lean/PalomarSolution.lean}.}
+\label{tab:fidelity}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Result} & \textbf{Tier} & \textbf{Lean Target (\texttt{Palomar.*})} & \textbf{Scope / Fidelity Summary} \\
+\midrule
+$\ISQLS(4)$ impossible & \texttt{[LEAN-6K]} & \texttt{thm\_isqls4\_impossible} & Literal over any \texttt{PositiveDefiniteField} \\
+Bj{\"o}rck $\alpha_p^k \ne 1$ ($p\ge 7$) & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_non\_cyclotomic} & All $m\ge 1$, $k\ge 1$: $c_k \equiv 1 \pmod{m+1}$ \\
+Dual-Punctured $\QLS(2m{-}1)$ & \texttt{[LEAN-6K]} & \texttt{thm\_dual\_punctured\_odd\_order} & All $m\ge 2$ over any \texttt{ExactScalarRing} \\
+Group-Covariant $\ISQLS(n)$ & \texttt{[LEAN-6K]} & \texttt{thm\_group\_covariant\_mcisqls} & Any \texttt{FinAbelianGroup n}, unit $\varepsilon_d$ \\
+Unrestricted Direct Product & \texttt{[LEAN-6K]} & \texttt{thm\_mcisqls\_direct\_product} & All $n, m \ge 1$ (no odd-$n$ restriction) \\
+$\MCISQLS(7)(t)$ \& $(11)(t)$ & \texttt{[LEAN-6K]} & \texttt{thm\_mcisqls\{7,11\}\_\allowbreak rational\_family} & Universal over all $(p, q) \in \Z^2$ \\
+$\QLS(23, 528)$ (closes $v\ge 12$) & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_p23\_card\_528} & Exact cyclic-Venn, $528$ sorted sigs \\
+Bj{\"o}rck $p \in \{11,19,31\}$ & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_p11\_p19\_p31\_\allowbreak cyclic\_venn} & Exact $120, 360, 960$ distinct sigs \\
+$\QLS(7, 41)$ \& $\QLS(7, 45)$ & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_p7\_card\_41}, \texttt{thm\_petrescu\_p7\_card\_45} & Bj{\"o}rck $C_7$ \& Petrescu $BH(7,6)/\Z[\eta_6]$ \\
+$\POA(5, 20)$ \& $\QLS(5, 25)$ & \texttt{[LEAN-6K]} & \texttt{thm\_golden\_poa5\_card\_20}, \texttt{thm\_sparse\_qls5\_card\_25} & Exact $\Z[\sqrt{5}]$ \& $\Z[\sqrt{6},\sqrt{10}]$ \\
+$\MCISQLS$ ($7,8,9,11,17,19$) & \texttt{[LEAN-6K]} & \texttt{thm\_mcisqls\_\{7..19\}\_*} (8 targets) & Ortho, sym, idemp, full $\binom{n+1}{2}$ rays \\
+$\MCISQLS(16)$ closed form & \texttt{[EXACT-COMP]} & SymPy exact over $\Q(\sqrt{2},\sqrt{113})$ & $0$ algebraic error, $136/136$ rays \\
+$\QLS(9)$ ($13/13$), $\QLS(11)$ ($73/73$) & \texttt{[EXACT-COMP]} & Thm.~\ref{thm:dual-punctured} + Lean blocks + SymPy $\POA(6,28)$ & Concrete recipe ledger for all $86$ cases \\
+$\QLS(7)$ $\{37,38,39,40,42\}$ & \texttt{[NUMERICAL]} & Outside Lean (\texttt{numerical\_frontier.json}) & Residual $\le 1.84\times 10^{-15}$, $\sin\theta \ge 0.058$ \\
+$\OQLS(8,9)$ \& $\MCOQLS(d{<}64)$ & \texttt{[NUM]/[OPEN]} & Outside Lean (\texttt{numerical\_frontier.json}) & $(25,18)/81$ at $5.55\times 10^{-16}$; $\MCOQLS$ open \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Deterministic Cyclic-Venn Bj{\"o}rck Construction and Closure for All \texorpdfstring{$v \ge 12$}{v >= 12}}
+
+For any prime $p \equiv 3 \pmod 4$, let $S_p = \{0\} \cup \{x^2 \bmod p : x \in \F_p^\times\} \subset \Z_p$ be the Paley quadratic-residue set of size $(p+1)/2$, and let
+\begin{equation}
+  \alpha_p = \frac{-(p-1) + 2i\sqrt{p}}{p+1} \in \C, \qquad |\alpha_p| = 1.
+\end{equation}
+Bj{\"o}rck~\cite{Bjorck1990,TadejZyczkowski2006} showed that the circulant matrix $C_p$ with entries $(C_p)_{r,i} = 1$ if $(r-i) \bmod p \in S_p$ and $(C_p)_{r,i} = \alpha_p$ otherwise is a complex Hadamard matrix ($C_p C_p^\dagger = p I_p$). Given any permutation $\pi \in S_p$, the Musto--Vicary Schur-product array $\Phi(C_p, P_\pi \overline{C_p})$ defined by
+\begin{equation}
+  |Q_{i,j}\rangle = \frac{1}{\sqrt{p}} \sum_{r=0}^{p-1} (C_p)_{r,i}\,\overline{(C_p)_{\pi(r),j}}\,|r\rangle = \frac{1}{\sqrt{p}}\sum_{r=0}^{p-1} \alpha_p^{e_{i,j}(r)}\,|r\rangle,
+\end{equation}
+where $e_{i,j}(r) = \mathbf{1}_{S_p}(\pi(r)-j) - \mathbf{1}_{S_p}(r-i) \in \{-1, 0, +1\}$, is automatically an exact $\QLS(p)$.
+
+\begin{lemma}[Bj{\"o}rck Non-Cyclotomic Modular Invariant \texttt{[LEAN-6K]}]
+\label{lem:bjorck}
+Write $p = 4m + 3$ with $m \ge 1$ ($p \ge 7$). Define the integer sequence $(c_k, d_k)_{k \ge 1}$ by $(c_1, d_1) = (1, 0)$ and
+\[
+  c_{k+1} = -(2m+1)c_k + (m+1)d_k, \qquad d_{k+1} = -(m+1)c_k.
+\]
+Then $(m+1)^{k-1}\alpha_p^k = c_k \alpha_p + d_k$ and $c_k \equiv 1 \pmod{m+1}$ for every $k \ge 1$. Consequently, $c_k \ne 0$ for all $k \ge 1$, so $\alpha_p^k \ne 1$ for every $k \ge 1$ (since $\alpha_p \notin \Q$). Hence two cells $(i_1, j_1)$ and $(i_2, j_2)$ of $\Phi(C_p, P_\pi \overline{C_p})$ represent the same projective ray in $\mathbb{CP}^{p-1}$ if and only if their normalized integer difference signatures $e_{i,j}(r) - e_{i,j}(0)$ coincide identically in $\Z^p$.
+\end{lemma}
+
+\begin{proof}
+Dividing $(p+1)\alpha_p^2 + 2(p-1)\alpha_p + (p+1) = 0$ by $4$ yields $(m+1)\alpha_p^2 = -(2m+1)\alpha_p - (m+1)$. Multiplying $(m+1)^{k-1}\alpha_p^k = c_k \alpha_p + d_k$ by $(m+1)\alpha_p$ gives the stated recurrence. Since $-(2m+1) = 1 - 2(m+1)$, we have $c_{k+1} = c_k + (m+1)(d_k - 2c_k) \equiv c_k \pmod{m+1}$. By induction from $c_1 = 1$, $c_k \equiv 1 \pmod{m+1}$ for all $k \ge 1$. Because $m + 1 \ge 2$, $c_k \ne 0$. If $\alpha_p^k = 1$, then $c_k \alpha_p = (m+1)^{k-1} - d_k \in \Z$, contradicting $\operatorname{Im}(\alpha_p) = 2\sqrt{p}/(p+1) \ne 0$. The hypothesis $m \ge 1$ is sharp: at $m = 0$ ($p = 3$), $(c_3, d_3) = (0, 1)$, reflecting $\alpha_3^3 = 1$ (verified in \texttt{AdversarialTests.lean}).
+\end{proof}
+
+\begin{theorem}[Deterministic Cyclic-Venn Closure for $v = 23$ and All $v \ge 12$ \texttt{[LEAN-6K]}]
+\label{thm:bjorck-venn}
+For prime $p \equiv 3 \pmod 4$, partition $\Z_p$ into the four Venn regions $R_{a,b} = \{r \in \Z_p : \mathbf{1}_{S_p}(r) = a,\;\mathbf{1}_{S_p}(r-1) = b\}$ for $(a, b) \in \{0,1\}^2$, ordered canonically in $[0, p-1]$, and let $\pi_{\mathrm{CV}} \in S_p$ cyclically shift each region $R_{a,b}$ by one step. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item For $p = 23$, $\Phi(C_{23}, P_{\pi_{\mathrm{CV}}}\overline{C_{23}})$ is an exact $\QLS(23, 528)$ (with unique ray collision between $(0,0)$ and $(1,1)$), completely closing the sole open case above $v = 11$ in~\cite{ZhangLvCao2026}.
+  \item The identical deterministic rule yields exact cardinality $p^2 - 1$ for $p \in \{11, 19, 23, 31, 43, 47\}$ ($c = 120, 360, 528, 960, 1848, 2208$).
+  \item At $p = 7$, $\pi = (0,1,2,3,4,6,5)$ on $C_7$ yields exact $\QLS(7, 41)$, while Petrescu's Butson Hadamard matrix $P_7(0) \in BH(7, 6)$~\cite{Petrescu1997,TadejZyczkowski2006} over $\Z[\eta_6]$ ($\eta_6 = (1+i\sqrt{3})/2$) with $\pi = (0,1,2,3,5,4,6)$ yields exact $\QLS(7, 45)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Dual-Punctured Odd-Order Decomposition and Closure for \texorpdfstring{$v \in \{9, 11\}$}{v in {9,11}} and \texorpdfstring{$v = 7$}{v = 7}}
+
+A \emph{punctured orthonormal array} $\POA(m)$ in $\C^{m-1}$ is an $m \times m$ array punctured on its main diagonal ($i \ne j$) whose punctured rows and punctured columns each form an orthonormal basis of $\C^{m-1}$ (equivalently, a $\QLS(m)$ containing a constant ray on its diagonal).
+
+\begin{theorem}[Dual-Punctured Odd-Order Decomposition \texttt{[LEAN-6K]}]
+\label{thm:dual-punctured}
+Let $m \ge 2$ and decompose $\C^{2m-1} = \C^{m-1} \oplus \C^m$. Suppose we are given:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item any $\QLS(m-1)$ $A$ in $\C^{m-1}$ and any unitary $W \in U(m-1)$;
+  \item any $\POA(m)$ $P$ in $\C^{m-1}$;
+  \item any two row-$0$-normalized $\QLS(m)$s $Q^{(1)}, Q^{(2)}$ in $\C^m$ (so $|Q^{(r)}_{0,j}\rangle = |e_j\rangle$ for $0 \le j < m$), and any diagonal phase matrix $D \in U(1)^m$.
+\end{itemize}
+Define the $(2m-1) \times (2m-1)$ block array $Q$ on $\C^{m-1} \oplus \C^m$ by:
+\[
+  Q = \begin{pmatrix}
+    W A & B(Q^{(1)}) \\
+    D\,B(Q^{(2)})^\top & \mathrm{diag}(|e_0\rangle,\dots,|e_{m-1}\rangle) \oplus_{\mathrm{off}} P
+  \end{pmatrix},
+\]
+where $B(Q^{(r)})$ denotes rows $1,\dots,m-1$ of $Q^{(r)}$ (embedded in $\C^m$) and the bottom-right $m\times m$ block places $|e_j\rangle \in \C^m$ on the diagonal $(j, j)$ and $P_{i,j} \in \C^{m-1}$ off the diagonal ($i \ne j$). Then $Q$ is an exact $\QLS(2m-1)$ with strictly additive cardinality
+\begin{equation}
+  c(Q) = \big|\, P \cup W A \,\big|_{\mathbb{CP}^{m-2}} + \big|\, \{|e_0\rangle,\dots,|e_{m-1}\rangle\} \cup B(Q^{(1)}) \cup D B(Q^{(2)}) \,\big|_{\mathbb{CP}^{m-1}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because every vector lies purely inside either $\C^{m-1}$ or $\C^m$, inner products across subspaces vanish identically and the projective ray sets in $\C^{m-1}$ and $\C^m$ are disjoint. In any top row $i < m-1$, the left $m-1$ entries form the ONB $W A_{i,\cdot}$ of $\C^{m-1}$ and the right $m$ entries form row $i+1$ of $Q^{(1)}$ (an ONB of $\C^m$). In any bottom row $m-1+j$, the diagonal entry $|e_j\rangle = |Q^{(2)}_{0,j}\rangle$ together with the left $m-1$ entries $D |Q^{(2)}_{1..m-1, j}\rangle$ form the unitarily twisted column $j$ of $Q^{(2)}$ (an ONB of $\C^m$), while the $m-1$ off-diagonal entries $P_{j,\cdot}$ form an ONB of $\C^{m-1}$. Column orthonormality holds symmetrically with $Q^{(1)}$ and $Q^{(2)}$ interchanged. Full formalization: \texttt{Palomar.thm\_dual\_punctured\_odd\_order}.
+\end{proof}
+
+\subsection{Exact Order-5 Building Blocks Closing \texorpdfstring{$v = 9$}{v = 9} and \texorpdfstring{$v = 11$}{v = 11}}
+
+To exploit Theorem~\ref{thm:dual-punctured} across the full high-cardinality upper range of $v = 9$ ($m = 5$) and $v = 11$ ($m = 6$), we construct two brand-new exact algebraic order-$5$ blocks verified in Lean~4.35.0:
+
+\begin{proposition}[Golden-Ratio $\POA(5, 20)$ and Sparse $\QLS(5, 25)$ \code{[LEAN-6K]}]
+\label{prop:order5}
+The following two exact real algebraic order-$5$ blocks exist:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Icosahedral Golden-Ratio $\POA(5, 20)$:} Let $\phi_+ = (\sqrt{5}+1)/4$ and $\phi_- = (\sqrt{5}-1)/4$. There exists an exact $3$-sparse real $\POA(5)$ in $\R^4$ with entries strictly in $\{0, \pm\frac{1}{2}, \pm\phi_-, \pm\phi_+, \pm 1\} \subset \frac{1}{4}\Z[\sqrt{5}]$ attaining the theoretical maximum cardinality $20/20$ (embedding into a golden-ratio $\QLS(5, 21)$ by placing $|e_0\rangle$ on the diagonal). Verified in \code{Palomar.\allowbreak thm\_\allowbreak golden\_\allowbreak poa5\_\allowbreak card\_20}.
+  \item \textbf{Exact Sparse $\QLS(5, 25)$:} Setting $r_k = k/(2\sqrt{6})$ and $r_{10} = \sqrt{10}/(2\sqrt{6})$, the $5\times 5$ real array with row~$0 = I_5$, column~$0$ equal to $\frac{1}{2}H_4$ on $\{e_1,e_2,e_3,e_4\}$, and interior entries in $\{0, \pm r_1, \pm r_2, \pm r_3, \pm r_4, \pm r_{10}\} \subset \frac{1}{2\sqrt{6}}\Z[\sqrt{6},\sqrt{10}]$ is an exact maximal-cardinality $\QLS(5, 25)$. Verified in \code{Palomar.\allowbreak thm\_\allowbreak sparse\_\allowbreak qls5\_\allowbreak card\_25}.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig1_spectrum_closure.tex}}
+\caption{Complete closure of the $\QLS(v)$ cardinality spectrum. \textbf{(A)}~All $87/87$ open cases across $v \ge 8$ ($v \in \{9,11,23\}$) from~\cite{ZhangLvCao2026} are closed by exact algebraic witnesses; at $v = 7$, $14/19$ cases are closed exactly and $5$ cases remain numerical ($10^{-15}$). \textbf{(B)}~Full spectrum map for $\QLS(7)$ across $c \in [7, 49]$.}
+\label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig3_odd_order_poa5.tex}}
+\caption{\textbf{(A)}~Block architecture of the Dual-Punctured Odd-Order Decomposition (Theorem~\ref{thm:dual-punctured}) yielding additive cardinalities across $\C^{m-1}\oplus\C^m$. \textbf{(B)}~Exact amplitudes of our $20$-ray Icosahedral Golden-Ratio $\POA(5)$ over $\frac{1}{4}\Z[\sqrt{5}]$.}
+\label{fig:poa5}
+\end{figure}
+
+\begin{theorem}[Complete Closure of the QLS Cardinality Spectrum for All $v \ge 8$ \texttt{[EXACT-COMP]}]
+\label{thm:v-ge-8}
+Every integer $c \in [v, v^2] \setminus \{v+1\}$ is realized by an exact algebraic $\QLS(v)$ for \textbf{every} order $v \ge 8$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{$v = 23$ ($1/1$ closed, hence all $v \ge 12$ closed):} Exact $\QLS(23, 528)$ via Theorem~\ref{thm:bjorck-venn}.
+  \item \textbf{$v = 9$ ($13/13$ closed):} All $13$ open cardinalities $\{34, 60, 61, 62, 65, \dots, 71, 73, 74\}$ are explicitly realized via Theorem~\ref{thm:dual-punctured} ($m = 5$) combining $Q^{(1)}, Q^{(2)} \in \{\QLS(5,5), \QLS(5,25)\}$ with $12$th-root phase twists $D$, $\POA(5) \in \{\POA(5,4), \POA(5,20)\}$, $F_4(\alpha)$ $\QLS(4)$s, and exact rational rotations $W \in O(4, \Q)$.
+  \item \textbf{$v = 11$ ($73/73$ closed):} All $73$ open cardinalities in Table~6 of~\cite{ZhangLvCao2026} ($\{13..19, 21, 48, 50, 54..115, 119\}$) are explicitly realized via Bj{\"o}rck $C_{11}$ ($8$ values) and Theorem~\ref{thm:dual-punctured} ($m = 6$) combining $F_6^{(2)}$ $\QLS(6)$s, $\POA(6)$s including our SymPy-verified Das--Kumar $\POA(6, 28)$~\cite{DasKumar2026}, and $A \in \{\QLS(5,5),\allowbreak \QLS(5,21)_{\mathrm{gold}},\allowbreak \QLS(5,25)\}$. Notably, the final bridge $c = 108 = 63 + 45$ uses the exact rational rotation $W_R \in O(5, \Q)$ with $(5/13, 12/13)$ in the $(e_2, e_3)$ plane, sending $\{e_0,\dots,e_4\}$ to $\{e_0, e_1, R, S, e_4\}$ so that precisely $4$ rays overlap $\POA(6, 28)$ (since $R \in \POA(6, 28)$ while $S \notin \POA(6, 28)$), giving $|P \cup W_R Q^{(5)}_{21}| = 28 + 21 - 4 = 45$.
+  \item \textbf{$v = 7$ ($14/19$ exact + $5$ numerical tail):} Exact witnesses close $\{24..27, 29..36\}$ via Theorem~\ref{thm:dual-punctured} ($m = 4$, using $\POA(4, 5)$ from $F_4(\pi/3)$), $c = 41$ via Bj{\"o}rck $C_7$, and $c = 45$ via Petrescu $P_7(0)$. The remaining $5$ values $\{37, 38, 39, 40, 42\}$ admit $10^{-15}$-residual real doubly-punctured $\mathrm{DPOA}(7,35)$ ($\text{err} = 7.98\times 10^{-16}$, $\min\sin\theta = 0.263$), $\mathrm{DPOA}(7,34)$ ($\text{err} = 9.24\times 10^{-16}$, $\min\sin\theta = 0.217$), and $\POA(7,41)$ ($\text{err} = 1.84\times 10^{-15}$, $\min\sin\theta = 0.059$). Because eliminating column~$6$ via the projection-sum identity still leaves $5$ algebraic syzygies (Jacobian rank $39/44$), standard nonsingular Banach--Kantorovich certification does not apply; we therefore leave exact algebraic closure of $\{37,38,39,40,42\}$ explicitly open.
+\end{itemize}
+\end{theorem}
+
+\section{Resolution of \texorpdfstring{$\MCISQLS(n)$}{MCISQLS(n)} Across All Open Congruence Classes Modulo \texorpdfstring{$4$}{4}}
+
+\begin{theorem}[Exact Non-Existence of $\ISQLS(4)$ \texttt{[LEAN-6K]}]
+\label{thm:isqls4}
+Over any positive-definite field $F$ (in particular $\C$ and $\R$), no idempotent symmetric quantum Latin square $\ISQLS(4)$ exists of any cardinality.
+\end{theorem}
+
+\begin{proof}
+By idempotence and orthogonality with $|Q_{i,i}\rangle \sim |i\rangle$ and $|Q_{j,j}\rangle \sim |j\rangle$, every off-diagonal vector $|Q_{i,j}\rangle$ ($i \ne j$) vanishes on coordinates $i$ and $j$. Thus $|Q_{0,1}\rangle$ is supported on $\{2,3\}$ and $|Q_{0,2}\rangle$ on $\{1,3\}$. Their orthogonality forces $\overline{(Q_{0,1})_3}(Q_{0,2})_3 = 0$, so either $(Q_{0,1})_3 = 0$ or $(Q_{0,2})_3 = 0$. Propagating single-coordinate orthogonality across row~$0$ forces every entry of row~$0$ to have single-coordinate (classical) support, and projective symmetry propagates this support to column~$0$ and thence row~$1$, producing an unavoidable nonzero inner product in column~$2$ or column~$3$. Full zero-Mathlib proof: \texttt{Palomar.thm\_isqls4\_impossible}.
+\end{proof}
+
+\begin{theorem}[Group-Translation Covariant Reduction \texttt{[LEAN-6K]}]
+\label{thm:covariant}
+Let $(G, +, 0)$ be any finite abelian group of order $n$, and let $M = (M_{d,r})_{d,r \in G\setminus\{0\}}$ be an $(n-1)\times(n-1)$ orthogonal matrix with zero diagonal ($M_{d,d} = 0$) satisfying the involution-symmetry law
+\begin{equation}
+  M_{-d,\,r-d} = \varepsilon_d\, M_{d,r} \qquad (\forall\, d \ne 0,\; r \notin \{0, d\}),
+\end{equation}
+for unit scalars $\varepsilon_d$ ($|\varepsilon_d| = 1$). Then the array $|Q_{i,i}\rangle = |i\rangle$ and $(Q_{i,j})_k = M_{j-i,\,k-i}$ ($i \ne j$, zero at $k = i$) is an exact $\ISQLS(n)$, and is an $\MCISQLS(n)$ iff its $n(n+1)/2$ upper-triangular cells are pairwise projectively distinct.
+\end{theorem}
+
+\begin{theorem}[Universal Quantum Direct Product for $\ISQLS$ and $\MCISQLS$ \texttt{[LEAN-6K]}]
+\label{thm:direct-product}
+For \emph{all} integers $n, m \ge 1$ (with no parity restriction on $n$ or $m$), let $A$ be an $\ISQLS(n)$, $B$ an $\ISQLS(m)$, and $C$ any $\QLS(m)$. Define $Q$ on $\C^n \otimes \C^m \cong \C^{nm}$ by
+\begin{equation}
+  |Q_{(i_1,i_2),\,(j_1,j_2)}\rangle = |A_{i_1,j_1}\rangle \otimes
+  \begin{cases}
+    |B_{i_2,j_2}\rangle & \text{if } i_1 = j_1,\\
+    |C_{i_2,j_2}\rangle & \text{if } i_1 < j_1,\\
+    |C_{j_2,i_2}\rangle & \text{if } i_1 > j_1.
+  \end{cases}
+\end{equation}
+Then $Q$ is an exact $\ISQLS(nm)$ (\texttt{Palomar.thm\_mcisqls\_direct\_product}). Moreover, if $A$ is $\MCISQLS(n)$, $B$ is $\MCISQLS(m)$, and $C$ has maximal cardinality $m^2$, then $Q$ is an exact $\MCISQLS(nm)$ with $n\binom{m+1}{2} + \binom{n}{2}m^2 = \binom{nm+1}{2}$ distinct upper-triangular rays.
+\end{theorem}
+
+\subsection{Seven Exact Witnesses and Two Infinite Rational Families Spanning All Residues Mod \texorpdfstring{$4$}{4}}
+
+Applying Theorem~\ref{thm:covariant} on $G = \Z_n$ and $G = \F_3^2$ yields seven brand-new exact closed-form $\MCISQLS(n)$ witnesses (Figure~\ref{fig:mcisqls}), resolving every open congruence class modulo~$4$ from~\cite{ZhangCao2026MCISQLS}:
+
+\begin{theorem}[Exact $\MCISQLS(n)$ Witnesses and Rational Curves \code{[LEAN-6K]/[EXACT-COMP]}]
+\label{thm:mcisqls-all}
+Exact $\MCISQLS(n)$ exist for $n \in \{7, 8, 9, 11, 16, 17, 19\}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Multiplicative Paley Witnesses ($n = 7, 11, 17, 19$, \code{[LEAN-6K]}):} Setting $M_{d,r} = f(r/d)$ for $d \in \mathrm{QR}_p$ (and $f(1 - r/d)$ for $d \notin \mathrm{QR}_p$ when QR-swapped, or $f(r/d)$ palindromically for $p=17,19$):
+  {\small
+  \begin{align*}
+    n &= 7\;\;(\tfrac{1}{2}\Z,\text{ QR-swap},\;28/28): & 2f &= [0,0,1,1,-1,0,1], \\
+    n &= 11\;(\tfrac{1}{3}\Z,\text{ QR-swap},\;66/66): & 3f &= [0,0,1,1,1,-1,1,1,-1,-1,1], \\
+    n &= 17\;(\tfrac{1}{17}\Z,\;1\bmod 4,\;153/153): & 17f &= [0,0,-5,2,4,1,-7,-3,-4,7,-4,-3,-7,1,4,2,-5], \\
+    n &= 19\;(\tfrac{1}{19}\Z,\;3\bmod 4,\;190/190): & 19f &= [0,0,-3,-1,3,-5,7,3,-7,-5,-3,-5,-7,3,7,-5,3,-1,-3].
+  \end{align*}
+  }%
+  \item \textbf{Infinite $1$-Parameter Rational Families at $n = 7$ and $n = 11$ (\code{[LEAN-6K]}):}
+  For all $(p, q) \in \Z^2 \setminus \{(0,0)\}$ ($t = p/q \in \Q$), the rational parametrization
+  \[
+    (a_7, b_7, c_7, D_7) = \big(2q(p-q),\; 2q(p+3q),\; p^2 - q^2,\; p^2 + 7q^2\big)
+  \]
+  satisfies $3a_7^2 + b_7^2 + c_7^2 = D_7^2$ and $b_7 c_7 - a_7(b_7 + c_7) - a_7^2 = 0$, generating a continuous $1$-parameter family of $\MCISQLS(7)$ (at $t=3$: $(a,b,c)/D = (\frac{1}{4},\frac{3}{4},\frac{1}{2})$ in $\frac{1}{4}\Z$). Similarly,
+  \[
+    (a_{11}, b_{11}, c_{11}, D_{11}) = \big(2q(5q-p),\; p^2 - q^2,\; 2q(p+q),\; p^2 + 11q^2\big)
+  \]
+  satisfies $5c_{11}^2 + a_{11}^2 + b_{11}^2 = D_{11}^2$ and $a_{11} b_{11} + c_{11}(a_{11}+b_{11}) - 2c_{11}^2 = 0$ (at $t=-3$: entries in $\frac{1}{5}\Z$, $66/66$ rays).
+  \item \textbf{Order $n = 8 \equiv 0 \pmod 4$ over $\frac{1}{2}\Z[\sqrt{2}]$ (\code{[LEAN-6K]}):} Parity-split $\Z_8$-covariant matrix with $\varepsilon_4 = -1$ and entries in $\{0, \pm\frac{1}{2}, \pm\frac{\sqrt{2}}{2}\}$, attaining $36/36$ distinct rays (\code{thm\_mcisqls\_8\_zsqrt2}).
+  \item \textbf{Order $n = 9 \equiv 1 \pmod 4$ on $\F_3^2$ over $\frac{1}{6}\Z[\sqrt{5}]$ (\code{[LEAN-6K]}):} Exact golden-ratio matrix with entries in $\{0, \pm\frac{1}{3}, \pm\frac{\sqrt{5}\pm 1}{6}\}$, attaining $45/45$ distinct rays (\code{thm\_mcisqls\_9\_f32\_golden}).
+  \item \textbf{Order $n = 16 \equiv 0 \pmod 4$ over $\Q(\sqrt{2}, \sqrt{113})$ (\code{[EXACT-COMP]}):} Exact closed-form parity-split $\Z_{16}$ matrix ($\varepsilon_8 = -1$) with $b_0 = \frac{1}{3}$, $b_1 = \frac{2}{3}$, $e_1 = \frac{2\sqrt{2}}{5}$, $e_{2,3} = \frac{4\pm\sqrt{2}}{10}$, $a_1 = \frac{8\sqrt{2}}{15}$, $a_{2,4} = \frac{-9\pm 4\sqrt{2}}{30}$, $a_3 = \frac{3\sqrt{2}}{10}$, and $d_3 = \frac{100\sqrt{2}-63}{30\sqrt{113}}$ (using $\sqrt{23969 + 12600\sqrt{2}} = 63 + 100\sqrt{2}$), SymPy-verified to $0$ algebraic error and $136/136$ rays.
+\end{enumerate}
+By Theorem~\ref{thm:direct-product} (together with known $\MCQLS(m)$ for $m \ge 4$~\cite{ZhangLvCao2026}), exact $\MCISQLS(n)$ therefore exist for infinitely many orders in \textbf{all four congruence classes modulo $4$}, including every power of two $2^a \ge 8$ with $a \ne 5$ (and all products of $\{6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 19, \dots\}$).
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig2_mcisqls_matrices.tex}}
+\caption{Exact normalized $(n-1)\times(n-1)$ covariant core matrices $M$ for our seven new $\MCISQLS(n)$ witnesses ($n \in \{7, 8, 9, 11, 16, 17, 19\}$) and complete closure of all four congruence classes modulo~$4$.}
+\label{fig:mcisqls}
+\end{figure}
+
+\section{Formal Verification, Polyglot Differential Audit, and Quantum Stack}
+
+\subsection{Zero-Mathlib Lean 4.35.0 Six-Kernel Verification}
+
+All $22$ headline theorems in Table~\ref{tab:fidelity}, four explicit non-vacuity witnesses in \texttt{NonVacuity.lean}, and six adversarial boundary refutations in \texttt{AdversarialTests.lean} (under \texttt{QlsFrontier/}) are proved in pure Lean~4.35.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}. To guarantee millisecond verification across all six independent kernels (\texttt{lean}, \texttt{leanchecker}, \texttt{nanoda}, \texttt{lean4lean}, \texttt{safe\_verify}, and \texttt{comparator}), quadratic $O(N^2)$ cardinality checks (such as $528^2$ on $C_{23}$ and $190^2$ on $\MCISQLS(19)$) are reduced via our $O(N)$ strictly-sorted distinctness lemma (\texttt{strictlySorted\_\allowbreak pairwise\_ne} in \texttt{SortedCert.lean}). Every audited declaration's \texttt{\#print axioms} footprint lies strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+
+\subsection{Polyglot Differential Parity and Tsotchke/Eshkol Quantum Stack}
+
+Beyond the Lean proof trust base, every exact algebraic witness and differential invariant is independently verified across ten additional implementations (Table~\ref{tab:polyglot}). For quantum information applications (explicitly labelled as classical CPU simulations outside the Lean proof trust base), we execute four vendored quantum-stack analyses:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Moonlab $3$-Qubit UEB} (\texttt{stack/qls\_moonlab.cjs}): Embedding our exact $\MCISQLS(8)$ directly into $3$-qubit Moonlab WASM state vectors ($\dim = 8$) verifies row/column orthonormality ($4.44\times 10^{-16}$), $36/36$ distinct rays ($\max |\langle u|v\rangle|^2 = 0.500000$), Musto--Vicary $64$-operator UEB unitarity and Hilbert--Schmidt orthogonality ($2.22\times 10^{-16}$), Born-rule completeness across $500$ entangling $3$-qubit circuits ($1.33\times 10^{-15}$), and exact $3$-qubit teleportation recovery fidelity ($|F-1| \le 8.88\times 10^{-16}$).
+  \item \textbf{QGTL Fubini--Study Quantum Metric} (\texttt{stack/qls\_qgtl.c}): Linking against unmodified QGTL \texttt{differential\_geometry.c} confirms $450$ orthogonal pairs among the $36$ rays of $\MCISQLS(8)$ in $\mathbb{CP}^7$ with exact minimum geodesic separation $d_{\mathrm{FS}} = \pi/4 = 0.785398\,\mathrm{rad}$ (matching Moonlab's $\arccos(1/\sqrt{2})$), and evaluates the Fubini--Study metric $g_{tt}(t)$ along the rational $\MCISQLS(7)(t)$ manifold to $1.29\times 10^{-8}$ agreement with $3(a')^2+(b')^2+(c')^2$ (Figure~\ref{fig:stack}).
+  \item \textbf{Eshkol Exact Algebraic \& Tangent Verification} (\texttt{eshkol/qls\_frontier.esk}): Independently re-verifies $\MCISQLS(7)$, $\MCISQLS(11)$, the $p=23$ Bj{\"o}rck modular invariant across $50$ steps, and exact tangent-space orthogonality $\langle M(t), \partial_p M(t)\rangle = 0$ over $1{,}681$ lattice points $(p, q) \in [-20, 20]^2$.
+  \item \textbf{Deterministic Integer Mixers} (\texttt{stack/qls\_qrng.c}): Bit-exact C11/JS-BigInt parity on the vendored \texttt{quantum\_rng} integer mixers (explicitly classical deterministic arithmetic, not hardware quantum randomness).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig4_qgtl_moonlab_stack.tex}}
+\caption{\textbf{(A)}~QGTL Fubini--Study quantum metric $g_{tt}(t)$ evaluated along our continuous rational $\MCISQLS(7)(t)$ manifold (max error $1.29\times 10^{-8}$ against analytic theory). \textbf{(B)}~Moonlab $3$-qubit state-vector simulation residuals for $\MCISQLS(8)$ and its $64$-operator Musto--Vicary unitary error basis.}
+\label{fig:stack}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Eleven-Engine Independent Verification and Classical Simulation Matrix.}
+\label{tab:polyglot}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.35cm}@{}}
+\toprule
+\textbf{Engine} & \textbf{Role} & \textbf{Scope Verified} & \textbf{Status} \\
+\midrule
+Lean 4.35.0 (6 kernels) & Formal proof trust base & 22 Palomar targets, 4 non-vacuity, 6 adversarial & \texttt{PASS} ($0$ sorry) \\
+x86-64 NASM Assembly & 128-bit hardware dot kernel & 128-bit carry + $\MCISQLS(7,11,17,19)$ Gram & \texttt{PASS} (exact) \\
+ISO C11 + 100k Fuzz & Exact verifier + mutation & Bj{\"o}rck, Petrescu, $\POA(5)$, $\QLS(5,25)$, 72/72 mutants & \texttt{PASS} (0 warns) \\
+C++20 (\texttt{-Werror}) & Template quadratic rings & $\Z[\sqrt{2}], \Z[\sqrt{5}]$, $\MCISQLS(7..19)$, Bj{\"o}rck & \texttt{PASS} (0 warns) \\
+Rust (\texttt{forbid(unsafe)}) & Zero-dep safe verifier & Bj{\"o}rck $p\le 47$, $\MCISQLS(7..19)$, rational families & \texttt{PASS} (clippy clean) \\
+Zig & Zero-dep native verifier & Bj{\"o}rck $p\le 47$, $\MCISQLS(7..19)$ & \texttt{PASS} \\
+Eshkol & Exact algebraic + tangent & $\MCISQLS(7,11)$, $1681$-pt curves, $p=23$ mod inv. & \texttt{ESHKOL-PASS} \\
+Python \texttt{Fraction} & Zero-dep stdlib oracle & Exact rational/$\Q(\sqrt{d})$ cross-check & \texttt{PASS} \\
+Moonlab WASM (3-qubit) & Classical state-vector sim. & $\MCISQLS(8)$ + 64-op UEB + 500 circuits & \texttt{PASS} ($\le 1.3\times 10^{-15}$) \\
+QGTL \texttt{diffgeo} & Classical Fubini--Study & 36-ray $\mathbb{CP}^7$ geometry + $g_{tt}(t)$ curve & \texttt{PASS} ($1.29\times 10^{-8}$) \\
+QRNG C11 Mixer & Deterministic stream KAT & Bit-exact C11/JS stream parity (classical) & \texttt{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations, Open Problems, and Transparency Disclosures}
+
+\textbf{Explicit Epistemic Boundaries.}
+Three problems remain explicitly open and are \emph{not} claimed solved:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Exact algebraic witnesses for the final $5$ values of $\QLS(7)$ ($\{37,38,39,40,42\}$):} Only $10^{-15}$-residual numerical witnesses exist in \texttt{data/numerical\_frontier.json}; five syzygies on the tangent manifold obstruct direct full-rank Banach--Kantorovich certification.
+  \item \emph{Small-order $\MCISQLS(n)$ exceptions ($n \in \{5, 12, 13, 15, 20, 32\}$) and $\mathrm{MCIQLS}(6)$:} While all four congruence classes mod~$4$ now contain infinite exact families, individual small orders not generated by $\{6,7,8,9,10,11,14,16,17,18,19\}$ and Theorem~\ref{thm:direct-product} remain open, as does non-symmetric $\mathrm{MCIQLS}(6)$ (our numerical searches stalled at $33/36$).
+  \item \emph{Small-order $\MCOQLS(d)$ for $d < 64$:} Our abelian-group covariant $2$-unitary searches produced genuinely separated non-classical orthogonal pairs $(25/81, 18/81)$ at $d = 9$ (2-unitary residual $5.55\times 10^{-16}$, $\min\sin\theta \ge 0.148$) and $(16/64, 8/64)$ at $d = 8$ ($2.47\times 10^{-10}$, $\min\sin\theta \ge 0.515$), but did not attain $(d^2, d^2)$; improving the $d = 64$ record of~\cite{LvZhangCao2026OQLS} remains open.
+\end{enumerate}
+
+\textbf{AI-Assistance, Authorship, and Reproducibility Disclosures.}
+This research was directed, audited, and authored by Alexander Stephen Donahue (CRediT: Conceptualization, Methodology, Formal Verification Architecture, Software, Validation, Writing). AI coding and mathematical reasoning tools (Google Antigravity / Gemini) were used extensively as research and engineering assistants for algebraic ansatz exploration, Lean~4 tactic synthesis, polyglot verifier construction, and manuscript drafting. All mathematical claims were independently machine-verified by the Lean~4.35.0 kernel, exact symbolic algebra, and compiled native verifiers; no external peer review or journal endorsement is claimed, and the author declares no competing financial interests. All Lean proofs, exact JSON certificates, polyglot code, and build logs are archived openly under Apache-2.0 (code) and CC-BY-4.0 (paper/data) at \url{https://github.com/0thernes/quantum-latin-spectrum-frontier}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
