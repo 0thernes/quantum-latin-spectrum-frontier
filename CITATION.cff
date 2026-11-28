@@ -3,7 +3,7 @@ cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, or white paper, please cite it as below."
 title: "Exact Closure of the Quantum Latin Square Cardinality Spectrum for All Orders v >= 8 and Resolution of Maximal Idempotent Symmetric Quantum Latin Squares Across All Congruence Classes Modulo 4"
 type: software
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-11-27"
 authors:
   - family-names: "Donahue"
@@ -15,8 +15,8 @@ repository-code: "https://github.com/0thernes/quantum-latin-spectrum-frontier"
 url: "https://0thernes.github.io/quantum-latin-spectrum-frontier/"
 identifiers:
   - type: swh
-    value: "swh:1:snp:f4b48ebf6074cf7850ee69c611910fd61a1663aa"
-    description: "Software Heritage permanent archival snapshot (v1.0.0 baseline; v2.0.0 snapshot registered on release)"
+    value: "swh:1:snp:a13ad420f794605f15f7eb1f1c81cb82a38ca0c2"
+    description: "Software Heritage permanent archival snapshot (v2.0.0 baseline; v2.1.0 snapshot registered on release)"
 license: Apache-2.0
 keywords:
   - quantum Latin squares

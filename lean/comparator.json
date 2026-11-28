@@ -3,6 +3,7 @@
   "solution_module": "PalomarSolution",
   "theorem_names": [
     "Palomar.thm_isqls4_impossible",
+    "Palomar.thm_z5_covariant_isqls5_classical",
     "Palomar.thm_bjorck_non_cyclotomic",
     "Palomar.thm_bjorck_alpha_pow_ne_one",
     "Palomar.thm_hadamard_schur_isQLS",
@@ -26,9 +27,11 @@
     "Palomar.thm_mcisqls_9_f32_golden",
     "Palomar.thm_mcisqls_11_third_int",
     "Palomar.thm_mcisqls_11_fifth_int",
+    "Palomar.thm_mcisqls_13_cubic",
     "Palomar.thm_mcisqls_16_biquad",
     "Palomar.thm_mcisqls_17_int",
     "Palomar.thm_mcisqls_19_int",
+    "Palomar.thm_mcisqls_23_zsqrt2",
     "Palomar.thm_adversarial_boundary_checks"
   ],
   "definition_names": [],

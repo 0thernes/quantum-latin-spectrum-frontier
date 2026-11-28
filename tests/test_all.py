@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""Master Polyglot, Property-Based, Metamorphic, Mutation, and Differential Test Suite (v2.0.0)."""
+"""Master Polyglot, Property-Based, Metamorphic, Mutation, and Differential Test Suite (v2.1.0)."""
 from __future__ import annotations
 
 import json
@@ -22,8 +22,10 @@ def test_stdlib_fraction_oracle() -> None:
     assert res["qls5_25_card"] == 25
     assert res["mcisqls"]["n8_zsqrt2"] == 36
     assert res["mcisqls"]["n9_f32_golden"] == 45
+    assert res["mcisqls"]["n13_cubic"] == 91
     assert res["mcisqls"]["n16_q_sqrt2_sqrt113"] == 136
     assert res["mcisqls"]["n19_div19Z"] == 190
+    assert res["mcisqls"]["n23_zsqrt2"] == 276
     assert res["wr_das_kumar_bridge"] is True
 
 
@@ -36,7 +38,7 @@ def test_oracle_mutation_suite_kills_all() -> None:
     )
     data = json.loads(proc.stdout)
     assert data["all_killed"] is True
-    assert data["mutants_killed"] == data["mutants_total"] == 10
+    assert data["mutants_killed"] == data["mutants_total"] == 12
 
 
 def test_spectrum_closure_ledger_complete_v_ge_8() -> None:
@@ -122,17 +124,20 @@ def test_lean_axioms_strict_zero_sorry() -> None:
     assert "_native" not in text
     for req in [
         "Palomar.thm_isqls4_impossible",
+        "Palomar.thm_z5_covariant_isqls5_classical",
         "Palomar.thm_bjorck_alpha_pow_ne_one",
         "Palomar.thm_hadamard_schur_isQLS",
         "Palomar.thm_dual_punctured_subspaces_disjoint",
         "Palomar.thm_mcisqls_direct_product_maximal",
         "Palomar.thm_real_vecs_complex_sameRay_pm1",
         "Palomar.thm_bjorck_p23_card_528",
+        "Palomar.thm_mcisqls_13_cubic",
         "Palomar.thm_mcisqls_16_biquad",
+        "Palomar.thm_mcisqls_23_zsqrt2",
     ]:
         assert req in text, f"Missing audited declaration: {req}"
     nonempty = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    assert len(nonempty) == 43
+    assert len(nonempty) == 48
     for line in nonempty:
         if "depends on axioms:" in line:
             rhs = line.split("depends on axioms:", 1)[1].strip().strip("[]")

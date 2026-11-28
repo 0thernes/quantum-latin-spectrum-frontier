@@ -1,17 +1,17 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# quantum-latin-spectrum-frontier (`0TH-2026-023`, v2.0.0)
+# quantum-latin-spectrum-frontier (`0TH-2026-023`, v2.1.0)
 
-> Zero-Mathlib Lean 4.35.0 six-kernel formalization (28 Palomar targets, 43 audited declarations) and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all orders v >= 8 (87/87 zero-float exact cases) and resolving MCISQLS(n) across all open congruence classes modulo 4.
+> Zero-Mathlib Lean 4.35.0 six-kernel formalization (31 Palomar targets, 48 audited declarations) and 11-engine polyglot verification closing the Quantum Latin Square cardinality spectrum for all orders v >= 8 (87/87 zero-float exact cases) and resolving MCISQLS(n) across all open congruence classes modulo 4 (9 kernel-verified orders incl. cyclic cubic MCISQLS(13) & MCISQLS(23) + complex Z_5-covariant ISQLS(5) rigidity).
 
 ## Key Documents
-- [README.md](README.md): Overview, verbatim Lean 4.35.0 `#print axioms` output (43/43 declarations), and reproduction commands.
+- [README.md](README.md): Overview, verbatim Lean 4.35.0 `#print axioms` output (48/48 declarations), and reproduction commands.
 - [formalization.yaml](formalization.yaml): Palomar Registry formalization metadata and trust-base specification.
 - [CLAIMS.md](CLAIMS.md): Epistemic tier ledger (`[LEAN-6K]`, `[EXACT-COMP]`, `[PAPER]`, `[NUMERICAL]`, `[OPEN]`) and statement-fidelity map.
-- [LIMITATIONS.md](LIMITATIONS.md): Explicit boundaries (5 numerical `v=7` cases, sporadic `MCISQLS`, open `MCOQLS(d<64)`).
+- [LIMITATIONS.md](LIMITATIONS.md): Explicit boundaries (5 numerical `v=7` cases, 5 sporadic `MCISQLS` `{5,12,15,20,32}`, open `MCOQLS(d<64)`).
 - [DEVIATIONS.md](DEVIATIONS.md): Append-only chronological log of methodological corrections.
 - [docs/AI.md](docs/AI.md): Playbook v1.3 AI-contribution statement, CRediT roles, and venue compliance table.
 - [docs/reviews/TEN_PASS_REVIEW.md](docs/reviews/TEN_PASS_REVIEW.md): Complete 10-pass independent adversarial review record.
 - [REPLICATION.md](REPLICATION.md): Cold-start verification steps across all 11 engines.
-- [paper/main.tex](paper/main.tex): Complete AMS-LaTeX preprint source (v2.0.0).
-- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): 28 Palomar Comparator theorem targets.
+- [paper/main.tex](paper/main.tex): Complete AMS-LaTeX preprint source (v2.1.0).
+- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): 31 Palomar Comparator theorem targets.
 - [HARDENING_INDEX.md](HARDENING_INDEX.md): Complete 1,000-check zero-padding hardening index across 3 cycles.

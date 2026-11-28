@@ -170,6 +170,10 @@ def zsqrtCanonFlat {d : Int} (v : List (ZSqrt d)) : List Int :=
 def zbiquad2_113CanonFlat (v : List ZBiQuad2_113) : List Int :=
   canonSignInt (v.flatMap (fun z => [z.c0, z.c1, z.c2, z.c3]))
 
+/-- Flatten a `List ZCubic13` into `List Int` (`[c0, c1, c2, ...]`) for `lexLtInt` sorting. -/
+def zcubic13CanonFlat (v : List ZCubic13) : List Int :=
+  canonSignInt (v.flatMap (fun z => [z.c0, z.c1, z.c2]))
+
 /-- Contrapositive of `canonSignInt_neg`: distinct canonical orientations of nonzero vectors
     imply `u ≠ v ∧ u ≠ -v`. Combined with `thm_real_vecs_complex_sameRay_pm1`, this proves
     literal projective distinctness (`¬ SameRay`) in $\mathbb{CP}^{n-1}$! -/

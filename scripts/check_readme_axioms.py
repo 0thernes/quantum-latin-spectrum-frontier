@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""CI Axiom-Drift & Zero-Sorry Gate (v2.0.0 — Verbatim Line-by-Line Enforcement).
+"""CI Axiom-Drift & Zero-Sorry Gate (v2.1.0 — Verbatim Line-by-Line Enforcement).
 
 Ensures:
   1. Zero `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, or
      `extern` inside all production Lean files (`lean/QlsFrontier/`, `lean/Challenge.lean`,
      `lean/Solution.lean`, `lean/PalomarSolution.lean`).
   2. `results/lean_axioms.txt` contains ONLY axioms in `{propext, Classical.choice, Quot.sound}`
-     for all 43 audited declarations (28 Palomar targets + 8 non-vacuity + 7 adversarial).
+     for all 48 audited declarations (31 Palomar targets + 9 non-vacuity + 8 adversarial).
   3. EVERY SINGLE non-empty line in `results/lean_axioms.txt` appears VERBATIM inside
      `README.md` (zero silent drift between live kernel output and documentation).
   4. Every Palomar target in `lean/comparator.json` appears in `docs/site/app.js`.
@@ -72,8 +72,8 @@ def main() -> int:
             print(f"[FAIL] Unexpected non-axiom line in {AXIOMS_TXT}: {s}")
             return 1
 
-    if decls != 43:
-        print(f"[FAIL] Expected exactly 43 audited declarations, found {decls}")
+    if decls != 48:
+        print(f"[FAIL] Expected exactly 48 audited declarations, found {decls}")
         return 1
 
     # 3. Verify EVERY line of results/lean_axioms.txt appears VERBATIM in README.md!
@@ -96,7 +96,7 @@ def main() -> int:
             return 1
 
     print(
-        f"[PASS] Verbatim axiom audit clean: {decls}/43 declarations strictly within {sorted(ALLOWED)}, "
+        f"[PASS] Verbatim axiom audit clean: {decls}/48 declarations strictly within {sorted(ALLOWED)}, "
         f"100% verbatim in README.md and synced to docs/site/app.js; 0 sorry/admit/native_decide."
     )
     return 0

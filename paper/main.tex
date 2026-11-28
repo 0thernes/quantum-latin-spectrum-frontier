@@ -49,7 +49,7 @@
 \author{Alexander Stephen Donahue\\
 \small Independent Researcher, Spokane, WA, USA\\
 \small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648} $\cdot$ \texttt{0\_0@0thernes.art} $\cdot$ \url{https://0thernes.art}\\
-\small Version 2.0.0 (Release Tag \texttt{v2.0.0}) $\cdot$ Archive ID \texttt{0TH-2026-023}}
+\small Version 2.1.0 (Release Tag \texttt{v2.1.0}) $\cdot$ Archive ID \texttt{0TH-2026-023}}
 
 \date{November 27, 2026}
 
@@ -57,11 +57,11 @@
 \maketitle
 
 \begin{abstract}
-We resolve two interlocked families of open problems in quantum combinatorial design theory posed in the July--September 2026 literature, backed by a zero-Mathlib Lean~4.35.0 formalization ($28$ Palomar targets, $43$ audited declarations) checked across six independent proof kernels and cross-verified by ten additional polyglot engines (x86-64 NASM assembly, ISO~C11 with CBMC bounded model checking, C++20, safe Rust, Zig, Eshkol, zero-float Python exact number-field arithmetic, Moonlab, QGTL, and deterministic integer mixers).
+We resolve two interlocked families of open problems in quantum combinatorial design theory posed in the July--September 2026 literature, backed by a zero-Mathlib Lean~4.35.0 formalization ($31$ Palomar targets, $48$ audited declarations) checked across six independent proof kernels and cross-verified by ten additional polyglot engines (x86-64 NASM assembly, ISO~C11 with CBMC bounded model checking, C++20, safe Rust, Zig, Eshkol, zero-float Python exact number-field arithmetic, Moonlab, QGTL, and deterministic integer mixers).
 
 First, we \textbf{completely close the cardinality spectrum of quantum Latin squares $\QLS(v)$ for every order $v \ge 8$} in $\Z_{\ge 1}$, eliminating all $87$ previously open cases at $v \in \{9, 11, 23\}$ left unresolved by Zhang, Lv, and Cao~\cite{ZhangLvCao2026} ($1/1$ at $v=23$, $13/13$ at $v=9$, and $73/73$ at $v=11$). For prime $p \equiv 3 \pmod 4$, we formally prove in Lean~4.35.0 the universal Musto--Vicary Hadamard Schur-product theorem, the exact Paley autocorrelation cancellation identity, and an elementary non-cyclotomic modular invariant showing $\alpha_p^k \ne 1$ for all $k \ge 1$ when $p \ge 7$. A deterministic cyclic-Venn permutation on Bj{\"o}rck's $C_p$ achieves exact cardinality $p^2 - 1$ for $p \in \{11, 19, 23, 31, 43, 47\}$, closing $\QLS(23, 528)$ and hence all $v \ge 12$. For odd orders $v = 2m-1$, we prove a Dual-Punctured Odd-Order Decomposition Theorem (including subspace ray disjointness) on $\C^{m-1} \oplus \C^m$ and introduce two kernel-checked order-$5$ building blocks---an icosahedral golden-ratio $\POA(5, 20)$ over $\frac{1}{4}\Z[\sqrt{5}]$ and a sparse maximal $\QLS(5, 25)$ over $\frac{1}{2\sqrt{6}}\Z[\sqrt{6},\sqrt{10}]$---combined with our exact SymPy re-verification of the Das--Kumar $\POA(6, 28)$~\cite{DasKumar2026} and an exact rational rotation $W_R \in O(5, \Q)$. Every one of the $101$ exact spectrum recipes ($87/87$ for $v \ge 8$ plus $14/19$ at $v=7$) is verified with \textbf{zero floating-point rounding} over the $16$-dimensional algebraic number field $\Q(i,\sqrt{2},\sqrt{3},\sqrt{5})$ plus exact SymPy $\POA(6,28)$. The final $5$ values $\{37, 38, 39, 40, 42\}$ at $v = 7$ remain supported only by $10^{-15}$-residual floating-point witnesses reported strictly as numerical evidence due to five algebraic syzygies on the column-$6$-eliminated tangent manifold.
 
-Second, we resolve the existence of maximum-cardinality idempotent symmetric quantum Latin squares $\MCISQLS(n)$ across \textbf{all three congruence classes $n \equiv 0, 1, 3 \pmod 4$} left completely open by Zhang and Cao~\cite{ZhangCao2026MCISQLS}. Inside Lean~4.35.0, we prove exact impossibility of $\ISQLS(4)$ over any positive-definite field, establish a group-translation covariant reduction, prove an \textbf{unrestricted maximal-cardinality Quantum Direct Product theorem} mapping $(\MCISQLS(n), \MCISQLS(m), \MCQLS(m))$ to $\MCISQLS(nm)$ for all $n, m \ge 1$ over any positive-definite division field (removing the odd-$n$ parity restriction), prove the complex projective equivalence bridge ($\mathrm{SameRay} \iff u = \pm v$ for equal-norm real vectors in $\mathbb{CP}^{n-1}$), construct two infinite $1$-parameter rational families $\MCISQLS(7)(t)$ and $\MCISQLS(11)(t)$, and kernel-certify \textbf{all seven} exact closed-form witnesses spanning $n \in \{7, 8, 9, 11, 16, 17, 19\}$ (including $\MCISQLS(16)$ over $\frac{1}{30\sqrt{113}}\Z[\sqrt{2}, \sqrt{113}]$). Finally, we connect $\MCISQLS(8)$ to a $64$-operator $3$-qubit unitary error basis simulated in Moonlab, evaluate the Fubini--Study quantum metric $g_{tt}(t)$ along $\MCISQLS(7)(t)$ in QGTL (max error $1.29 \times 10^{-8}$), and report honest numerical bounds on the $2$-unitary $\OQLS$ frontier.
+Second, we resolve the existence of maximum-cardinality idempotent symmetric quantum Latin squares $\MCISQLS(n)$ across \textbf{all three congruence classes $n \equiv 0, 1, 3 \pmod 4$} left completely open by Zhang and Cao~\cite{ZhangCao2026MCISQLS}. Inside Lean~4.35.0, we prove exact impossibility of $\ISQLS(4)$ over any positive-definite field, prove \textbf{complete complex rigidity of $\Z_5$-covariant $\ISQLS(5)$} (every $\Z_5$-covariant $\ISQLS(5)$ over any positive-definite field, including $\C$, collapses strictly to the classical square $|(3(i+j))\bmod 5\rangle$), establish a group-translation covariant reduction, prove an \textbf{unrestricted maximal-cardinality Quantum Direct Product theorem} mapping $(\MCISQLS(n), \MCISQLS(m), \MCQLS(m))$ to $\MCISQLS(nm)$ for all $n, m \ge 1$ over any positive-definite division field (removing the odd-$n$ parity restriction), prove the complex projective equivalence bridge ($\mathrm{SameRay} \iff u = \pm v$ for equal-norm real vectors in $\mathbb{CP}^{n-1}$), construct two infinite $1$-parameter rational families $\MCISQLS(7)(t)$ and $\MCISQLS(11)(t)$, and kernel-certify \textbf{all nine} exact closed-form witnesses spanning $n \in \{7, 8, 9, 11, 13, 16, 17, 19, 23\}$---including $\MCISQLS(13)$ ($91/91$ rays over the totally-real cyclic abelian cubic ring $\frac{1}{52}\Z[\theta]/(\theta^3 - 11\theta^2 + 31\theta - 13)$ of discriminant $56^2$, retiring sporadic exception $n=13$), $\MCISQLS(16)$ over $\frac{1}{30\sqrt{113}}\Z[\sqrt{2}, \sqrt{113}]$, and $\MCISQLS(23)$ ($276/276$ rays over $\frac{1}{23}\Z[\sqrt{2}]$). Finally, we connect $\MCISQLS(8)$ to a $64$-operator $3$-qubit unitary error basis simulated in Moonlab, evaluate the Fubini--Study quantum metric $g_{tt}(t)$ along $\MCISQLS(7)(t)$ in QGTL (max error $1.29 \times 10^{-8}$), and report honest numerical bounds on the $2$-unitary $\OQLS$ frontier.
 \end{abstract}
 
 \section{Introduction and Linked Open-Problem Architecture}
@@ -90,7 +90,7 @@ To maintain unambiguous epistemic boundaries, every technical claim in this pape
 
 \begin{table}[ht]
 \centering
-\caption{Master Numbered Claims Ledger and Statement-Fidelity Map between paper claims and Lean~4.35.0 Palomar targets in \code{lean/PalomarSolution.lean} ($28$ targets, $43$ audited declarations).}
+\caption{Master Numbered Claims Ledger and Statement-Fidelity Map between paper claims and Lean~4.35.0 Palomar targets in \code{lean/PalomarSolution.lean} ($31$ targets, $48$ audited declarations).}
 \label{tab:fidelity}
 \scriptsize
 \renewcommand{\arraystretch}{1.12}
@@ -98,7 +98,7 @@ To maintain unambiguous epistemic boundaries, every technical claim in this pape
 \toprule
 \textbf{ID} & \textbf{Result} & \textbf{Tier} & \textbf{Lean Target (\texttt{Palomar.*})} & \textbf{Scope / Fidelity Summary} \\
 \midrule
-C1 & $\ISQLS(4)$ impossible & \texttt{[LEAN-6K]} & \texttt{thm\_isqls4\_impossible} & Literal over any \texttt{PositiveDefiniteField} \\
+C1 & $\ISQLS(4)$ \& $\Z_5$-$\ISQLS(5)$ & \texttt{[LEAN-6K]} & \texttt{thm\_isqls4\_impossible}, \texttt{thm\_z5\_covariant\_\allowbreak isqls5\_classical} & Literal over any \texttt{PositiveDefiniteField} (incl.\ $\C$) \\
 C2 & Bj{\"o}rck $\alpha_p^k \ne 1$ \& Paley $C_p$ & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_non\_\allowbreak cyclotomic}, \texttt{thm\_bjorck\_alpha\_\allowbreak pow\_ne\_one} & All $m\ge 1, k\ge 1$, ring $\alpha^k \ne 1$, Paley autocorr $p\in\{7..31\}$ \\
 C3 & Hadamard Schur $\to \QLS$ & \texttt{[LEAN-6K]} & \texttt{thm\_hadamard\_\allowbreak schur\_isQLS} & Universal $\Phi(H_1, P_\pi\overline{H_2}) \implies \mathrm{IsQLS}$ \\
 C4 & Dual-Punctured $\QLS(2m{-}1)$ & \texttt{[LEAN-6K]} & \texttt{thm\_dual\_punctured\_\allowbreak odd\_order}, \texttt{\dots\_subspaces\_\allowbreak disjoint} & Exact $\mathrm{IsQLS}$ + ray disjointness ($\C^{m-1}\oplus\C^m$) \\
@@ -110,7 +110,7 @@ C9 & $\QLS(23, 528)$ ($v\ge 12$) & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_p23
 C10 & Bj{\"o}rck $p \in \{11,19,31\}$ & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_p11\_p19\_\allowbreak p31\_cyclic\_venn} & Exact $120, 360, 960$ distinct sigs \\
 C11 & $\QLS(7, 41)$ \& $\QLS(7, 45)$ & \texttt{[LEAN-6K]} & \texttt{thm\_bjorck\_p7\_\allowbreak card\_41}, \texttt{thm\_petrescu\_p7\_\allowbreak card\_45} & Bj{\"o}rck $C_7$ \& Petrescu $BH(7,6)/\Z[\eta_6]$ \\
 C12 & $\POA(5, 20)$ \& $\QLS(5, 25)$ & \texttt{[LEAN-6K]} & \texttt{thm\_golden\_poa5\_\allowbreak card\_20}, \texttt{thm\_sparse\_qls5\_\allowbreak card\_25} & Exact $\Z[\sqrt{5}]$ \& $\Z[\sqrt{6},\sqrt{10}]$ \\
-C13 & All $7$ $\MCISQLS$ Orders & \texttt{[LEAN-6K]} & \texttt{thm\_mcisqls\_\{7..19\}\_*} ($9$ targets incl.\ $16$) & All $n\in\{7,8,9,11,16,17,19\}$, full $\binom{n+1}{2}$ rays \\
+C13 & All $9$ $\MCISQLS$ Orders & \texttt{[LEAN-6K]} & \texttt{thm\_mcisqls\_\{7..23\}\_*} ($11$ targets incl.\ $13,16,23$) & All $n\in\{7,8,9,11,13,16,17,19,23\}$, full $\binom{n+1}{2}$ rays \\
 C14 & $\QLS(9)$ ($13$), $\QLS(11)$ ($73$) & \texttt{[EXACT-COMP]} & Thm.~\ref{thm:dual-punctured} + zero-float $\Q(i,\sqrt{2},\sqrt{3},\sqrt{5})$ & $101/101$ zero-float symbolic recipes ($87/87$ for $v\ge 8$) \\
 C15 & $\QLS(7)$ $\{37..40,42\}$ & \texttt{[NUMERICAL]} & Outside Lean (\texttt{numerical\_\allowbreak frontier.json}) & Residual $\le 1.84\times 10^{-15}$, $\sin\theta \ge 0.059$ \\
 C16 & $\OQLS(8,9)$ \& $\MCOQLS$ & \texttt{[NUM]/[OPEN]} & Outside Lean (\texttt{numerical\_\allowbreak frontier.json}) & $(25,18)/81$ at $5.55\times 10^{-16}$; $\MCOQLS(d{<}64)$ open \\
@@ -229,6 +229,19 @@ Over any positive-definite field $F$ (in particular $\C$ and $\R$), no idempoten
 By idempotence and orthogonality with $|Q_{i,i}\rangle \sim |i\rangle$ and $|Q_{j,j}\rangle \sim |j\rangle$, every off-diagonal vector $|Q_{i,j}\rangle$ ($i \ne j$) vanishes on coordinates $i$ and $j$. Thus $|Q_{0,1}\rangle$ is supported on $\{2,3\}$ and $|Q_{0,2}\rangle$ on $\{1,3\}$. Their orthogonality forces $\overline{(Q_{0,1})_3}(Q_{0,2})_3 = 0$, so either $(Q_{0,1})_3 = 0$ or $(Q_{0,2})_3 = 0$. Propagating single-coordinate orthogonality across row~$0$ forces every entry of row~$0$ to have single-coordinate (classical) support, and projective symmetry propagates this support to column~$0$ and thence row~$1$, producing an unavoidable nonzero inner product in column~$2$ or column~$3$. Full zero-Mathlib proof: \texttt{Palomar.thm\_isqls4\_impossible}.
 \end{proof}
 
+\begin{theorem}[Complete Complex Rigidity of $\Z_5$-Covariant $\ISQLS(5)$ \texttt{[LEAN-6K]}]
+\label{thm:z5-rigidity}
+Over any positive-definite field $F$ (in particular $\C$ and $\R$), every $\Z_5$-covariant $\ISQLS(5)$ core matrix $M : \Z_5 \to \Z_5 \to F$ satisfying zero diagonal, row orthonormality, and involution symmetry $M_{-d, r-d} = \varepsilon_d M_{d,r}$ ($\varepsilon_d \ne 0$) collapses strictly to the unique classical idempotent symmetric Latin square:
+\[
+  |Q_{i,j}\rangle \sim |3(i + j) \bmod 5\rangle \qquad (\forall\, i, j \in \Z_5),
+\]
+attaining cardinality $5$. In particular, no non-classical $\Z_5$-covariant $\ISQLS(5)$---and hence no $\Z_5$-covariant $\MCISQLS(5)$---exists over $\C$.
+\end{theorem}
+
+\begin{proof}
+Write row~$1$ as $(0, x, y, z)$ and row~$2$ as $(u, 0, v, w)$ on coordinates $(1,2,3,4)$; involution symmetry fixes row~$4 = \varepsilon_1(x, y, z, 0)$ and row~$3 = \varepsilon_2(v, w, 0, u)$. Eliminating $v\overline{x} = -w\overline{y}$ from $\overline{\langle R_3, R_4\rangle}=0$ into $\overline{x}\langle R_1, R_2\rangle=0$ yields $w(\overline{x}\overline{z} - \overline{y}^2) = 0$. If $w \ne 0$, then $xz = y^2$, so $y\langle R_1, R_4\rangle = (|x|^2 + |y|^2)z = 0$; by positive-definiteness either $x = y = 0$ (forcing $z = 0$ from $\langle R_1, R_2\rangle = 0$) or $z = 0$ (forcing $y = 0$ and then $x = 0$ from $\langle R_1, R_3\rangle = 0$), contradicting $|x|^2 + |y|^2 + |z|^2 = 1$. Thus $w = 0$. Substituting $w = 0$ into $\langle R_2, R_3\rangle = \overline{u}v = 0$ forces $v = 0$ (as $u = 0 \implies v \ne 0 \implies x = y = z = 0$), whence $u \ne 0$ forces $x = z = 0$ and $|y|^2 = |u|^2 = 1$. Full zero-Mathlib proof: \texttt{Palomar.\allowbreak thm\_z5\_covariant\_\allowbreak isqls5\_classical}.
+\end{proof}
+
 \begin{theorem}[Group-Translation Covariant Reduction \texttt{[LEAN-6K]}]
 \label{thm:covariant}
 Let $(G, +, 0)$ be any finite abelian group of order $n$, and let $M = (M_{d,r})_{d,r \in G\setminus\{0\}}$ be an $(n-1)\times(n-1)$ orthogonal matrix with zero diagonal ($M_{d,d} = 0$) satisfying the involution-symmetry law
@@ -252,13 +265,13 @@ For \emph{all} integers $n, m \ge 1$ (with no parity restriction on $n$ or $m$) 
 Then $Q$ is an exact $\ISQLS(nm)$ (\texttt{Palomar.\allowbreak thm\_mcisqls\_\allowbreak direct\_product}). Moreover, if $A$ is $\MCISQLS(n)$, $B$ is $\MCISQLS(m)$, and $C$ is $\MCQLS(m)$ (all $m^2$ rays distinct), then $Q$ is a literal $\MCISQLS(nm)$ with $n\binom{m+1}{2} + \binom{n}{2}m^2 = \binom{nm+1}{2}$ distinct upper-triangular rays (\texttt{Palomar.\allowbreak thm\_mcisqls\_\allowbreak direct\_product\_\allowbreak maximal}).
 \end{theorem}
 
-\subsection{Seven Kernel-Verified Exact Witnesses and Two Infinite Rational Families}
+\subsection{Nine Kernel-Verified Exact Witnesses and Two Infinite Rational Families}
 
-Applying Theorem~\ref{thm:covariant} on $G = \Z_n$ and $G = \F_3^2$ yields seven brand-new exact closed-form $\MCISQLS(n)$ witnesses (Figure~\ref{fig:mcisqls})---ALL SEVEN now kernel-verified in Lean~4.35.0---resolving every open congruence class modulo~$4$ from~\cite{ZhangCao2026MCISQLS}:
+Applying Theorem~\ref{thm:covariant} on $G = \Z_n$ and $G = \F_3^2$ yields nine brand-new exact closed-form $\MCISQLS(n)$ orders (Figure~\ref{fig:mcisqls})---ALL NINE now kernel-verified in Lean~4.35.0---resolving every open congruence class modulo~$4$ from~\cite{ZhangCao2026MCISQLS} and retiring the sporadic exception $n = 13$:
 
-\begin{theorem}[All Seven Exact $\MCISQLS(n)$ Witnesses and Rational Curves \code{[LEAN-6K]}]
+\begin{theorem}[All Nine Exact $\MCISQLS(n)$ Orders and Rational Curves \code{[LEAN-6K]}]
 \label{thm:mcisqls-all}
-Exact $\MCISQLS(n)$ exist for $n \in \{7, 8, 9, 11, 16, 17, 19\}$ (every witness verified in Lean~4.35.0):
+Exact $\MCISQLS(n)$ exist for $n \in \{7, 8, 9, 11, 13, 16, 17, 19, 23\}$ (every witness verified in Lean~4.35.0):
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Multiplicative Paley Witnesses ($n = 7, 11, 17, 19$):} Setting $M_{d,r} = f(r/d)$ for $d \in \mathrm{QR}_p$ (and $f(1 - r/d)$ for $d \notin \mathrm{QR}_p$ when QR-swapped, or $f(r/d)$ palindromically for $p=17,19$):
   {\small
@@ -281,9 +294,11 @@ Exact $\MCISQLS(n)$ exist for $n \in \{7, 8, 9, 11, 16, 17, 19\}$ (every witness
   satisfies $5c_{11}^2 + a_{11}^2 + b_{11}^2 = D_{11}^2$ and $a_{11} b_{11} + c_{11}(a_{11}+b_{11}) - 2c_{11}^2 = 0$ (at $t=-3$: entries in $\frac{1}{5}\Z$, $66/66$ rays).
   \item \textbf{Order $n = 8 \equiv 0 \pmod 4$ over $\frac{1}{2}\Z[\sqrt{2}]$:} Parity-split $\Z_8$-covariant matrix with $\varepsilon_4 = -1$ and entries in $\{0, \pm\frac{1}{2}, \pm\frac{\sqrt{2}}{2}\}$, attaining $36/36$ distinct rays (\code{thm\_mcisqls\_8\_zsqrt2}).
   \item \textbf{Order $n = 9 \equiv 1 \pmod 4$ on $\F_3^2$ over $\frac{1}{6}\Z[\sqrt{5}]$:} Exact golden-ratio matrix with entries in $\{0, \pm\frac{1}{3}, \pm\frac{\sqrt{5}\pm 1}{6}\}$, attaining $45/45$ distinct rays (\code{thm\_mcisqls\_9\_f32\_golden}).
+  \item \textbf{Order $n = 13 \equiv 1 \pmod 4$ over Cyclic Abelian Cubic $\frac{1}{52}\Z[\theta]/(\theta^3 - 11\theta^2 + 31\theta - 13)$ (Retires Sporadic Exception $n = 13$):} Exact palindromic multiplicative-covariant matrix $M_{d,r} = f(r d^{-1}\bmod 13)$ in the irreducible totally-real cyclic cubic ring of discriminant $3136 = 56^2$, with $52 f(u) = c_0 + c_1\theta + c_2\theta^2$ given for $u = 2,\dots,7$ by $(13,4,-1)$, $(39,-26,3)$, $(-26,16,-2)$, $(0,-10,2)$, $(0,4,0)$, $(0,24,-4)$ and $f(1-u) = f(u)$, attaining $91/91$ distinct rays (\code{thm\_mcisqls\_13\_cubic}).
   \item \textbf{Order $n = 16 \equiv 0 \pmod 4$ over $\frac{1}{30\sqrt{113}}\Z[\sqrt{2}, \sqrt{113}]$:} Exact closed-form parity-split $\Z_{16}$ matrix ($\varepsilon_8 = -1$) scaled by $30\sqrt{113}$ (squared row norm $101{,}700$) into integer biquadratic coordinates $\{1, \sqrt{2}, \sqrt{113}, \sqrt{226}\}$, attaining $136/136$ distinct rays (\code{thm\_mcisqls\_16\_biquad}).
+  \item \textbf{Order $n = 23 \equiv 3 \pmod 4$ over $\frac{1}{23}\Z[\sqrt{2}]$:} Exact palindromic multiplicative-covariant matrix $M_{d,r} = f(r d^{-1}\bmod 23)$ with $23 f(u) = a + b\sqrt{2}$ for $u = 2,\dots,12$ given by $(1,-2)$, $(-3,2)$, $(-3,0)$, $(3,-3)$, $(1,4)$, $(3,5)$, $(-1,-2)$, $(5,0)$, $(7,-1)$, $(-3,-2)$, $(3,-2)$ and $f(1-u) = f(u)$, attaining $276/276$ distinct rays (\code{thm\_mcisqls\_23\_zsqrt2}).
 \end{enumerate}
-By Theorem~\ref{thm:direct-product} (together with known $\MCQLS(m)$ for $m \ge 4$~\cite{ZhangLvCao2026}), exact $\MCISQLS(n)$ exist for infinitely many orders in \textbf{all four congruence classes modulo $4$}, including every power of two $2^a \ge 8$ with $a \ne 5$.
+By Theorem~\ref{thm:direct-product} (together with known $\MCQLS(m)$ for $m \ge 4$~\cite{ZhangLvCao2026}), exact $\MCISQLS(n)$ exist for infinitely many orders in \textbf{all four congruence classes modulo $4$}, including every power of two $2^a \ge 8$ with $a \ne 5$, leaving only five unresolved sporadic small orders $n \in \{5, 12, 15, 20, 32\}$.
 \end{theorem}
 
 \begin{figure}[ht]
@@ -297,11 +312,11 @@ By Theorem~\ref{thm:direct-product} (together with known $\MCQLS(m)$ for $m \ge 
 
 \subsection{Zero-Mathlib Lean 4.35.0 Six-Kernel Verification}
 
-All $28$ headline targets in Table~\ref{tab:fidelity}, eight explicit non-vacuity witnesses in \texttt{NonVacuity.lean} (including a full quotient construction of the exact rational division field $\Q$ as \texttt{ratField : ExactField RatQ}), and seven adversarial boundary refutations in \texttt{AdversarialTests.lean} ($43$ declarations total) are proved in pure Lean~4.35.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}. Quadratic $O(N^2)$ distinctness checks are reduced via our $O(N)$ strictly-sorted lemma (\texttt{strictlySorted\_\allowbreak pairwise\_ne} in \texttt{SortedCert.lean}). Every audited declaration's \texttt{\#print axioms} footprint lies strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, replayed across all six independent kernels (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{lean4lean}, \texttt{nanoda}, \texttt{con-leche}, and \texttt{con-ron}) with a live CI tamper-injection negative test and Palomar metadata in \texttt{formalization.yaml}.
+All $31$ headline targets in Table~\ref{tab:fidelity}, nine non-vacuity witnesses in \texttt{Non\allowbreak Vacuity.lean} (including the quotient rational division field $\Q$ as \texttt{ratField : ExactField RatQ} and classical $\Z_5$ core \texttt{covCoreZ5}), and eight adversarial boundary refutations in \texttt{Adversarial\allowbreak Tests.lean} ($48$ declarations total) are proved in pure Lean~4.35.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}. Quadratic $O(N^2)$ distinctness checks are reduced via our $O(N)$ strictly-sorted lemma (\texttt{strictlySorted\_\allowbreak pairwise\_ne} in \texttt{SortedCert.lean}). Every audited declaration's \texttt{\#print axioms} footprint lies strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, replayed across all six independent kernels (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{lean4lean}, \texttt{nanoda}, \texttt{con-leche}, and \texttt{con-ron}) with a live CI tamper-injection negative test and Palomar metadata in \texttt{formalization.yaml}.
 
 \subsection{Polyglot Differential Parity, CBMC, and Classical Quantum Stack}
 
-Beyond the Lean proof trust base, every exact witness and differential invariant is independently verified across ten additional implementations (Table~\ref{tab:polyglot}), including CBMC bounded model checking (\texttt{c/cbmc\_qls.c}) for signed-overflow freedom and ring laws and surgical mutation testing killing $10/10$ mutants in \texttt{reference/oracle.py} plus $72/72$ mutants in \texttt{c/fuzz\_qls.c}. Four classical CPU quantum-stack stages lie explicitly outside the Lean trust base:
+Beyond the Lean proof trust base, every exact witness and differential invariant is independently verified across ten additional implementations (Table~\ref{tab:polyglot}), including CBMC bounded model checking (\texttt{c/cbmc\_qls.c}) for signed-overflow freedom and ring laws and surgical mutation testing killing $12/12$ mutants in \texttt{reference/oracle.py} plus $72/72$ mutants in \texttt{c/fuzz\_qls.c}. Four classical CPU quantum-stack stages lie explicitly outside the Lean trust base:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
   \item \textbf{Moonlab $3$-Qubit UEB} (\texttt{stack/qls\_moonlab.cjs}): Embedding $\MCISQLS(8)$ into $3$-qubit Moonlab WASM state vectors ($\dim = 8$) verifies row/column orthonormality ($4.44\times 10^{-16}$), $36/36$ distinct rays ($\max |\langle u|v\rangle|^2 = 0.500000$), Musto--Vicary $64$-operator UEB unitarity and Hilbert--Schmidt orthogonality ($2.22\times 10^{-16}$), Born-rule completeness across $500$ entangling circuits ($1.33\times 10^{-15}$), and teleportation fidelity ($|F-1| \le 8.88\times 10^{-16}$).
   \item \textbf{QGTL Fubini--Study Quantum Metric} (\texttt{stack/qls\_qgtl.c}): Linking unmodified QGTL \texttt{differential\_geometry.c} confirms $450$ orthogonal pairs among the $36$ rays of $\MCISQLS(8)$ in $\mathbb{CP}^7$ with exact minimum geodesic separation $d_{\mathrm{FS}} = \pi/4 = 0.785398\,\mathrm{rad}$, and evaluates $g_{tt}(t)$ along $\MCISQLS(7)(t)$ to $1.29\times 10^{-8}$ agreement with $3(a')^2+(b')^2+(c')^2$ (Figure~\ref{fig:stack}).
@@ -318,7 +333,7 @@ Beyond the Lean proof trust base, every exact witness and differential invariant
 
 \begin{table}[ht]
 \centering
-\caption{Eleven-Engine Independent Verification and Classical Simulation Matrix (v2.0.0).}
+\caption{Eleven-Engine Independent Verification and Classical Simulation Matrix (v2.1.0).}
 \label{tab:polyglot}
 \scriptsize
 \renewcommand{\arraystretch}{1.15}
@@ -326,14 +341,14 @@ Beyond the Lean proof trust base, every exact witness and differential invariant
 \toprule
 \textbf{Engine} & \textbf{Role} & \textbf{Scope Verified} & \textbf{Status} \\
 \midrule
-Lean 4.35.0 (6 kernels) & Formal proof trust base & 28 Palomar targets, 8 non-vacuity, 7 adversarial (43 decls) & \texttt{PASS} ($0$ sorry) \\
+Lean 4.35.0 (6 kernels) & Formal proof trust base & 31 Palomar targets, 9 non-vacuity, 8 adversarial (48 decls) & \texttt{PASS} ($0$ sorry) \\
 x86-64 NASM Assembly & 128-bit hardware dot kernel & 128-bit carry + $\MCISQLS(7,11,17,19)$ Gram & \texttt{PASS} (exact) \\
 ISO C11 + Fuzz + CBMC & Exact verifier + BMC & Bj{\"o}rck, Petrescu, $\POA(5)$, $\QLS(5,25)$, 72/72 mutants, CBMC & \texttt{PASS} (0 warns) \\
 C++20 (\texttt{-Werror}) & Template quadratic rings & $\Z[\sqrt{2}], \Z[\sqrt{5}]$, $\MCISQLS(7..19)$, Bj{\"o}rck & \texttt{PASS} (0 warns) \\
 Rust (\texttt{forbid(unsafe)}) & Zero-dep safe verifier & Bj{\"o}rck $p\le 47$, $\MCISQLS(7..19)$, rational families & \texttt{PASS} (clippy clean) \\
 Zig & Zero-dep native verifier & Bj{\"o}rck $p\le 47$, $\MCISQLS(7..19)$ & \texttt{PASS} \\
 Eshkol & Exact algebraic + tangent & $\MCISQLS(7,11)$, $1681$-pt curves, $p=23$ mod inv. & \texttt{ESHKOL-PASS} \\
-Python Exact + SymPy & Zero-float field oracle & 101/101 spectrum ($\Q(i,\sqrt{2},\sqrt{3},\sqrt{5})$), 9 $\MCISQLS$, 10/10 mut. & \texttt{PASS} \\
+Python Exact + SymPy & Zero-float field oracle & 101/101 spectrum ($\Q(i,\sqrt{2},\sqrt{3},\sqrt{5})$), 11 $\MCISQLS$ (9 orders), 12/12 mut. & \texttt{PASS} \\
 Moonlab WASM (3-qubit) & Classical state-vector sim. & $\MCISQLS(8)$ + 64-op UEB + 500 circuits & \texttt{PASS} ($\le 1.3\times 10^{-15}$) \\
 QGTL \texttt{diffgeo} & Classical Fubini--Study & 36-ray $\mathbb{CP}^7$ geometry + $g_{tt}(t)$ curve & \texttt{PASS} ($1.29\times 10^{-8}$) \\
 QRNG C11 Mixer & Deterministic stream KAT & Bit-exact C11/JS stream parity (classical) & \texttt{PASS} \\
@@ -347,12 +362,12 @@ QRNG C11 Mixer & Deterministic stream KAT & Bit-exact C11/JS stream parity (clas
 Three problems remain explicitly open and are \emph{not} claimed solved:
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
   \item \emph{Exact algebraic witnesses for the final $5$ values of $\QLS(7)$ ($\{37,38,39,40,42\}$):} Only $10^{-15}$-residual numerical witnesses exist in \texttt{data/numerical\_frontier.json}; five syzygies on the tangent manifold obstruct direct full-rank Banach--Kantorovich certification.
-  \item \emph{Small-order $\MCISQLS(n)$ exceptions ($n \in \{5, 12, 13, 15, 20, 32\}$) and $\mathrm{MCIQLS}(6)$:} While all four congruence classes mod~$4$ now contain infinite exact families, individual small orders not generated by $\{6,7,8,9,10,11,14,16,17,18,19\}$ and Theorem~\ref{thm:direct-product} remain open, as does non-symmetric $\mathrm{MCIQLS}(6)$ (L-BFGS searches stalled at $33/36$).
+  \item \emph{Small-order $\MCISQLS(n)$ exceptions ($n \in \{5, 12, 15, 20, 32\}$) and $\mathrm{MCIQLS}(6)$:} While all four congruence classes mod~$4$ now contain infinite exact families and sporadic exception $n = 13$ is retired by Theorem~\ref{thm:mcisqls-all}(5), five individual small orders not generated by $\{6,\allowbreak 7,\allowbreak 8,\allowbreak 9,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 16,\allowbreak 17,\allowbreak 18,\allowbreak 19,\allowbreak 23\}$ and Theorem~\ref{thm:direct-product} remain open. At $n = 5$, Theorem~\ref{thm:z5-rigidity} rules out all non-classical $\Z_5$-covariant $\ISQLS(5)$ over $\C$, while general non-covariant $\ISQLS(5)$ rigidity and non-symmetric $\mathrm{MCIQLS}(6)$ (L-BFGS searches stalled at $33/36$) remain open.
   \item \emph{Small-order $\MCOQLS(d)$ for $d < 64$:} Our abelian-group covariant $2$-unitary searches produced genuinely separated non-classical orthogonal pairs $(25/81, 18/81)$ at $d = 9$ ($5.55\times 10^{-16}$, $\min\sin\theta \ge 0.148$) and $(16/64, 8/64)$ at $d = 8$ ($2.47\times 10^{-10}$, $\min\sin\theta \ge 0.515$), but did not attain $(d^2, d^2)$; improving the $d = 64$ record of~\cite{LvZhangCao2026OQLS} remains open.
 \end{enumerate}
 
 \subsection{Threats to Validity and Course Corrections}
-Potential threats to formal and empirical validity include (a)~definition drift between mathematical prose and Lean specifications, mitigated by literal \texttt{IsQLS}/\texttt{IsMCISQLS}/\texttt{IsComplexHadamard} predicates, $8$ non-vacuity witnesses over $\Z$ and $\Q$, and $7$ adversarial boundary refutations; (b)~proof-kernel soundness bugs (cf.\ Lean bug~\#14576), mitigated by replaying all $28$ targets across six independent kernels; and (c)~floating-point ray overcounting, which we caught and eliminated prior to release in both \texttt{OQLS} analysis and the v2.0.0 upgrade from floating-point to exact zero-float number-field spectrum verification (documented chronologically in \texttt{DEVIATIONS.md} and \texttt{ERRATA.md}).
+Potential threats to formal and empirical validity include (a)~definition drift between mathematical prose and Lean specifications, mitigated by literal \texttt{IsQLS}/\texttt{IsMCISQLS}/\texttt{IsComplexHadamard} predicates, $9$ non-vacuity witnesses over $\Z$ and $\Q$, and $8$ adversarial boundary refutations; (b)~proof-kernel soundness bugs (cf.\ Lean bug~\#14576), mitigated by replaying all $31$ targets across six independent kernels; and (c)~floating-point ray overcounting, which we caught and eliminated prior to release in both \texttt{OQLS} analysis and the v2.0.0 upgrade from floating-point to exact zero-float number-field spectrum verification (documented chronologically in \texttt{DEVIATIONS.md} and \texttt{ERRATA.md}).
 
 \subsection{Reproducibility, Provenance, AI Disclosure, CRediT, and COI}
 \textbf{Reproducibility \& Availability.} All Lean~4.35.0 proofs (with pinned \texttt{lean-\allowbreak toolchain} and \texttt{lake-\allowbreak manifest.json}), exact JSON certificates, polyglot verifiers, CBMC harness, pinned Python lockfile, SHA-256 manifests, DigiCert RFC~3161 and Bitcoin OpenTimestamps proofs, SLSA build-provenance attestations, and the interactive proof-blueprint DAG are openly archived under Apache-2.0 (code) and CC-BY-4.0 (paper/data) at \url{https://github.com/0thernes/quantum-latin-spectrum-frontier}, with the live blueprint at \url{https://0thernes.github.io/quantum-latin-spectrum-frontier/} and the Software Heritage snapshot in \texttt{CITATION.cff}. A cold-start guide appears in \texttt{REPLICATION.md}.

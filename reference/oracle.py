@@ -89,6 +89,32 @@ class QBiQuad2_113:
 
 
 @dataclass(frozen=True)
+class QCubic13:
+    """Exact element c0 + c1*theta + c2*theta^2 in Q[theta]/(theta^3 - 11*theta^2 + 31*theta - 13)."""
+    c0: Fraction
+    c1: Fraction
+    c2: Fraction
+
+    def __add__(self, o: QCubic13) -> QCubic13:
+        return QCubic13(self.c0 + o.c0, self.c1 + o.c1, self.c2 + o.c2)
+
+    def __neg__(self) -> QCubic13:
+        return QCubic13(-self.c0, -self.c1, -self.c2)
+
+    def __mul__(self, o: QCubic13) -> QCubic13:
+        p0 = self.c0 * o.c0
+        p1 = self.c0 * o.c1 + self.c1 * o.c0
+        p2 = self.c0 * o.c2 + self.c1 * o.c1 + self.c2 * o.c0
+        p3 = self.c1 * o.c2 + self.c2 * o.c1
+        p4 = self.c2 * o.c2
+        return QCubic13(
+            p0 + 13 * p3 + 143 * p4,
+            p1 - 31 * p3 - 328 * p4,
+            p2 + 11 * p3 + 90 * p4,
+        )
+
+
+@dataclass(frozen=True)
 class Zeta6:
     """Exact Eisenstein integer a + b*eta_6 (eta_6^2 = eta_6 - 1)."""
     a: int
@@ -173,6 +199,13 @@ def canon_sign_biquad6_10(vec: list[QBiQuad6_10]) -> tuple[Fraction, ...]:
     flat: list[Fraction] = []
     for z in vec:
         flat.extend([z.c0, z.c6, z.c10, z.c15])
+    return canon_sign(flat)
+
+
+def canon_sign_cubic13(vec: list[QCubic13]) -> tuple[Fraction, ...]:
+    flat: list[Fraction] = []
+    for z in vec:
+        flat.extend([z.c0, z.c1, z.c2])
     return canon_sign(flat)
 
 
@@ -511,6 +544,72 @@ def verify_exact_bundle_oracle() -> dict[str, Any]:
 
     # n=16 over Q(sqrt(2), sqrt(113)) — dynamically verifies diag, eps_8=-1 sym, ortho, AND 136/136 rays!
     mc_cards["n16_q_sqrt2_sqrt113"] = verify_mcisqls16_exact_biquad()
+
+    # n=13 over Q[theta]/(theta^3 - 11*theta^2 + 31*theta - 13) — dynamic diag, sym, ortho, AND 91/91 rays!
+    f13_raw = mc["n13_cubic"]["f_cubic_scaled52"]
+    f13 = [QCubic13(Fraction(c0, 52), Fraction(c1, 52), Fraction(c2, 52)) for (c0, c1, c2) in f13_raw]
+    zc13 = QCubic13(Fraction(0), Fraction(0), Fraction(0))
+    oc13 = QCubic13(Fraction(1), Fraction(0), Fraction(0))
+    inv13 = [0] + [pow(d, -1, 13) for d in range(1, 13)]
+    M13 = [[f13[(r * inv13[d]) % 13] for r in range(1, 13)] for d in range(1, 13)]
+    for d in range(12):
+        assert M13[d][d] == zc13
+    for d in range(1, 13):
+        d2_idx = (13 - d) % 13
+        for r in range(1, 13):
+            if r == d:
+                continue
+            r2_idx = (r - d) % 13
+            assert M13[d2_idx - 1][r2_idx - 1] == M13[d - 1][r - 1]
+    for i in range(12):
+        for j in range(12):
+            ip = zc13
+            for k in range(12):
+                ip = ip + M13[i][k] * M13[j][k]
+            assert ip == (oc13 if i == j else zc13)
+    rays13 = set()
+    for i in range(13):
+        for j in range(i, 13):
+            if i == j:
+                v = [oc13 if k == i else zc13 for k in range(13)]
+            else:
+                d = (j - i) % 13
+                v = [zc13 if (k - i) % 13 == 0 else M13[d - 1][((k - i) % 13) - 1] for k in range(13)]
+            rays13.add(canon_sign_cubic13(v))
+    assert len(rays13) == 91
+    mc_cards["n13_cubic"] = len(rays13)
+
+    # n=23 over (1/23)Z[sqrt(2)] — dynamic diag, sym, ortho, AND 276/276 rays!
+    f23_raw = mc["n23_zsqrt2"]["f_zsqrt2_scaled23"]
+    f23 = [QSqrt(Fraction(a, 23), Fraction(b, 23), 2) for (a, b) in f23_raw]
+    inv23 = [0] + [pow(d, -1, 23) for d in range(1, 23)]
+    M23 = [[f23[(r * inv23[d]) % 23] for r in range(1, 23)] for d in range(1, 23)]
+    for d in range(22):
+        assert M23[d][d] == z2
+    for d in range(1, 23):
+        d2_idx = (23 - d) % 23
+        for r in range(1, 23):
+            if r == d:
+                continue
+            r2_idx = (r - d) % 23
+            assert M23[d2_idx - 1][r2_idx - 1] == M23[d - 1][r - 1]
+    for i in range(22):
+        for j in range(22):
+            ip = z2
+            for k in range(22):
+                ip = ip + M23[i][k] * M23[j][k]
+            assert ip == (o2 if i == j else z2)
+    rays23 = set()
+    for i in range(23):
+        for j in range(i, 23):
+            if i == j:
+                v = [o2 if k == i else z2 for k in range(23)]
+            else:
+                d = (j - i) % 23
+                v = [z2 if (k - i) % 23 == 0 else M23[d - 1][((k - i) % 23) - 1] for k in range(23)]
+            rays23.add(canon_sign_zsqrt(v))
+    assert len(rays23) == 276
+    mc_cards["n23_zsqrt2"] = len(rays23)
 
     # 6. Exact rational bridge W_R in O(5, Q) for QLS(11, 108)
     wr_ok = verify_wr_das_kumar_bridge_fraction()

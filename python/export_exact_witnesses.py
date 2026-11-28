@@ -482,10 +482,81 @@ def main() -> None:
         "e1": str(v_e1), "e2": str(v_e2), "e3": str(v_e3),
     }
 
+    # 4i. MCISQLS(13) over cyclic abelian cubic Q(theta)/(theta^3 - 11*theta^2 + 31*theta - 13) (n ≡ 1 mod 4, 91/91!)
+    # Scaled by 52: every entry is (c0 + c1*theta + c2*theta^2)/52!
+    f13_cubic_scaled52 = [
+        [0, 0, 0], [0, 0, 0], [13, 4, -1], [39, -26, 3], [-26, 16, -2], [0, -10, 2],
+        [0, 4, 0], [0, 24, -4], [0, 4, 0], [0, -10, 2], [-26, 16, -2], [39, -26, 3], [13, 4, -1],
+    ]
+    th = sp.Symbol("theta")
+    minpoly13 = th**3 - 11 * th**2 + 31 * th - 13
+    inv13 = [0] + [pow(d, -1, 13) for d in range(1, 13)]
+    M13_poly = [[sp.Integer(0)] * 12 for _ in range(12)]
+    for d in range(1, 13):
+        for r in range(1, 13):
+            if r == d:
+                continue
+            c0, c1, c2 = f13_cubic_scaled52[(r * inv13[d]) % 13]
+            M13_poly[d - 1][r - 1] = sp.Integer(c0) + sp.Integer(c1) * th + sp.Integer(c2) * th**2
+    # Exact polynomial-ring orthogonality mod minpoly13 (norm^2 = 52^2 = 2704) & symmetry:
+    for d in range(12):
+        assert M13_poly[d][d] == 0
+    for d in range(1, 13):
+        d2 = (13 - d) % 13
+        for r in range(1, 13):
+            if r == d:
+                continue
+            r2 = (r - d) % 13
+            assert sp.expand(M13_poly[d2 - 1][r2 - 1] - M13_poly[d - 1][r - 1]) == 0
+    for i in range(12):
+        for j in range(12):
+            dot_p = sum(M13_poly[i][k] * M13_poly[j][k] for k in range(12))
+            rem = sp.rem(sp.expand(dot_p), minpoly13, th)
+            assert rem == (2704 if i == j else 0), f"MCISQLS(13) ortho fail ({i},{j}): {rem}"
+    rays13 = set()
+    for i in range(13):
+        for j in range(i, 13):
+            if i == j:
+                vec = [[52, 0, 0] if k == i else [0, 0, 0] for k in range(13)]
+            else:
+                d = (j - i) % 13
+                vec = [[0, 0, 0] if (k - i) % 13 == 0 else f13_cubic_scaled52[(((k - i) % 13) * inv13[d]) % 13] for k in range(13)]
+            flat = [c for triple in vec for c in triple]
+            nz = next(x for x in flat if x != 0)
+            sgn = -1 if nz < 0 else 1
+            rays13.add(tuple(sgn * x for x in flat))
+    assert len(rays13) == 91
+    print("  [SYMPY EXACT] MCISQLS(13) over (1/52)Z[theta]/(theta^3-11theta^2+31theta-13): ortho=0, sym=0, idemp=0, card=91/91")
+    mcisqls["n13_cubic"] = {
+        "name": "MCISQLS(13) over (1/52)Z[theta]/(theta^3 - 11*theta^2 + 31*theta - 13)",
+        "n": 13,
+        "cardinality": 91,
+        "target_cardinality": 91,
+        "eps_invol": 1,
+        "scale": 52,
+        "minpoly_coeffs_asc": [-13, 31, -11, 1],
+        "discriminant": 3136,
+        "f_cubic_scaled52": f13_cubic_scaled52,
+    }
+
+    # 4j. MCISQLS(23) over (1/23)Z[sqrt(2)] (n ≡ 3 mod 4, 276/276!)
+    f23_zsqrt2_scaled23 = [
+        [0, 0], [0, 0], [1, -2], [-3, 2], [-3, 0], [3, -3], [1, 4], [3, 5], [-1, -2], [5, 0],
+        [7, -1], [-3, -2], [3, -2], [-3, -2], [7, -1], [5, 0], [-1, -2], [3, 5], [1, 4], [3, -3],
+        [-3, 0], [-3, 2], [1, -2],
+    ]
+    f23_sym = [(sp.Integer(a) + sp.Integer(b) * s2) / 23 for (a, b) in f23_zsqrt2_scaled23]
+    M23 = build_mult_circulant(23, f23_sym, qr_swap=False)
+    mcisqls["n23_zsqrt2"] = verify_sym_mcisqls_exact(
+        "MCISQLS(23) over (1/23)Z[sqrt(2)]", 23, add_z(23), neg_z(23), M23, skip_exact_ray_sympy=True
+    )
+    mcisqls["n23_zsqrt2"]["scale"] = 23
+    mcisqls["n23_zsqrt2"]["f_zsqrt2_scaled23"] = f23_zsqrt2_scaled23
+
     bundle["mcisqls"] = mcisqls
 
     out_path = DATA_DIR / "exact_witnesses.json"
-    out_path.write_text(json.dumps(bundle, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(bundle, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"\n=== WROTE CANONICAL EXACT WITNESS BUNDLE TO {out_path} ({out_path.stat().st_size:,} bytes) ===")
 
 

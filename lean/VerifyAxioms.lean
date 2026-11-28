@@ -9,14 +9,15 @@ import QlsFrontier.AdversarialTests
 /-!
 # Strict Kernel Axiom Audit (`VerifyAxioms.lean`)
 
-Prints exact transitive axiom footprints for all 28 Palomar headline targets,
-all 8 non-vacuity witnesses, and all 7 adversarial boundary refutations (43 declarations).
+Prints exact transitive axiom footprints for all 31 Palomar headline targets,
+all 9 non-vacuity witnesses, and all 8 adversarial boundary refutations (48 declarations).
 Every single declaration MUST depend strictly on a subset of
 `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero `Lean.ofReduceBool`,
 zero `_native`, zero custom axioms!
 -/
 
 #print axioms Palomar.thm_isqls4_impossible
+#print axioms Palomar.thm_z5_covariant_isqls5_classical
 #print axioms Palomar.thm_bjorck_non_cyclotomic
 #print axioms Palomar.thm_bjorck_alpha_pow_ne_one
 #print axioms Palomar.thm_hadamard_schur_isQLS
@@ -40,9 +41,11 @@ zero `_native`, zero custom axioms!
 #print axioms Palomar.thm_mcisqls_9_f32_golden
 #print axioms Palomar.thm_mcisqls_11_third_int
 #print axioms Palomar.thm_mcisqls_11_fifth_int
+#print axioms Palomar.thm_mcisqls_13_cubic
 #print axioms Palomar.thm_mcisqls_16_biquad
 #print axioms Palomar.thm_mcisqls_17_int
 #print axioms Palomar.thm_mcisqls_19_int
+#print axioms Palomar.thm_mcisqls_23_zsqrt2
 #print axioms Palomar.thm_adversarial_boundary_checks
 
 #print axioms QlsFrontier.nonvacuity_isqls3_exists_isqls4_impossible
@@ -53,6 +56,7 @@ zero `_native`, zero custom axioms!
 #print axioms QlsFrontier.nonvacuity_group_covariant_z3
 #print axioms QlsFrontier.nonvacuity_direct_product_maximal_rat
 #print axioms QlsFrontier.nonvacuity_hadamard_schur_qls1
+#print axioms QlsFrontier.nonvacuity_z5_classical_isqls5
 
 #print axioms QlsFrontier.refute_bjorck_m0_cyclotomic
 #print axioms QlsFrontier.refute_tampered_mcisqls7_fails
@@ -61,3 +65,4 @@ zero `_native`, zero custom axioms!
 #print axioms QlsFrontier.refute_tampered_petrescu_fails
 #print axioms QlsFrontier.refute_bjorck_p23_id_perm_collapses
 #print axioms QlsFrontier.refute_tampered_mcisqls16_fails
+#print axioms QlsFrontier.refute_tampered_mcisqls13_fails

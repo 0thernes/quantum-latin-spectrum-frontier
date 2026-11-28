@@ -7,7 +7,7 @@ public import Challenge
 /-!
 # Complete Zero-`sorry` Solution (`Solution.lean`)
 
-Discharges all 28 headline theorem statements in `Challenge.lean`.
+Discharges all 31 headline theorem statements in `Challenge.lean`.
 -/
 
 namespace Solution
@@ -16,6 +16,9 @@ open QlsFrontier Challenge
 
 public theorem prove_isqls4_impossible : Stmt_isqls4_impossible :=
   fun {_} F Q => thm_isqls4_impossible F Q
+
+public theorem prove_z5_covariant_isqls5_classical : Stmt_z5_covariant_isqls5_classical :=
+  fun {_} F M eps h0 hd ho hn hs => thm_z5_covariant_isqls5_classical F M eps h0 hd ho hn hs
 
 public theorem prove_bjorck_non_cyclotomic : Stmt_bjorck_non_cyclotomic :=
   fun m hm k hk => thm_bjorck_non_cyclotomic m hm k hk
@@ -103,6 +106,9 @@ public theorem prove_mcisqls_11_third_int : Stmt_mcisqls_11_third_int :=
 public theorem prove_mcisqls_11_fifth_int : Stmt_mcisqls_11_fifth_int :=
   ⟨mcisqls11_fifth_valid, mcisqls11_fifth_upper, mcisqls11_fifth_distinct66⟩
 
+public theorem prove_mcisqls_13_cubic : Stmt_mcisqls_13_cubic :=
+  ⟨mcisqls13_cubic_valid, mcisqls13_cubic_upper, mcisqls13_cubic_distinct91⟩
+
 public theorem prove_mcisqls_16_biquad : Stmt_mcisqls_16_biquad :=
   ⟨mcisqls16_biquad_valid, mcisqls16_biquad_upper, mcisqls16_biquad_distinct136⟩
 
@@ -111,6 +117,9 @@ public theorem prove_mcisqls_17_int : Stmt_mcisqls_17_int :=
 
 public theorem prove_mcisqls_19_int : Stmt_mcisqls_19_int :=
   ⟨mcisqls19_valid, mcisqls19_upper, mcisqls19_distinct190⟩
+
+public theorem prove_mcisqls_23_zsqrt2 : Stmt_mcisqls_23_zsqrt2 :=
+  ⟨mcisqls23_zsqrt2_valid, mcisqls23_zsqrt2_upper, mcisqls23_zsqrt2_distinct276⟩
 
 public theorem prove_adversarial_boundary_checks : Stmt_adversarial_boundary_checks :=
   all_adversarial_boundary_checks

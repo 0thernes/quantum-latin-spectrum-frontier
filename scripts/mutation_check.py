@@ -29,6 +29,8 @@ MUTANTS: list[tuple[str, str, str]] = [
     ("M08_mc16_norm_target", "Fraction(101700)", "Fraction(101701)"),
     ("M09_wr_pythagorean", "eps, phi = Fraction(5, 13), Fraction(12, 13)", "eps, phi = Fraction(5, 13), Fraction(11, 13)"),
     ("M10_mc8_eps4_sign", "sgn = -1 if d == d2_idx else 1", "sgn = 1 if d == d2_idx else 1"),
+    ("M11_mc13_cubic_coeff", "p0 + 13 * p3 + 143 * p4", "p0 + 13 * p3 + 142 * p4"),
+    ("M12_mc23_zsqrt2_scale", "QSqrt(Fraction(a, 23), Fraction(b, 23), 2)", "QSqrt(Fraction(a, 24), Fraction(b, 23), 2)"),
 ]
 
 

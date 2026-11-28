@@ -522,5 +522,18 @@ theorem nonvacuity_hadamard_schur_qls1 :
   thm_hadamard_schur_isQLS intScalarRing 1 trivialHadamard1 trivialHadamard1 id id
     (fun _ => rfl) (fun _ => rfl) trivialHadamard1_is_hadamard trivialHadamard1_is_hadamard
 
+/-- Concrete classical $\mathbb{Z}_5$-covariant `ISQLS(5)` core matrix `M(d, 3d mod 5) = 1`. -/
+def covCoreZ5 : Fin 5 → Fin 5 → Int :=
+  fun d r => if d.val ≠ 0 ∧ r.val = (3 * d.val) % 5 then 1 else 0
+
+/-- Non-vacuity witness 9: `thm_z5_covariant_isqls5_classical` instantiated on `covCoreZ5` over `intPosDefField`! -/
+theorem nonvacuity_z5_classical_isqls5 :
+    ∀ i j : Fin 5,
+      SameRay intPosDefField.toExactScalarRing
+        (groupCovariantQLS intPosDefField.toExactScalarRing z5Group covCoreZ5 i j)
+        (stdBasis intPosDefField.toExactScalarRing ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩) :=
+  thm_z5_covariant_isqls5_classical intPosDefField covCoreZ5 (fun _ => 1)
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
 end
 end QlsFrontier

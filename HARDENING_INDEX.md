@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Hardening Audit Index & Table of Contents (`3 × 1,000` Non-Redundant Checks — v2.0.0)
+# Hardening Audit Index & Table of Contents (`3 × 1,000` Non-Redundant Checks — v2.1.0)
 
 This document defines the canonical **1,000-check zero-padding hardening index (`H0001`–`H1000`)** executed automatically across **three full iterative hardening cycles** (`docs/reviews/cycle{1,2,3}_report.json` and `HARDENING_LOG.md`) by `scripts/harden_3x1000.py`.
 
@@ -12,11 +12,11 @@ Every check enforces a strict uniqueness invariant (`assert len(checks) == 1000 
 
 | Section | Check Range | Count | Domain |
 |---|---:|---:|---|
-| 1 | `H0001`–`H0180` | 180 | Pure Zero-Mathlib Lean 4.35.0 Formalization & 6-Kernel Palomar Hygiene (28 targets, 43 decls) |
-| 2 | `H0181`–`H0360` | 180 | Polyglot Native, CBMC, Mutation (10/10) & Zero-Float Symbolic Spectrum (`101/101`) Engines |
-| 3 | `H0361`–`H0470` | 110 | Vendored MIT Tsotchke Quantum Stack (Moonlab, all 21 QGTL samples, all 5 QRNG KAT words) |
-| 4 | `H0471`–`H0670` | 200 | Exact Data Ledgers, ALL 106 Open Spectrum Cases Individually Verified & Cross-Doc Parity |
-| 5 | `H0671`–`H0800` | 130 | AMS-LaTeX v2.0.0 Manuscript, Live Citations, Vector Figures & Clean-Room arXiv Tarball |
+| 1 | `H0001`–`H0188` | 188 | Pure Zero-Mathlib Lean 4.35.0 Formalization & 6-Kernel Palomar Hygiene (31 targets, 48 decls) |
+| 2 | `H0189`–`H0368` | 180 | Polyglot Native, CBMC, Mutation (12/12) & Zero-Float Symbolic Spectrum (`101/101`) Engines |
+| 3 | `H0369`–`H0478` | 110 | Vendored MIT Tsotchke Quantum Stack (Moonlab, all 21 QGTL samples, all 5 QRNG KAT words) |
+| 4 | `H0479`–`H0670` | 192 | Exact Data Ledgers (11 MCISQLS / 9 orders), ALL 106 Open Spectrum Cases & Cross-Doc Parity |
+| 5 | `H0671`–`H0800` | 130 | AMS-LaTeX v2.1.0 Manuscript, Live Citations, Vector Figures & Clean-Room arXiv Tarball |
 | 6 | `H0801`–`H0900` | 100 | Interactive Proof Blueprint & SVG Proof DAG (`docs/site/`) WCAG 2.2 AA & Strict CSP |
 | 7 | `H0901`–`H1000` | 100 | Build Standard v1.2.0 (R1–R8), Playbook v1.3, Security Alerts, SPDX/REUSE & Timestamps |
 | **Total** | **`H0001`–`H1000`** | **1,000** | **1,000 unique non-redundant checks × 3 cycles = 3,000 indexed evaluations** |

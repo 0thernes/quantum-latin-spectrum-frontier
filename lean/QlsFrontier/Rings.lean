@@ -133,6 +133,51 @@ public def dot (u v : List ZBiQuad2_113) : ZBiQuad2_113 :=
 
 end ZBiQuad2_113
 
+/-- Exact totally-real cyclic abelian cubic ring $\mathbb{Z}[\theta] / (\theta^3 - 11\theta^2 + 31\theta - 13)$
+    (discriminant $3136 = 56^2 = 2^6 \cdot 7^2$, irreducible over $\mathbb{Q}$ since no divisor of $13$
+    is a root), represented in power basis `c0 + c1*θ + c2*θ^2`.
+    Used for exact `MCISQLS(13)` (`91/91` rays) scaled by $52$.
+    Reduction identities:
+    - $\theta^3 = 13 - 31\theta + 11\theta^2$
+    - $\theta^4 = 143 - 328\theta + 90\theta^2$ -/
+public structure ZCubic13 where
+  c0 : Int
+  c1 : Int
+  c2 : Int
+  deriving DecidableEq, Repr
+
+namespace ZCubic13
+
+public def zero : ZCubic13 := ⟨0, 0, 0⟩
+public def one : ZCubic13 := ⟨1, 0, 0⟩
+public def ofInt (n : Int) : ZCubic13 := ⟨n, 0, 0⟩
+public def neg (x : ZCubic13) : ZCubic13 := ⟨-x.c0, -x.c1, -x.c2⟩
+public def add (x y : ZCubic13) : ZCubic13 :=
+  ⟨x.c0 + y.c0, x.c1 + y.c1, x.c2 + y.c2⟩
+public def sub (x y : ZCubic13) : ZCubic13 :=
+  ⟨x.c0 - y.c0, x.c1 - y.c1, x.c2 - y.c2⟩
+public def mul (x y : ZCubic13) : ZCubic13 :=
+  let p0 := x.c0 * y.c0
+  let p1 := x.c0 * y.c1 + x.c1 * y.c0
+  let p2 := x.c0 * y.c2 + x.c1 * y.c1 + x.c2 * y.c0
+  let p3 := x.c1 * y.c2 + x.c2 * y.c1
+  let p4 := x.c2 * y.c2
+  ⟨p0 + 13 * p3 + 143 * p4,
+   p1 - 31 * p3 - 328 * p4,
+   p2 + 11 * p3 + 90 * p4⟩
+
+public instance : Zero ZCubic13 := ⟨zero⟩
+public instance : One ZCubic13 := ⟨one⟩
+public instance : Neg ZCubic13 := ⟨neg⟩
+public instance : Add ZCubic13 := ⟨add⟩
+public instance : Sub ZCubic13 := ⟨sub⟩
+public instance : Mul ZCubic13 := ⟨mul⟩
+
+public def dot (u v : List ZCubic13) : ZCubic13 :=
+  (u.zip v).foldl (fun acc (x, y) => acc + x * y) zero
+
+end ZCubic13
+
 /-- Exact Eisenstein cyclotomic ring $\mathbb{Z}[\eta_6]$ where $\eta_6 = e^{i\pi/3}$
     satisfies $\eta_6^2 = \eta_6 - 1$ and $\overline{\eta_6} = 1 - \eta_6$. -/
 public structure Zeta6 where

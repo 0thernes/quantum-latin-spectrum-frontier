@@ -17,6 +17,7 @@ namespace Palomar
 open Challenge
 
 public theorem thm_isqls4_impossible : Stmt_isqls4_impossible := by sorry
+public theorem thm_z5_covariant_isqls5_classical : Stmt_z5_covariant_isqls5_classical := by sorry
 public theorem thm_bjorck_non_cyclotomic : Stmt_bjorck_non_cyclotomic := by sorry
 public theorem thm_bjorck_alpha_pow_ne_one : Stmt_bjorck_alpha_pow_ne_one := by sorry
 public theorem thm_hadamard_schur_isQLS : Stmt_hadamard_schur_isQLS := by sorry
@@ -40,9 +41,11 @@ public theorem thm_mcisqls_8_zsqrt2 : Stmt_mcisqls_8_zsqrt2 := by sorry
 public theorem thm_mcisqls_9_f32_golden : Stmt_mcisqls_9_f32_golden := by sorry
 public theorem thm_mcisqls_11_third_int : Stmt_mcisqls_11_third_int := by sorry
 public theorem thm_mcisqls_11_fifth_int : Stmt_mcisqls_11_fifth_int := by sorry
+public theorem thm_mcisqls_13_cubic : Stmt_mcisqls_13_cubic := by sorry
 public theorem thm_mcisqls_16_biquad : Stmt_mcisqls_16_biquad := by sorry
 public theorem thm_mcisqls_17_int : Stmt_mcisqls_17_int := by sorry
 public theorem thm_mcisqls_19_int : Stmt_mcisqls_19_int := by sorry
+public theorem thm_mcisqls_23_zsqrt2 : Stmt_mcisqls_23_zsqrt2 := by sorry
 public theorem thm_adversarial_boundary_checks : Stmt_adversarial_boundary_checks := by sorry
 
 end Palomar

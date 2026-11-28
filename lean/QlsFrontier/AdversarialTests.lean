@@ -70,7 +70,16 @@ def tampered_mc16_biquad : List (List ZBiQuad2_113) :=
 theorem refute_tampered_mcisqls16_fails :
     checkZBiQuad2_113MCISQLS 16 101700 (-1) tampered_mc16_biquad = false := by decide
 
-/-- Master conjunction of all 7 adversarial boundary refutations. -/
+/-- **Adversarial Test 8:** Flipping a single entry of `mat_mc13_cubic` breaks `checkZCubic13MCISQLS`! -/
+def tampered_mc13_cubic : List (List ZCubic13) :=
+  match mat_mc13_cubic with
+  | r0 :: rest => (r0.set 1 ⟨13, 4, 1⟩) :: rest
+  | [] => []
+
+theorem refute_tampered_mcisqls13_fails :
+    checkZCubic13MCISQLS 13 52 tampered_mc13_cubic = false := by decide
+
+/-- Master conjunction of all 8 adversarial boundary refutations. -/
 theorem all_adversarial_boundary_checks :
     ((bjorckCD 0 3).1 = 0 ∧ (bjorckCD 0 3).2 = 1) ∧
     checkZnIntMCISQLS 7 2 tampered_mc7_half = false ∧
@@ -79,14 +88,16 @@ theorem all_adversarial_boundary_checks :
     Zeta6.hermDot (petrescuCol 0) ((petrescuCol 1).set 1 (Zeta6.powMod6 2)) ≠ Zeta6.zero ∧
     (bjorckSig 23 (List.range 23) 0 0 = bjorckSig 23 (List.range 23) 1 1 ∧
      bjorckSig 23 (List.range 23) 0 0 = bjorckSig 23 (List.range 23) 22 22) ∧
-    checkZBiQuad2_113MCISQLS 16 101700 (-1) tampered_mc16_biquad = false :=
+    checkZBiQuad2_113MCISQLS 16 101700 (-1) tampered_mc16_biquad = false ∧
+    checkZCubic13MCISQLS 13 52 tampered_mc13_cubic = false :=
   ⟨refute_bjorck_m0_cyclotomic,
    refute_tampered_mcisqls7_fails,
    refute_tampered_mcisqls8_wrong_eps,
    refute_tampered_poa5_fails,
    refute_tampered_petrescu_fails,
    refute_bjorck_p23_id_perm_collapses,
-   refute_tampered_mcisqls16_fails⟩
+   refute_tampered_mcisqls16_fails,
+   refute_tampered_mcisqls13_fails⟩
 
 end
 end QlsFrontier

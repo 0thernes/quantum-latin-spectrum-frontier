@@ -1,11 +1,20 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Hardening Audit Log (`3 × 1,000` Non-Redundant Indexed Passes — v2.0.0)
+# Hardening Audit Log (`3 × 1,000` Non-Redundant Indexed Passes — v2.1.0)
 
-This ledger records the complete, reproducible results of **three iterative 1,000-check hardening cycles** executed by [`scripts/harden_3x1000.py`](scripts/harden_3x1000.py) following the v2.0.0 zero-padding index in [`HARDENING_INDEX.md`](HARDENING_INDEX.md) (`assert len(checks) == 1000 and len(unique_titles) == 1000`). Machine-readable per-check JSON evidence for all 3,000 v2.0.0 evaluations is preserved verbatim in:
+This ledger records the complete, reproducible results of **three iterative 1,000-check hardening cycles** executed by [`scripts/harden_3x1000.py`](scripts/harden_3x1000.py) following the v2.1.0 zero-padding index in [`HARDENING_INDEX.md`](HARDENING_INDEX.md) (`assert len(checks) == 1000 and len(unique_titles) == 1000`). Machine-readable per-check JSON evidence is preserved verbatim in:
 
 - [`docs/reviews/cycle1_report.json`](docs/reviews/cycle1_report.json)
 - [`docs/reviews/cycle2_report.json`](docs/reviews/cycle2_report.json)
 - [`docs/reviews/cycle3_report.json`](docs/reviews/cycle3_report.json)
+
+---
+
+## v2.1.0 Frontier Release Hardening Summary (`31` Palomar Targets, `48` Decls, `12/12` Mutants)
+
+| Pass | Timestamp (UTC) | Checks Run | Unique Titles | Passed | Findings | Pass Rate | Build Standard `Audit-Repo.ps1` |
+| :---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **v2.1.0 Pre-Fix** | 2026-11-28T04:33Z | 1,000 | 1,000 | 999 | 1 | 99.9% | Caught CRLF in regenerated `data/exact_witnesses.json` (`H0480`) + 2 LaTeX hbox wraps |
+| **v2.1.0 Final Cycle 3** | 2026-11-28T04:35Z | 1,000 | 1,000 | **1,000** | **0** | **100.0%** | **Structure 100.0% (72/72) · Core 100.0% (30/30)** |
 
 ---
 

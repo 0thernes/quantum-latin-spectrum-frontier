@@ -3,7 +3,7 @@
 schema_version: "1.0"
 title: "Exact Closure of the Quantum Latin Square Cardinality Spectrum (v >= 8) and Resolution of MCISQLS(n) Across All Congruence Classes Modulo 4"
 archive_id: "0TH-2026-023"
-version: "2.0.0"
+version: "2.1.0"
 repository: "https://github.com/0thernes/quantum-latin-spectrum-frontier"
 lean_directory: "lean"
 lean_toolchain: "leanprover/lean4:v4.35.0"
@@ -51,16 +51,16 @@ verification_trust_base:
     - "nanoda"
     - "con-leche"
     - "con-ron"
-  targets_count: 28
-  audited_declarations_count: 43
-  non_vacuity_witnesses_count: 8
-  adversarial_refutations_count: 7
+  targets_count: 31
+  audited_declarations_count: 48
+  non_vacuity_witnesses_count: 9
+  adversarial_refutations_count: 8
   sorry_count_production: 0
   native_decide_count: 0
 limitations:
   - "QLS(7) values {37, 38, 39, 40, 42} have 10^-15 double-precision numerical witnesses only; exact algebraic closure remains OPEN."
-  - "86 individual block-combination recipes for QLS(9) (13/13) and QLS(11) (73/73) are verified in exact zero-float symbolic arithmetic (SymPy + Python Fraction oracle), while the underlying Dual-Punctured Odd-Order theorem, Björck C_23 (528), POA(5, 20), QLS(5, 25), QLS(7, 41), QLS(7, 45), and all seven MCISQLS(7,8,9,11,16,17,19) witnesses are kernel-checked in Lean 4.35.0."
-  - "Small-order MCISQLS(n) exceptions n in {5, 12, 13, 15, 20, 32}, non-symmetric MCIQLS(6), and MCOQLS(d < 64) remain OPEN."
+  - "86 individual block-combination recipes for QLS(9) (13/13) and QLS(11) (73/73) are verified in exact zero-float symbolic arithmetic (SymPy + Python Fraction oracle), while the underlying Dual-Punctured Odd-Order theorem, Björck C_23 (528), POA(5, 20), QLS(5, 25), QLS(7, 41), QLS(7, 45), Z_5-covariant ISQLS(5) complex rigidity, and all nine MCISQLS(7,8,9,11,13,16,17,19,23) witnesses are kernel-checked in Lean 4.35.0."
+  - "Small-order MCISQLS(n) exceptions n in {5, 12, 15, 20, 32} (with Z_5-covariant ISQLS(5) proved strictly classical over C), non-symmetric MCIQLS(6), and MCOQLS(d < 64) remain OPEN."
   - "Moonlab, QGTL, QRNG, and Eshkol stages are classical CPU computations outside the Lean 4 proof trust base."
 review_status: "Independent preprint; no external peer review or journal acceptance claimed."
 licenses:

@@ -59,8 +59,9 @@ LEAN_MODULES = [
     "lean/QlsFrontier/AdversarialTests.lean",
 ]
 
-PALOMAR_28 = [
+PALOMAR_31 = [
     "thm_isqls4_impossible",
+    "thm_z5_covariant_isqls5_classical",
     "thm_bjorck_non_cyclotomic",
     "thm_bjorck_alpha_pow_ne_one",
     "thm_hadamard_schur_isQLS",
@@ -84,9 +85,11 @@ PALOMAR_28 = [
     "thm_mcisqls_9_f32_golden",
     "thm_mcisqls_11_third_int",
     "thm_mcisqls_11_fifth_int",
+    "thm_mcisqls_13_cubic",
     "thm_mcisqls_16_biquad",
     "thm_mcisqls_17_int",
     "thm_mcisqls_19_int",
+    "thm_mcisqls_23_zsqrt2",
     "thm_adversarial_boundary_checks",
 ]
 
@@ -265,9 +268,9 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("lakefile.toml includes PalomarSolution in defaultTargets", "PalomarSolution" in dt_str, "gap", dt_str, "lean/lakefile.toml"),
         ("comparator.json valid JSON with challenge_module=PalomarChallenge", comp.get("challenge_module") == "PalomarChallenge", "bug", str(comp.get("challenge_module")), "lean/comparator.json"),
         ("comparator.json sets solution_module=PalomarSolution", comp.get("solution_module") == "PalomarSolution", "bug", str(comp.get("solution_module")), "lean/comparator.json"),
-        ("comparator.json lists exact 28 canonical Palomar targets", isinstance(theorems_list, list) and len(theorems_list) == 28 and set(theorems_list) == {f"Palomar.{t}" for t in PALOMAR_28}, "conflict", f"len={len(theorems_list)}", "lean/comparator.json"),
+        ("comparator.json lists exact 31 canonical Palomar targets", isinstance(theorems_list, list) and len(theorems_list) == 31 and set(theorems_list) == {f"Palomar.{t}" for t in PALOMAR_31}, "conflict", f"len={len(theorems_list)}", "lean/comparator.json"),
         ("comparator.json enforces strict 3 permitted axioms & empty definition_names", set(comp.get("permitted_axioms", [])) == {"propext", "Classical.choice", "Quot.sound"} and comp.get("definition_names") == [], "hole", str(comp.get("permitted_axioms")), "lean/comparator.json"),
-        ("formalization.yaml present with valid Palomar v2.0.0 metadata", all(k in form_yaml for k in ("targets_count: 28", "audited_declarations_count: 43", "leanprover/lean4:v4.35.0", "mathlib_dependency: false", "ai_authorship: false")), "gap", "", "formalization.yaml"),
+        ("formalization.yaml present with valid Palomar v2.1.0 metadata", all(k in form_yaml for k in ("targets_count: 31", "audited_declarations_count: 48", "leanprover/lean4:v4.35.0", "mathlib_dependency: false", "ai_authorship: false")), "gap", "", "formalization.yaml"),
         ("lean/Challenge.lean compact & human-auditable (<=1000 lines, <100 KiB)", 0 < len(ch_lines) <= 1000 and ch_size < 102400, "concern", f"lines={len(ch_lines)}, bytes={ch_size}", "lean/Challenge.lean"),
         ("lean/PalomarChallenge.lean compact (< 80 non-empty lines)", 0 < len(pc_nonempty) < 80, "concern", f"lines={len(pc_nonempty)}", "lean/PalomarChallenge.lean"),
         ("lean/lake-manifest.json present with empty packages list", (ROOT / "lean/lake-manifest.json").exists() and lm.get("packages") == [], "gap", str(lm.get("packages")), "lean/lake-manifest.json"),
@@ -275,16 +278,16 @@ def run_suite(cycle: int) -> dict[str, Any]:
     for title, ok, tax, det, tgt in sec1_head:
         s.add(sec1, title, ok, tax, det, tgt)
 
-    # 28 Palomar target wiring checks
-    for t in PALOMAR_28:
+    # 31 Palomar target wiring checks
+    for t in PALOMAR_31:
         stmt_name = t.replace("thm_", "Stmt_")
         ok = (t in pc_txt) and (t in ps_txt) and (stmt_name in ch_txt) and (t in va_txt)
         s.add(sec1, f"Palomar target {t} wired across Challenge/Palomar/VerifyAxioms", ok, "conflict", t, "lean/PalomarSolution.lean")
 
-    # 43 Axiom ledger line checks (exact 1:1 with results/lean_axioms.txt & verbatim in README.md)
+    # 48 Axiom ledger line checks (exact 1:1 with results/lean_axioms.txt & verbatim in README.md)
     ax_lines = [ln.strip() for ln in read_text("results/lean_axioms.txt").splitlines() if ln.strip()]
     allowed_ax = {"propext", "Classical.choice", "Quot.sound"}
-    for i in range(43):
+    for i in range(48):
         if i < len(ax_lines):
             ln = ax_lines[i]
             m = re.match(r"^'([^']+)'\s+depends on axioms:\s+\[([^\]]*)\]$", ln)
@@ -303,7 +306,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
         else:
             ok = False
             det = f"missing axiom line {i+1}"
-        s.add(sec1, f"Axiom ledger line {i+1:02d}/43 clean & mirrored verbatim in README.md", ok, "hole", det, "results/lean_axioms.txt")
+        s.add(sec1, f"Axiom ledger line {i+1:02d}/48 clean & mirrored verbatim in README.md", ok, "hole", det, "results/lean_axioms.txt")
 
     # 60 checks across 15 .lean files (4 per file)
     for mod in LEAN_MODULES:
@@ -335,17 +338,17 @@ def run_suite(cycle: int) -> dict[str, Any]:
     qls_submods = [m for m in LEAN_MODULES if m.startswith("lean/QlsFrontier/")]
 
     sec1_tail = [
-        ("VerifyAxioms.lean has exactly 43 #print axioms directives", len(re.findall(r"#print axioms", va_txt)) == 43, "gap", "", "lean/VerifyAxioms.lean"),
-        ("results/lean_axioms.txt has exactly 43 audited declarations", len(ax_lines) == 43, "gap", f"count={len(ax_lines)}", "results/lean_axioms.txt"),
-        ("scripts/check_readme_axioms.py passes 43/43 & 28/28 sync", rc_ax == 0, "conflict", (out_ax + err_ax).strip()[:160], "scripts/check_readme_axioms.py"),
+        ("VerifyAxioms.lean has exactly 48 #print axioms directives", len(re.findall(r"#print axioms", va_txt)) == 48, "gap", "", "lean/VerifyAxioms.lean"),
+        ("results/lean_axioms.txt has exactly 48 audited declarations", len(ax_lines) == 48, "gap", f"count={len(ax_lines)}", "results/lean_axioms.txt"),
+        ("scripts/check_readme_axioms.py passes 48/48 & 31/31 sync", rc_ax == 0, "conflict", (out_ax + err_ax).strip()[:160], "scripts/check_readme_axioms.py"),
         ("Rings.lean defines ExactScalarRing with intCast & ringPow homomorphisms", all(k in rg_txt for k in ("structure ExactScalarRing", "def intCast", "def ringPow", "intCast_add", "intCast_mul", "intCast_neg")), "bug", "", "lean/QlsFrontier/Rings.lean"),
         ("Rings.lean defines PositiveDefiniteField & true division ExactField", all(k in rg_txt for k in ("structure PositiveDefiniteField", "structure ExactField", "mul_inv_cancel")), "bug", "", "lean/QlsFrontier/Rings.lean"),
-        ("Rings.lean defines ZSqrt, ZBiQuad, ZBiQuad2_113, and Zeta6", all(k in rg_txt for k in ("structure ZSqrt", "structure ZBiQuad", "structure ZBiQuad2_113", "structure Zeta6")), "bug", "", "lean/QlsFrontier/Rings.lean"),
+        ("Rings.lean defines ZSqrt, ZBiQuad, ZBiQuad2_113, ZCubic13, and Zeta6", all(k in rg_txt for k in ("structure ZSqrt", "structure ZBiQuad", "structure ZBiQuad2_113", "structure ZCubic13", "structure Zeta6")), "bug", "", "lean/QlsFrontier/Rings.lean"),
         ("Definitions.lean defines literal IsQLS, IsPOA, IsISQLS, IsMCISQLS, IsMCQLS", all(k in df_txt for k in ("def IsQLS", "def IsPOA", "def IsISQLS", "def IsMCISQLS", "def IsMCQLS")), "bug", "", "lean/QlsFrontier/Definitions.lean"),
         ("Definitions.lean defines IsComplexHadamard, schurQLS & FinAbelianGroup", all(k in df_txt for k in ("def IsComplexHadamard", "def schurQLS", "structure FinAbelianGroup")), "bug", "", "lean/QlsFrontier/Definitions.lean"),
         ("SortedCert.lean proves strictlySorted_pairwise_ne & canonSignInt bridge", "strictlySorted_pairwise_ne" in sc_txt and "canonSignInt_ne_imp_ne_and_ne_neg" in sc_txt, "bug", "", "lean/QlsFrontier/SortedCert.lean"),
-        ("SortedCert.lean defines zbiquad2_113CanonFlat canonical normalizer", "zbiquad2_113CanonFlat" in sc_txt, "bug", "", "lean/QlsFrontier/SortedCert.lean"),
-        ("TheoremsGeneral.lean proves isqls4_impossible", "theorem thm_isqls4_impossible" in tg_txt, "bug", "", "lean/QlsFrontier/TheoremsGeneral.lean"),
+        ("SortedCert.lean defines zbiquad2_113CanonFlat & zcubic13CanonFlat normalizers", "zbiquad2_113CanonFlat" in sc_txt and "zcubic13CanonFlat" in sc_txt, "bug", "", "lean/QlsFrontier/SortedCert.lean"),
+        ("TheoremsGeneral.lean proves isqls4_impossible & z5_covariant_isqls5_classical", "theorem thm_isqls4_impossible" in tg_txt and "theorem thm_z5_covariant_isqls5_classical" in tg_txt, "bug", "", "lean/QlsFrontier/TheoremsGeneral.lean"),
         ("TheoremsGeneral.lean proves bjorck_non_cyclotomic", "theorem thm_bjorck_non_cyclotomic" in tg_txt, "bug", "", "lean/QlsFrontier/TheoremsGeneral.lean"),
         ("TheoremsGeneral.lean proves literal bjorck_alpha_pow_ne_one", "theorem thm_bjorck_alpha_pow_ne_one" in tg_txt, "bug", "", "lean/QlsFrontier/TheoremsGeneral.lean"),
         ("TheoremsGeneral.lean proves bjorck_paley_hadamard_cancel", "theorem thm_bjorck_paley_hadamard_cancel" in tg_txt, "bug", "", "lean/QlsFrontier/TheoremsGeneral.lean"),
@@ -360,17 +363,17 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("WitnessesBjorck.lean proves bjorck_paley_autocorr_exact (p=7..31)", "bjorck_paley_autocorr_exact" in wb_txt and "checkPaleyAutocorr" in wb_txt, "bug", "", "lean/QlsFrontier/WitnessesBjorck.lean"),
         ("WitnessesBjorck.lean certifies p=23 (528), p=11/19/31, p=7 (41) & Petrescu (45) bounds", all(k in wb_txt for k in ("528", "p23", "petrescu_p7_reps_in_bounds")), "bug", "", "lean/QlsFrontier/WitnessesBjorck.lean"),
         ("WitnessesOrder5.lean certifies Golden POA(5,20) & Sparse QLS(5,25)", "golden" in w5_txt and "sparse" in w5_txt, "bug", "", "lean/QlsFrontier/WitnessesOrder5.lean"),
-        ("WitnessesMCISQLS.lean certifies all 7 orders incl. MCISQLS(16) over ZBiQuad2_113", all(k in wm_txt for k in ("mc7", "mc8", "mc9", "mc11", "mcisqls16_biquad", "mc17", "mc19")), "bug", "", "lean/QlsFrontier/WitnessesMCISQLS.lean"),
+        ("WitnessesMCISQLS.lean certifies all 9 orders incl. MCISQLS(13, 16, 23)", all(k in wm_txt for k in ("mc7", "mc8", "mc9", "mc11", "mcisqls13_cubic", "mcisqls16_biquad", "mc17", "mc19", "mcisqls23_zsqrt2")), "bug", "", "lean/QlsFrontier/WitnessesMCISQLS.lean"),
         ("NonVacuity.lean constructs exact quotient division field RatQ : ExactField", "ratField" in nv_txt and "ExactField RatQ" in nv_txt, "bug", "", "lean/QlsFrontier/NonVacuity.lean"),
-        ("NonVacuity.lean proves all 8 nonvacuity_* witnesses", len(re.findall(r"\btheorem\s+nonvacuity_", nv_txt)) == 8, "gap", "", "lean/QlsFrontier/NonVacuity.lean"),
-        ("AdversarialTests.lean proves all 7 refute_* refutations incl. MCISQLS(16)", len(re.findall(r"\btheorem\s+refute_", adv_txt)) == 7 and "refute_tampered_mcisqls16_fails" in adv_txt, "gap", "", "lean/QlsFrontier/AdversarialTests.lean"),
+        ("NonVacuity.lean proves all 9 nonvacuity_* witnesses", len(re.findall(r"\btheorem\s+nonvacuity_", nv_txt)) == 9, "gap", "", "lean/QlsFrontier/NonVacuity.lean"),
+        ("AdversarialTests.lean proves all 8 refute_* refutations incl. MCISQLS(13, 16)", len(re.findall(r"\btheorem\s+refute_", adv_txt)) == 8 and "refute_tampered_mcisqls16_fails" in adv_txt and "refute_tampered_mcisqls13_fails" in adv_txt, "gap", "", "lean/QlsFrontier/AdversarialTests.lean"),
         ("No stray .olean files outside lean/.lake", not any(p for p in (ROOT / "lean").rglob("*.olean") if ".lake" not in p.parts), "issue", "", "lean/"),
-        ("Challenge.lean defines all 28 Stmt_* specifications", all(t.replace("thm_", "Stmt_") in ch_txt for t in PALOMAR_28), "conflict", "", "lean/Challenge.lean"),
-        ("Solution.lean proves all 28 prove_* theorems", all(t.replace("thm_", "prove_") in sol_txt for t in PALOMAR_28), "conflict", "", "lean/Solution.lean"),
+        ("Challenge.lean defines all 31 Stmt_* specifications", all(t.replace("thm_", "Stmt_") in ch_txt for t in PALOMAR_31), "conflict", "", "lean/Challenge.lean"),
+        ("Solution.lean proves all 31 prove_* theorems", all(t.replace("thm_", "prove_") in sol_txt for t in PALOMAR_31), "conflict", "", "lean/Solution.lean"),
         ("QlsFrontier.lean imports all 9 submodule files", all(Path(m).stem in qf_txt for m in qls_submods), "gap", "", "lean/QlsFrontier.lean"),
         ("All 9 QlsFrontier submodules expose public module interface", all("@[expose] public section" in read_text(m) for m in qls_submods), "issue", "", "lean/QlsFrontier/"),
     ]
-    assert len(sec1_head) + len(PALOMAR_28) + 43 + 60 + len(sec1_tail) == 180
+    assert len(sec1_head) + len(PALOMAR_31) + 48 + 60 + len(sec1_tail) == 188
     for title, ok, tax, det, tgt in sec1_tail:
         s.add(sec1, title, ok, tax, det, tgt)
 
@@ -611,11 +614,11 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("reference/oracle.py zero non-stdlib imports & uses Fraction", all(m not in ora_src for m in ("import sympy", "import numpy", "import scipy")) and "Fraction" in ora_src, "concern", "reference/oracle.py"),
         ("reference/oracle.py zero hardcoded (36,36)/(45,45) shortcut returns", "return (36, 36)" not in ora_src and "return (45, 45)" not in ora_src, "hole", "reference/oracle.py"),
         ("reference/oracle.py runs live exit 0 with all_passed == true", rc_ora == 0 and ora_json.get("all_passed") is True, "error", "reference/oracle.py"),
-        ("reference/oracle.py live JSON verifies all 9 MCISQLS incl. n=16 (136)", ora_json.get("mcisqls", {}).get("n16_q_sqrt2_sqrt113") == 136 and ora_json.get("mcisqls", {}).get("n8_zsqrt2") == 36 and ora_json.get("mcisqls", {}).get("n9_f32_golden") == 45, "bug", "reference/oracle.py"),
+        ("reference/oracle.py live JSON verifies all 11 MCISQLS incl. n=13, 16, 23", ora_json.get("mcisqls", {}).get("n13_cubic") == 91 and ora_json.get("mcisqls", {}).get("n16_q_sqrt2_sqrt113") == 136 and ora_json.get("mcisqls", {}).get("n23_zsqrt2") == 276 and ora_json.get("mcisqls", {}).get("n8_zsqrt2") == 36 and ora_json.get("mcisqls", {}).get("n9_f32_golden") == 45, "bug", "reference/oracle.py"),
         ("reference/oracle.py live JSON verifies W_R exact rational bridge", ora_json.get("wr_das_kumar_bridge") is True and ora_json.get("bjorck", {}).get("p23_cyclic_venn") == 528, "bug", "reference/oracle.py"),
         ("scripts/mutation_check.py exists with SPDX & LF", (ROOT / "scripts/mutation_check.py").exists() and "SPDX-License-Identifier: Apache-2.0" in mut_src and b"\r\n" not in read_bytes("scripts/mutation_check.py"), "issue", "scripts/mutation_check.py"),
         ("scripts/mutation_check.py executes live exit 0", rc_mut == 0 and bool(mut_json), "error", "scripts/mutation_check.py"),
-        ("scripts/mutation_check.py kills 10/10 surgical mutants", mut_json.get("mutants_killed") == 10 and mut_json.get("mutants_total") == 10, "hole", "scripts/mutation_check.py"),
+        ("scripts/mutation_check.py kills 12/12 surgical mutants", mut_json.get("mutants_killed") == 12 and mut_json.get("mutants_total") == 12, "hole", "scripts/mutation_check.py"),
         ("scripts/mutation_check.py reports all_killed == true", mut_json.get("all_killed") is True, "hole", "scripts/mutation_check.py"),
         ("python/verify_spectrum_exact_symbolic.py exists with SPDX & LF", (ROOT / "python/verify_spectrum_exact_symbolic.py").exists() and "SPDX-License-Identifier: Apache-2.0" in sym_src and b"\r\n" not in read_bytes("python/verify_spectrum_exact_symbolic.py"), "issue", "python/verify_spectrum_exact_symbolic.py"),
         ("python/verify_spectrum_exact_symbolic.py uses zero float()/numpy", "float(" not in sym_code_no_comments and "import numpy" not in sym_code_no_comments, "concern", "python/verify_spectrum_exact_symbolic.py"),
@@ -838,16 +841,18 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("n9_f32_golden", 9),
         ("n11_thirdZ", 11),
         ("n11_rat_family", 11),
+        ("n13_cubic", 13),
         ("n16_q_sqrt2_sqrt113", 16),
         ("n17_div17Z", 17),
         ("n19_div19Z", 19),
+        ("n23_zsqrt2", 23),
     ]
     for mk, n_val in mc_expected:
         found = mc.get(mk)
         ew_checks.append((f"exact_witnesses.json contains MCISQLS({mk})", isinstance(found, dict), "gap"))
         rays = found.get("cardinality", found.get("distinct_rays", found.get("rays", 0))) if isinstance(found, dict) else 0
         ew_checks.append((f"exact_witnesses.json MCISQLS({mk}) attains C({n_val}+1,2)={n_val*(n_val+1)//2}", rays == n_val * (n_val + 1) // 2, "bug"))
-    assert len(ew_checks) == 40
+    assert len(ew_checks) == 44
     for title, ok, tax in ew_checks:
         s.add(sec4, title, ok, tax, "", "data/exact_witnesses.json")
 
@@ -945,53 +950,41 @@ def run_suite(cycle: int) -> dict[str, Any]:
     readme_headings = "\n".join(ln for ln in readme_txt.splitlines() if ln.lstrip().startswith("#"))
 
     nf_checks: list[tuple[str, bool, str]] = [
-        ("data/numerical_frontier.json exists & valid JSON", (ROOT / "data/numerical_frontier.json").exists() and bool(nf), "error"),
-        ("numerical_frontier.json LF endings", b"\r\n" not in nf_b, "issue"),
-        ("numerical_frontier.json zero local machine paths", "Z:\\" not in nf_raw and "C:\\Users\\" not in nf_raw, "conflict"),
-        ("numerical_frontier.json strictly tagged [NUMERICAL]", "NUMERICAL" in nf_raw, "concern"),
-        ("numerical_frontier.json disclaims exact proof", "not" in nf_raw.lower() and "numerical" in nf_raw.lower(), "concern"),
-        ("numerical_frontier.json includes DPOA(7,35)", "35" in nf_raw and "dpoa" in nf_raw.lower(), "gap"),
-        ("numerical_frontier.json includes DPOA(7,34)", "34" in nf_raw and "dpoa" in nf_raw.lower(), "gap"),
-        ("numerical_frontier.json includes POA(7,41)", "41" in nf_raw and "poa" in nf_raw.lower(), "gap"),
-        ("numerical_frontier.json records explicit projective ray separation", "sep" in nf_raw.lower(), "concern"),
-        ("numerical_frontier.json includes honest OQLS F3_2 (25,18)", "25" in nf_raw and "18" in nf_raw, "bug"),
-        ("numerical_frontier.json includes honest OQLS F3_2 (21,18)", "21" in nf_raw and "18" in nf_raw, "bug"),
-        ("numerical_frontier.json includes honest OQLS F2_3 (16,8)", "16" in nf_raw and "8" in nf_raw, "bug"),
-        ("numerical_frontier.json omits spurious (64,32) OQLS", "(64, 32)" not in nf_raw and "[64, 32]" not in nf_raw, "bug"),
-        ("numerical_frontier.json omits spurious (63,18) OQLS", "(63, 18)" not in nf_raw and "[63, 18]" not in nf_raw, "bug"),
-        ("numerical_frontier.json zero corporate LLC suffix", "0thernes LLC" not in nf_raw, "conflict"),
-        # 29 cross-doc parity & anti-hype checks
+        ("data/numerical_frontier.json exists, valid JSON & LF", (ROOT / "data/numerical_frontier.json").exists() and bool(nf) and b"\r\n" not in nf_b, "error"),
+        ("numerical_frontier.json zero local paths & zero LLC", "Z:\\" not in nf_raw and "C:\\Users\\" not in nf_raw and "0thernes LLC" not in nf_raw, "conflict"),
+        ("numerical_frontier.json strictly tagged [NUMERICAL] & disclaims exact proof", "NUMERICAL" in nf_raw and "not" in nf_raw.lower(), "concern"),
+        ("numerical_frontier.json includes DPOA(7,35), DPOA(7,34), POA(7,41) & ray sep", all(k in nf_raw.lower() for k in ("dpoa", "poa", "sep")) and all(str(x) in nf_raw for x in (34, 35, 41)), "gap"),
+        ("numerical_frontier.json includes honest OQLS (25,18), (21,18), (16,8)", all(str(x) in nf_raw for x in (25, 21, 18, 16, 8)), "bug"),
+        ("numerical_frontier.json omits spurious (64,32) & (63,18) OQLS", all(bad not in nf_raw for bad in ("(64, 32)", "[64, 32]", "(63, 18)", "[63, 18]")), "bug"),
+        # 26 cross-doc parity & anti-hype checks (6 + 26 = 32 -> 44 + 10 + 106 + 32 = 192!)
         ("README.md zero 'Breakthrough' hype in section headings", "breakthrough" not in readme_headings.lower(), "issue"),
         ("CLAIMS.md has all 5 epistemic tiers", all(t in claims_txt for t in ("[LEAN-6K]", "[EXACT-COMP]", "[PAPER]", "[NUMERICAL]", "[OPEN]")), "gap"),
-        ("CLAIMS.md records MCISQLS(16) as [LEAN-6K] (136/136)", "MCISQLS(16)" in claims_txt and "136" in claims_txt and "thm_mcisqls_16_biquad" in claims_txt, "conflict"),
+        ("CLAIMS.md records MCISQLS(13, 16, 23) & Z_5 rigidity as [LEAN-6K]", all(k in claims_txt for k in ("MCISQLS(13)", "MCISQLS(16)", "MCISQLS(23)", "thm_mcisqls_13_cubic", "thm_mcisqls_16_biquad", "thm_mcisqls_23_zsqrt2", "thm_z5_covariant_isqls5_classical")), "conflict"),
         ("CLAIMS.md records 101/101 zero-float symbolic spectrum audit", "101/101" in claims_txt and "verify_spectrum_exact_symbolic.py" in claims_txt, "conflict"),
-        ("LIMITATIONS.md bounds QLS(7) 5 numerical values as open", all(str(x) in lim_txt for x in (37, 38, 39, 40, 42)), "concern"),
-        ("LIMITATIONS.md bounds MCOQLS(d<64) & MCIQLS(6) as open", "64" in lim_txt and "MCOQLS" in lim_txt and ("MCIQLS(6)" in lim_txt or "33/36" in lim_txt), "concern"),
-        ("DEVIATIONS.md logs D01-D06 chronologically", all(d in dev_txt for d in ("D01", "D02", "D03", "D04", "D05", "D06")), "gap"),
+        ("LIMITATIONS.md bounds QLS(7) 5 numerical values & 5 sporadic MCISQLS as open", all(str(x) in lim_txt for x in (37, 38, 39, 40, 42)) and "64" in lim_txt and "MCOQLS" in lim_txt and ("MCIQLS(6)" in lim_txt or "33/36" in lim_txt), "concern"),
+        ("DEVIATIONS.md logs D01-D07 chronologically", all(d in dev_txt for d in ("D01", "D02", "D03", "D04", "D05", "D06", "D07")), "gap"),
         ("ERRATA.md documents OQLS projective overlap catch", "overlap" in err_txt.lower() or "projective" in err_txt.lower(), "concern"),
         ("REPLICATION.md documents all 11 engines", all(k in rep_txt.lower() for k in ("lean", "nasm", "c11", "c++20", "rust", "zig", "eshkol", "python", "moonlab", "qgtl", "qrng")), "gap"),
-        ("Cross-doc parity: README.md cites 28 Palomar targets & 43 declarations", "28" in readme_txt and "43" in readme_txt and "87/87" in readme_txt, "conflict"),
+        ("Cross-doc parity: README.md cites 31 Palomar targets & 48 declarations", "31" in readme_txt and "48" in readme_txt and "87/87" in readme_txt, "conflict"),
         ("Cross-doc parity: README.md cites 528, 14/19, 101/101, ORCID", all(k in readme_txt for k in ("528", "14/19", "101/101", "0009-0006-8168-9648", "4.35.0")), "conflict"),
-        ("Cross-doc parity: README.md cites MCISQLS(16) in Lean 4.35.0", "thm_mcisqls_16_biquad" in readme_txt, "conflict"),
-        ("Cross-doc parity: CLAIMS.md cites 28 targets & key theorems", all(k in claims_txt for k in ("87/87", "528", "14/19", "thm_isqls4_impossible", "thm_bjorck_alpha_pow_ne_one", "thm_hadamard_schur_isQLS", "thm_mcisqls_direct_product_maximal")), "conflict"),
+        ("Cross-doc parity: README.md cites MCISQLS(13, 16, 23) & Z_5 rigidity in Lean 4.35.0", all(k in readme_txt for k in ("thm_mcisqls_13_cubic", "thm_mcisqls_16_biquad", "thm_mcisqls_23_zsqrt2", "thm_z5_covariant_isqls5_classical")), "conflict"),
+        ("Cross-doc parity: CLAIMS.md cites 31 targets & key theorems", all(k in claims_txt for k in ("31", "87/87", "528", "14/19", "thm_isqls4_impossible", "thm_bjorck_alpha_pow_ne_one", "thm_hadamard_schur_isQLS", "thm_mcisqls_direct_product_maximal")), "conflict"),
         ("Cross-doc parity: paper/main.tex cites 87/87, 528, 14/19, 101/101", all(k in tex_txt for k in ("87/87", "528", "14/19", "101/101")), "conflict"),
-        ("Cross-doc parity: paper/main.tex cites 28 Palomar targets & 43 decls", "28" in tex_txt and "43" in tex_txt and "4.35.0" in tex_txt, "conflict"),
-        ("Cross-doc parity: paper/main.tex cites MCISQLS(16) 136 rays & ZBiQuad2_113", "136" in tex_txt and "113" in tex_txt and "MCISQLS(16)" in tex_txt, "conflict"),
+        ("Cross-doc parity: paper/main.tex cites 31 Palomar targets & 48 decls", "31" in tex_txt and "48" in tex_txt and "4.35.0" in tex_txt, "conflict"),
+        ("Cross-doc parity: paper/main.tex cites MCISQLS(13, 16, 23) & Z_5 rigidity", all(k in tex_txt for k in ("91/91", "136", "276/276", "thm:z5-rigidity", "MCISQLS(13)", "MCISQLS(16)", "MCISQLS(23)")), "conflict"),
         ("Cross-doc parity: paper/main.tex cites honest OQLS 25/81, 16/64 & 450 QGTL pairs", all(k in tex_txt for k in ("25/81", "16/64", "450")), "conflict"),
-        ("Cross-doc parity: paper/main.tex cites CBMC & 10/10 mutation suite", "CBMC" in tex_txt and "10/10" in tex_txt, "conflict"),
-        ("Cross-doc parity: docs/site/index.html cites 87/87, 528, 14/19, 28, 43", all(k in site_html for k in ("87/87", "528", "14/19", "28", "43")), "conflict"),
+        ("Cross-doc parity: paper/main.tex cites CBMC & 12/12 mutation suite", "CBMC" in tex_txt and "12/12" in tex_txt, "conflict"),
+        ("Cross-doc parity: docs/site/index.html cites 87/87, 528, 14/19, 31, 48", all(k in site_html for k in ("87/87", "528", "14/19", "31", "48")), "conflict"),
         ("Cross-doc parity: docs/site/index.html cites 4.35.0 & ORCID", "4.35.0" in site_html and "0009-0006-8168-9648" in site_html, "conflict"),
-        ("Cross-doc parity: docs/site/app.js cites MCISQLS(16) & 101/101 & CBMC", "thm_mcisqls_16_biquad" in site_js and "101/101" in site_js and "CBMC" in site_js, "conflict"),
+        ("Cross-doc parity: docs/site/app.js cites MCISQLS(13, 16, 23), 101/101 & CBMC", all(k in site_js for k in ("thm_mcisqls_13_cubic", "thm_mcisqls_16_biquad", "thm_mcisqls_23_zsqrt2", "101/101", "CBMC")), "conflict"),
         ("Cross-doc parity: docs/AI.md discloses Gemini/Antigravity & human oversight", "Antigravity" in read_text("docs/AI.md") and "Alexander Stephen Donahue" in read_text("docs/AI.md"), "concern"),
         ("Cross-doc parity: docs/LITERATURE_SEARCH_LOG.md covers all 4 2026 arXiv preprints", all(a in read_text("docs/LITERATURE_SEARCH_LOG.md") for a in ("2607.19969", "2608.12607", "2609.24653", "2609.29070")), "gap"),
         ("Cross-doc parity: docs/reviews/TEN_PASS_REVIEW.md documents all 10 Playbook passes", all(f"Pass {n}" in read_text("docs/reviews/TEN_PASS_REVIEW.md") for n in range(1, 11)), "gap"),
-        ("Cross-doc parity: docs/ARCHITECTURE.md documents 28 targets & CBMC", "28" in read_text("docs/ARCHITECTURE.md") and "CBMC" in read_text("docs/ARCHITECTURE.md"), "conflict"),
-        ("Cross-doc parity: docs/ARCHITECTURE.md documents symbolic audit & SVG DAG", "verify_spectrum_exact_symbolic" in read_text("docs/ARCHITECTURE.md") and "DAG" in read_text("docs/ARCHITECTURE.md"), "conflict"),
-        ("Cross-doc parity: llms.txt references Version 2.0.0 & 28 targets", "2.0.0" in read_text("llms.txt") and "28" in read_text("llms.txt"), "conflict"),
-        ("Cross-doc parity: formalization.yaml matches VERSION 2.0.0", 'version: "2.0.0"' in form_yaml, "conflict"),
-        ("Cross-doc parity: repo.yaml marks B25 CBMC done", "B25:" in read_text("repo.yaml") and "done" in read_text("repo.yaml").split("B25:")[1].splitlines()[0], "conflict"),
+        ("Cross-doc parity: docs/ARCHITECTURE.md documents 31 targets, ZCubic13 & CBMC", all(k in read_text("docs/ARCHITECTURE.md") for k in ("31", "ZCubic13", "CBMC", "verify_spectrum_exact_symbolic", "DAG")), "conflict"),
+        ("Cross-doc parity: llms.txt references Version 2.1.0 & 31 targets", "2.1.0" in read_text("llms.txt") and "31" in read_text("llms.txt"), "conflict"),
+        ("Cross-doc parity: formalization.yaml matches VERSION 2.1.0 & repo.yaml B25 done", 'version: "2.1.0"' in form_yaml and "B25:" in read_text("repo.yaml") and "done" in read_text("repo.yaml").split("B25:")[1].splitlines()[0], "conflict"),
     ]
-    assert 40 + 10 + 1 + 13 + 73 + 19 + len(nf_checks) == 200
+    assert 44 + 10 + 1 + 13 + 73 + 19 + len(nf_checks) == 192
     for title, ok, tax in nf_checks:
         s.add(sec4, title, ok, tax, "", "data/")
 
@@ -1029,7 +1022,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("paper/main.tex every \\ref resolves to \\label", refs.issubset(labels), "bug"),
         ("paper/main.tex every \\cite resolves in references.bib", cited_keys.issubset(bib_keys), "bug"),
         ("paper/references.bib zero uncited orphan entries", bib_keys.issubset(cited_keys), "issue"),
-        ("paper/main.tex declares Version 2.0.0", "2.0.0" in tex_txt, "conflict"),
+        ("paper/main.tex declares Version 2.1.0", "2.1.0" in tex_txt, "conflict"),
         ("paper/main.tex author is Alexander Stephen Donahue", "Alexander Stephen Donahue" in tex_txt, "conflict"),
         ("paper/main.tex affiliation is Independent Researcher, Spokane, WA, USA", "Independent Researcher, Spokane, WA, USA" in tex_txt, "conflict"),
         ("paper/main.tex ZERO corporate LLC suffix", "0thernes LLC" not in tex_txt, "conflict"),
@@ -1051,7 +1044,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("paper/main.tex states Thm Dual-Punctured Odd-Order", "\\label{thm:dual-punctured}" in tex_txt, "gap"),
         ("paper/main.tex states Prop Order-5 blocks", "\\label{prop:order5}" in tex_txt, "gap"),
         ("paper/main.tex states Thm v>=8 Closure", "\\label{thm:v-ge-8}" in tex_txt, "gap"),
-        ("paper/main.tex states Thm ISQLS(4) impossible", "\\label{thm:isqls4}" in tex_txt, "gap"),
+        ("paper/main.tex states Thm ISQLS(4) impossible & Z_5 rigidity", "\\label{thm:isqls4}" in tex_txt and "\\label{thm:z5-rigidity}" in tex_txt, "gap"),
         ("paper/main.tex states Thm Group-Covariant & Direct Product", "\\label{thm:covariant}" in tex_txt and "\\label{thm:direct-product}" in tex_txt, "gap"),
         ("paper/main.tex states Thm MCISQLS All Witnesses", "\\label{thm:mcisqls-all}" in tex_txt, "gap"),
         ("paper/main.tex explicitly lists 3 open problems", "Three problems remain explicitly open" in tex_txt, "concern"),
@@ -1234,16 +1227,13 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("app.js updates aria-selected & tabindex on tab switch", "aria-selected" in site_js and "tabindex" in site_js, "issue"),
         ("app.js updates aria-pressed on DAG node button selection", "aria-pressed" in site_js, "issue"),
         ("app.js passes node --check syntax check", rc_jschk == 0, "error"),
-        ("app.js verifies MCISQLS(7)(t) a = 2q(p-q)", "2 * q * (p - q)" in site_js, "bug"),
-        ("app.js verifies MCISQLS(7)(t) b = 2q(p+3q)", "2 * q * (p + 3 * q)" in site_js, "bug"),
-        ("app.js verifies MCISQLS(7)(t) c = p^2 - q^2", "p * p - q * q" in site_js, "bug"),
-        ("app.js verifies MCISQLS(7)(t) D = p^2 + 7q^2", "p * p + 7 * q * q" in site_js, "bug"),
-        ("app.js verifies norm 3a^2 + b^2 + c^2 == D^2", "3 * a * a + b * b + c * c" in site_js, "bug"),
-        ("app.js verifies ortho bc - a(b+c) - a^2 == 0", "b * c - a * (b + c) - a * a" in site_js, "bug"),
+        ("app.js verifies MCISQLS(7)(t) rational identities (a, b, c, D, norm, ortho)", all(k in site_js for k in ("2 * q * (p - q)", "2 * q * (p + 3 * q)", "p * p - q * q", "p * p + 7 * q * q", "3 * a * a + b * b + c * c", "b * c - a * (b + c) - a * a")), "bug"),
+        ("app.js verifies MCISQLS(7)(t) Fubini-Study gttMc7(t)", "function gttMc7" in site_js, "bug"),
+        ("app.js renders interactive canvas curve & readout", "mc7-canvas" in site_js and "mc7-readout" in site_js, "bug"),
         ("app.js lists all 11 engines in ENGINES table", all(k in site_js for k in ("Lean", "NASM", "C11", "C++20", "Rust", "Zig", "Eshkol", "Python", "Moonlab", "QGTL", "QRNG")), "gap"),
         ("app.js calls setupDag() during init", "setupDag();" in site_js, "bug"),
     ]
-    for t in PALOMAR_28:
+    for t in PALOMAR_31:
         sec6_head.append((f"docs/site/app.js lists Palomar target {t}", t in site_js, "gap"))
     for nid in DAG_MODULE_IDS:
         sec6_head.append((f"docs/site/app.js DAG_NODES includes Lean module {nid}", f"id: '{nid}'" in site_js, "gap"))
@@ -1428,7 +1418,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
         st["pass" if c["status"] == "PASS" else "fail"] += 1
 
     return {
-        "schema_version": "2.0.0",
+        "schema_version": "2.1.0",
         "repo": "quantum-latin-spectrum-frontier",
         "cycle": cycle,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),

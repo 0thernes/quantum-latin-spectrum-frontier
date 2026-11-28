@@ -394,5 +394,131 @@ theorem mcisqls16_biquad_distinct136 :
       zbiquad2_113CanonFlat (znCellVecZBiQuad2_113 16 ⟨0, 0, 30, 0⟩ mat_mc16_biquad c2.1 c2.2)) :=
   strictlySorted_pairwise_ne _ cells_mc16_biquad mcisqls16_biquad_sorted
 
+/-! ### 10. `MCISQLS(13)` ($n \equiv 1 \pmod 4$) over $\frac{1}{52}\mathbb{Z}[\theta]/(\theta^3 - 11\theta^2 + 31\theta - 13)$ (`card = 91/91`) -/
+
+def checkZCubic13MCISQLS (n scale : Nat) (M : List (List ZCubic13)) : Bool :=
+  let m := n - 1
+  let s2 : ZCubic13 := ZCubic13.ofInt ((scale : Int) * (scale : Int))
+  let diagOk := (List.range m).all fun d => (M.getD d []).getD d ZCubic13.one == ZCubic13.zero
+  let symOk := (List.range m).all fun d0 =>
+    let d := d0 + 1
+    let d2 := znNeg n d
+    (List.range m).all fun r0 =>
+      let r := r0 + 1
+      if r == d then true
+      else
+        let r2 := znSub n r d
+        (M.getD (d2 - 1) []).getD (r2 - 1) ZCubic13.zero ==
+          (M.getD (d - 1) []).getD (r - 1) ZCubic13.zero
+  let orthoOk := (List.range m).all fun d1 =>
+    (List.range m).all fun d2 =>
+      let ip := ZCubic13.dot (M.getD d1 []) (M.getD d2 [])
+      if d1 == d2 then ip == s2 else ip == ZCubic13.zero
+  diagOk && symOk && orthoOk
+
+def znCellVecZCubic13 (n scale : Nat) (M : List (List ZCubic13)) (i j : Nat) : List ZCubic13 :=
+  if i == j then (List.range n).map (fun k => if k == i then ZCubic13.ofInt (scale : Int) else ZCubic13.zero)
+  else
+    let d := znSub n j i
+    (List.range n).map fun k =>
+      let r := znSub n k i
+      if r == 0 then ZCubic13.zero else (M.getD (d - 1) []).getD (r - 1) ZCubic13.zero
+
+def inv13 : List Nat := [0, 1, 7, 9, 10, 8, 11, 2, 5, 3, 4, 6, 12]
+
+def f13_cubic : List ZCubic13 := [
+  ⟨0, 0, 0⟩, ⟨0, 0, 0⟩, ⟨13, 4, -1⟩, ⟨39, -26, 3⟩, ⟨-26, 16, -2⟩, ⟨0, -10, 2⟩,
+  ⟨0, 4, 0⟩, ⟨0, 24, -4⟩, ⟨0, 4, 0⟩, ⟨0, -10, 2⟩, ⟨-26, 16, -2⟩, ⟨39, -26, 3⟩, ⟨13, 4, -1⟩
+]
+
+def mat_mc13_cubic : List (List ZCubic13) :=
+  (List.range 12).map fun d0 =>
+    let d := d0 + 1
+    let invd := inv13.getD d 0
+    (List.range 12).map fun r0 =>
+      let r := r0 + 1
+      f13_cubic.getD ((r * invd) % 13) ZCubic13.zero
+
+def cells_mc13_cubic : List (Nat × Nat) := [
+  (12,12), (11,11), (10,10), (9,9), (8,8), (7,7), (6,6), (5,5), (4,4), (3,3), (0,1), (2,2),
+  (0,11), (0,5), (0,3), (0,8), (0,2), (0,7), (0,12), (0,4), (0,10), (0,6), (0,9), (1,1),
+  (2,5), (3,9), (5,6), (7,11), (1,9), (1,3), (4,10), (7,8), (10,12), (8,11), (2,6), (4,12),
+  (2,9), (8,10), (6,10), (3,5), (4,11), (3,7), (8,9), (1,6), (1,11), (2,12), (4,5), (7,12),
+  (2,11), (3,10), (1,12), (6,7), (4,9), (5,8), (3,8), (6,12), (4,8), (9,11), (1,2), (1,7),
+  (3,6), (2,4), (5,10), (5,9), (11,12), (7,10), (3,4), (5,7), (6,11), (2,8), (3,12), (9,12),
+  (5,11), (1,10), (1,4), (9,10), (2,7), (6,8), (7,9), (10,11), (5,12), (4,6), (1,5), (1,8),
+  (8,12), (2,10), (6,9), (2,3), (4,7), (3,11), (0,0)
+]
+
+theorem mcisqls13_cubic_valid : checkZCubic13MCISQLS 13 52 mat_mc13_cubic = true := by decide
+theorem mcisqls13_cubic_upper : upperTriCheck 13 cells_mc13_cubic = true := by decide
+theorem mcisqls13_cubic_sorted :
+    isStrictlySortedBy (fun (i, j) => zcubic13CanonFlat (znCellVecZCubic13 13 52 mat_mc13_cubic i j)) cells_mc13_cubic = true := by decide
+theorem mcisqls13_cubic_distinct91 :
+    cells_mc13_cubic.Pairwise (fun c1 c2 =>
+      zcubic13CanonFlat (znCellVecZCubic13 13 52 mat_mc13_cubic c1.1 c1.2) ≠
+      zcubic13CanonFlat (znCellVecZCubic13 13 52 mat_mc13_cubic c2.1 c2.2)) :=
+  strictlySorted_pairwise_ne _ cells_mc13_cubic mcisqls13_cubic_sorted
+
+/-! ### 11. `MCISQLS(23)` ($n \equiv 3 \pmod 4$) over $\frac{1}{23}\mathbb{Z}[\sqrt{2}]$ (`card = 276/276`) -/
+
+def inv23 : List Nat := [0, 1, 12, 8, 6, 14, 4, 10, 3, 18, 7, 21, 2, 16, 5, 20, 13, 19, 9, 17, 15, 11, 22]
+
+def f23_zsqrt2 : List (ZSqrt 2) := [
+  ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -2⟩, ⟨-3, 2⟩, ⟨-3, 0⟩, ⟨3, -3⟩, ⟨1, 4⟩, ⟨3, 5⟩, ⟨-1, -2⟩, ⟨5, 0⟩,
+  ⟨7, -1⟩, ⟨-3, -2⟩, ⟨3, -2⟩, ⟨-3, -2⟩, ⟨7, -1⟩, ⟨5, 0⟩, ⟨-1, -2⟩, ⟨3, 5⟩, ⟨1, 4⟩, ⟨3, -3⟩,
+  ⟨-3, 0⟩, ⟨-3, 2⟩, ⟨1, -2⟩
+]
+
+def mat_mc23_zsqrt2 : List (List (ZSqrt 2)) :=
+  (List.range 22).map fun d0 =>
+    let d := d0 + 1
+    let invd := inv23.getD d 0
+    (List.range 22).map fun r0 =>
+      let r := r0 + 1
+      f23_zsqrt2.getD ((r * invd) % 23) ZSqrt.zero
+
+def cells_mc23_zsqrt2 : List (Nat × Nat) := [
+  (22,22), (21,21), (20,20), (19,19), (18,18), (17,17), (16,16), (15,15), (14,14), (13,13), (12,12), (11,11),
+  (10,10), (9,9), (8,8), (7,7), (6,6), (5,5), (4,4), (3,3), (0,1), (2,2), (0,12), (0,22),
+  (0,13), (0,3), (0,9), (0,4), (0,17), (0,14), (0,11), (0,8), (0,2), (0,15), (0,6), (0,21),
+  (0,16), (0,19), (0,10), (0,18), (0,20), (0,7), (0,5), (1,1), (5,10), (2,4), (11,22), (5,14),
+  (21,22), (6,12), (13,18), (15,19), (1,12), (1,2), (8,16), (10,20), (11,17), (4,8), (7,15), (9,16),
+  (9,18), (3,6), (3,13), (7,14), (19,21), (17,20), (8,19), (14,18), (15,16), (12,22), (7,8), (12,17),
+  (4,21), (14,16), (10,18), (13,20), (4,15), (5,9), (6,11), (1,21), (1,11), (2,22), (6,20), (3,10),
+  (7,9), (2,19), (5,13), (3,17), (9,19), (8,22), (16,21), (3,14), (15,18), (2,17), (4,11), (9,20),
+  (1,15), (1,20), (7,13), (4,14), (11,13), (5,6), (12,19), (3,22), (17,18), (10,12), (2,7), (6,21),
+  (5,8), (10,16), (8,11), (3,7), (4,5), (12,15), (2,14), (4,17), (6,14), (8,10), (1,7), (1,10),
+  (16,20), (9,17), (5,12), (18,19), (3,21), (6,19), (13,15), (9,21), (16,22), (11,18), (2,20), (13,22),
+  (3,16), (4,6), (11,15), (17,19), (8,13), (5,11), (11,12), (10,13), (10,15), (9,14), (10,22), (7,20),
+  (6,9), (7,22), (3,20), (12,18), (2,3), (1,22), (1,13), (1,16), (8,15), (14,21), (4,18), (2,21),
+  (5,18), (5,19), (8,12), (20,21), (14,17), (2,9), (7,16), (4,19), (6,17), (2,18), (7,11), (4,13),
+  (6,8), (14,22), (5,21), (11,14), (19,20), (9,12), (3,8), (10,21), (10,19), (2,13), (1,18), (1,9),
+  (5,22), (15,17), (12,16), (3,4), (7,17), (6,16), (15,20), (10,11), (4,12), (5,17), (3,9), (2,6),
+  (14,20), (12,13), (17,21), (13,16), (5,15), (2,16), (20,22), (14,19), (1,8), (1,3), (11,19), (7,21),
+  (7,10), (15,22), (4,9), (8,18), (6,18), (18,22), (4,10), (2,10), (3,19), (13,19), (11,16), (7,12),
+  (16,17), (1,14), (1,5), (6,15), (18,21), (12,14), (6,7), (3,15), (9,11), (8,17), (4,20), (8,20),
+  (2,5), (13,21), (9,22), (7,19), (15,21), (16,18), (11,20), (9,13), (5,7), (2,12), (8,9), (1,4),
+  (1,6), (11,21), (10,17), (17,22), (3,18), (2,8), (6,13), (5,20), (19,22), (4,16), (10,14), (14,15),
+  (3,12), (12,20), (13,14), (13,17), (6,22), (8,21), (18,20), (6,10), (5,16), (1,17), (1,19), (3,5),
+  (4,7), (16,19), (8,14), (2,11), (4,22), (7,18), (3,11), (2,15), (12,21), (9,10), (9,15), (0,0)
+]
+
+set_option maxHeartbeats 8000000 in
+theorem mcisqls23_zsqrt2_valid :
+    checkZSqrtMCISQLS 2 23 23 1 (znSub 23) (fun a _ => znNeg 23 a) mat_mc23_zsqrt2 = true := by decide
+
+theorem mcisqls23_zsqrt2_upper : upperTriCheck 23 cells_mc23_zsqrt2 = true := by decide
+
+set_option maxHeartbeats 8000000 in
+theorem mcisqls23_zsqrt2_sorted :
+    isStrictlySortedBy (fun (i, j) => zsqrtCanonFlat (groupCellVecZSqrt 2 23 23 (znSub 23) mat_mc23_zsqrt2 i j)) cells_mc23_zsqrt2 = true := by decide
+
+theorem mcisqls23_zsqrt2_distinct276 :
+    cells_mc23_zsqrt2.Pairwise (fun c1 c2 =>
+      zsqrtCanonFlat (groupCellVecZSqrt 2 23 23 (znSub 23) mat_mc23_zsqrt2 c1.1 c1.2) ≠
+      zsqrtCanonFlat (groupCellVecZSqrt 2 23 23 (znSub 23) mat_mc23_zsqrt2 c2.1 c2.2)) :=
+  strictlySorted_pairwise_ne _ cells_mc23_zsqrt2 mcisqls23_zsqrt2_sorted
+
 end
 end QlsFrontier

@@ -3,6 +3,7 @@
 
 const TARGETS = [
   ['Palomar.thm_isqls4_impossible', 'LEAN-6K', 'No ISQLS(4) exists over any PositiveDefiniteField', '[propext, Quot.sound]'],
+  ['Palomar.thm_z5_covariant_isqls5_classical', 'LEAN-6K', 'Every Z_5-covariant ISQLS(5) over any PositiveDefiniteField (incl. C) collapses strictly to classical |(3(i+j)) mod 5>', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_bjorck_non_cyclotomic', 'LEAN-6K', 'All m >= 1, k >= 1: bjorckC m k == 1 (mod m+1) != 0', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_bjorck_alpha_pow_ne_one', 'LEAN-6K', 'Literal alpha^k != 1 in any ExactScalarRing + Paley Hadamard cancellation & autocorr (p=7..31)', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_hadamard_schur_isQLS', 'LEAN-6K', 'Universal Musto-Vicary Hadamard Schur-product Phi(H1, P_pi conj(H2)) -> literal IsQLS', '[propext, Quot.sound]'],
@@ -26,34 +27,36 @@ const TARGETS = [
   ['Palomar.thm_mcisqls_9_f32_golden', 'LEAN-6K', 'MCISQLS(9) (1 mod 4) on F_3^2 over (1/6)Z[sqrt(5)] (45/45)', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_mcisqls_11_third_int', 'LEAN-6K', 'MCISQLS(11) over (1/3)Z (66/66 rays)', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_mcisqls_11_fifth_int', 'LEAN-6K', 'MCISQLS(11) over (1/5)Z (66/66 rays)', '[propext, Classical.choice, Quot.sound]'],
+  ['Palomar.thm_mcisqls_13_cubic', 'LEAN-6K', 'MCISQLS(13) (1 mod 4) over cyclic cubic (1/52)Z[theta]/(theta^3-11theta^2+31theta-13) (91/91 rays; retires sporadic n=13)', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_mcisqls_16_biquad', 'LEAN-6K', 'MCISQLS(16) (0 mod 4) over Z[sqrt(2),sqrt(113)]/(30*sqrt(113)) (136/136 rays)', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_mcisqls_17_int', 'LEAN-6K', 'MCISQLS(17) (1 mod 4) over (1/17)Z (153/153 rays)', '[propext, Classical.choice, Quot.sound]'],
   ['Palomar.thm_mcisqls_19_int', 'LEAN-6K', 'MCISQLS(19) (3 mod 4) over (1/19)Z (190/190 rays)', '[propext, Classical.choice, Quot.sound]'],
-  ['Palomar.thm_adversarial_boundary_checks', 'LEAN-6K', '7 formal adversarial boundary & tamper refutations (incl. MCISQLS(16))', '[propext, Classical.choice, Quot.sound]']
+  ['Palomar.thm_mcisqls_23_zsqrt2', 'LEAN-6K', 'MCISQLS(23) (3 mod 4) over (1/23)Z[sqrt(2)] (276/276 rays)', '[propext, Classical.choice, Quot.sound]'],
+  ['Palomar.thm_adversarial_boundary_checks', 'LEAN-6K', '8 formal adversarial boundary & tamper refutations (incl. MCISQLS(13, 16))', '[propext, Classical.choice, Quot.sound]']
 ];
 
 const DAG_NODES = [
-  { id: 'Rings', x: 20, y: 115, w: 120, h: 42, deps: [], desc: 'ExactScalarRing, PositiveDefiniteField, ExactField, ZSqrt, ZBiQuad, ZBiQuad2_113, Zeta6, intCast, ringPow.' },
+  { id: 'Rings', x: 20, y: 115, w: 120, h: 42, deps: [], desc: 'ExactScalarRing, PositiveDefiniteField, ExactField, ZSqrt, ZBiQuad, ZBiQuad2_113, ZCubic13, Zeta6, intCast, ringPow.' },
   { id: 'Definitions', x: 185, y: 45, w: 135, h: 42, deps: ['Rings'], desc: 'Literal IsQLS, IsPOA, IsISQLS, IsMCISQLS, IsMCQLS, IsComplexHadamard, schurQLS, FinAbelianGroup.' },
-  { id: 'SortedCert', x: 185, y: 185, w: 135, h: 42, deps: ['Rings'], desc: 'O(N) strictlySorted_pairwise_ne, canonSignInt, zsqrtCanonFlat, zbiquad2_113CanonFlat.' },
-  { id: 'TheoremsGeneral', x: 370, y: 30, w: 165, h: 42, deps: ['Definitions'], desc: '11 general theorems: ISQLS(4), Björck alpha^k!=1, Hadamard Schur, Dual-Punctured, Direct Product (IsMCISQLS), CP^(n-1) SameRay.' },
+  { id: 'SortedCert', x: 185, y: 185, w: 135, h: 42, deps: ['Rings'], desc: 'O(N) strictlySorted_pairwise_ne, canonSignInt, zsqrtCanonFlat, zbiquad2_113CanonFlat, zcubic13CanonFlat.' },
+  { id: 'TheoremsGeneral', x: 370, y: 30, w: 165, h: 42, deps: ['Definitions'], desc: '12 general theorems: ISQLS(4), Z_5-covariant ISQLS(5) complex rigidity, Björck alpha^k!=1, Hadamard Schur, Dual-Punctured, Direct Product (IsMCISQLS), CP^(n-1) SameRay.' },
   { id: 'WitnessesBjorck', x: 370, y: 105, w: 165, h: 42, deps: ['SortedCert'], desc: 'Paley autocorr (p=7..31), QLS(23,528), QLS(11,120), QLS(19,360), QLS(31,960), QLS(7,41), Petrescu QLS(7,45).' },
   { id: 'WitnessesOrder5', x: 370, y: 175, w: 165, h: 42, deps: ['SortedCert'], desc: 'Golden-Ratio POA(5, 20) over Z[sqrt(5)]/4 and Sparse QLS(5, 25) over Z[sqrt(6),sqrt(10)]/(2*sqrt(6)).' },
-  { id: 'WitnessesMCISQLS', x: 370, y: 240, w: 165, h: 42, deps: ['SortedCert'], desc: 'All 9 exact witnesses across 7 orders: MCISQLS(7, 8, 9, 11, 16, 17, 19) covering 0, 1, 3 (mod 4).' },
-  { id: 'NonVacuity', x: 585, y: 75, w: 145, h: 42, deps: ['TheoremsGeneral', 'WitnessesBjorck', 'WitnessesOrder5', 'WitnessesMCISQLS'], desc: '8 non-vacuity witnesses incl. RatQ : ExactField, classicalQLS2, classicalPOA2, classicalISQLS3, z3Group.' },
-  { id: 'AdversarialTests', x: 585, y: 175, w: 145, h: 42, deps: ['NonVacuity'], desc: '7 formal boundary & tamper refutations (p=3 sharp bound + tampered MCISQLS(7,8,16), POA(5), Petrescu, C_23 id perm).' },
-  { id: 'PalomarSolution', x: 770, y: 120, w: 135, h: 42, deps: ['NonVacuity', 'AdversarialTests'], desc: '28 Palomar targets checked by 6 independent kernels (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron).' }
+  { id: 'WitnessesMCISQLS', x: 370, y: 240, w: 165, h: 42, deps: ['SortedCert'], desc: 'All 11 exact witnesses across 9 orders: MCISQLS(7, 8, 9, 11, 13, 16, 17, 19, 23) covering 0, 1, 3 (mod 4).' },
+  { id: 'NonVacuity', x: 585, y: 75, w: 145, h: 42, deps: ['TheoremsGeneral', 'WitnessesBjorck', 'WitnessesOrder5', 'WitnessesMCISQLS'], desc: '9 non-vacuity witnesses incl. RatQ : ExactField, classicalQLS2, classicalPOA2, classicalISQLS3, z3Group, covCoreZ5.' },
+  { id: 'AdversarialTests', x: 585, y: 175, w: 145, h: 42, deps: ['NonVacuity'], desc: '8 formal boundary & tamper refutations (p=3 sharp bound + tampered MCISQLS(7,8,13,16), POA(5), Petrescu, C_23 id perm).' },
+  { id: 'PalomarSolution', x: 770, y: 120, w: 135, h: 42, deps: ['NonVacuity', 'AdversarialTests'], desc: '31 Palomar targets checked by 6 independent kernels (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron).' }
 ];
 
 const ENGINES = [
-  ['Lean 4.35.0 (6 kernels)', 'Formal Proof Trust Base', '28 Palomar targets, 8 non-vacuity (incl. Q), 7 adversarial (43 decls)', 'PASS (0 sorry)'],
+  ['Lean 4.35.0 (6 kernels)', 'Formal Proof Trust Base', '31 Palomar targets, 9 non-vacuity (incl. Q), 8 adversarial (48 decls)', 'PASS (0 sorry)'],
   ['x86-64 NASM Assembly', 'Exact Native Kernel', '128-bit hardware dot product + MCISQLS(7,11,17,19)', 'PASS'],
   ['ISO C11 + Fuzz + CBMC', 'Exact Verifier + BMC', 'Björck, Petrescu, POA(5), QLS(5,25), 72/72 mutants, CBMC overflow-free', 'PASS (0 warns)'],
   ['C++20 (-Werror)', 'Exact Template Rings', 'Z[sqrt(2)], Z[sqrt(5)], MCISQLS(7..19), Björck', 'PASS (0 warns)'],
   ['Rust (forbid unsafe)', 'Zero-Dep Safe Verifier', 'Björck p <= 47, MCISQLS(7..19), rational families', 'PASS (clippy clean)'],
   ['Zig', 'Zero-Dep Native Verifier', 'Björck p <= 47, MCISQLS(7..19)', 'PASS'],
   ['Eshkol', 'Exact Algebraic + Tangent', 'MCISQLS(7,11), 1681-pt curves, p=23 mod inv.', 'ESHKOL-PASS'],
-  ['Python Fraction + SymPy', 'Zero-Float Exact Oracle', '101/101 spectrum recipes (Q(i,√2,√3,√5)+POA(6,28)), 9 MCISQLS, 10/10 mutants', 'PASS'],
+  ['Python Fraction + SymPy', 'Zero-Float Exact Oracle', '101/101 spectrum recipes (Q(i,√2,√3,√5)+POA(6,28)), 11 MCISQLS (9 orders), 12/12 mutants', 'PASS'],
   ['Moonlab WASM (3-qubit)', 'Classical State-Vector Sim.', 'MCISQLS(8) + 64-op UEB + 500 entangling circuits', 'PASS (<=1.3e-15)'],
   ['QGTL diffgeo', 'Classical Fubini-Study', '36-ray CP^7 geometry + g_tt(t) curve (err 1.29e-8)', 'PASS'],
   ['QRNG C11 Mixer', 'Classical Deterministic KAT', 'Bit-exact C11 / JS-BigInt stream parity', 'PASS']

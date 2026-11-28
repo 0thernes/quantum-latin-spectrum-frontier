@@ -2,6 +2,16 @@
 
 All notable changes to this repository are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-11-27
+
+### Added
+- **Three New Machine-Checked Breakthroughs in Zero-Mathlib Lean 4.35.0 (`31` Palomar Targets, `48` Audited Declarations):**
+  - `Palomar.thm_mcisqls_13_cubic` (**Retires Sporadic Exception $n = 13$!**): Exact multiplicative-covariant `MCISQLS(13)` (`91/91` strictly distinct rays, $n \equiv 1 \pmod 4$) living in the totally-real cyclic abelian cubic ring `ZCubic13` $= \mathbb{Z}[\theta]/(\theta^3 - 11\theta^2 + 31\theta - 13)$ (discriminant $3136 = 56^2$, scaled by $52$), reducing the unresolved sporadic `MCISQLS` exceptions from 6 to 5 ($\{5, 12, 15, 20, 32\}$).
+  - `Palomar.thm_mcisqls_23_zsqrt2`: Exact multiplicative-covariant `MCISQLS(23)` (`276/276` strictly distinct rays, $n \equiv 3 \pmod 4$) over $\frac{1}{23}\mathbb{Z}[\sqrt{2}]$.
+  - `Palomar.thm_z5_covariant_isqls5_classical`: Complete complex rigidity theorem over ANY `PositiveDefiniteField` (including $\mathbb{C}$), proving that EVERY $\mathbb{Z}_5$-covariant `ISQLS(5)` core collapses strictly to the unique classical idempotent symmetric Latin square `|(3(i+j)) mod 5⟩` (cardinality 5) — ruling out non-classical $\mathbb{Z}_5$-covariant `ISQLS(5)` and `MCISQLS(5)` over $\mathbb{C}$.
+- **9th Non-Vacuity Witness & 8th Adversarial Boundary Refutation:** Added `nonvacuity_z5_classical_isqls5` (instantiating the classical $\mathbb{Z}_5$ core over `intPosDefField`) and `refute_tampered_mcisqls13_fails` (confirming single-entry tamper rejection on `ZCubic13`).
+- **Exact `QCubic13` Oracle & Expanded Mutation Suite (`12/12` Killed):** Extended `python/export_exact_witnesses.py`, `reference/oracle.py`, `scripts/mutation_check.py`, `tests/test_all.py`, `scripts/check_readme_axioms.py`, `paper/main.tex`, `docs/site/`, and `scripts/harden_3x1000.py` to cover all 31 Palomar targets, 48 axiom declarations, and 9 kernel-verified `MCISQLS` orders.
+
 ## [2.0.0] - 2026-11-27
 
 ### Added

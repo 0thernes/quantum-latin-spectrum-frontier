@@ -1831,5 +1831,389 @@ public theorem thm_real_vecs_complex_sameRay_pm1 {R : Type} (F : ExactField R) {
       exact S.neg_eq_of_add_eq_zero hp1
     intro k; rw [hcv k, hcm1, S.neg_mul, S.one_mul]
 
+/-! ## Theorem 12: Complete Rigidity of $\mathbb{Z}_5$-Covariant `ISQLS(5)` Over Any Positive-Definite Field -/
+
+/-- Concrete cyclic group $\mathbb{Z}_5$ as `FinAbelianGroup 5`. -/
+public def z5Group : FinAbelianGroup 5 where
+  zero := ⟨0, by decide⟩
+  add := fun a b => ⟨(a.val + b.val) % 5, Nat.mod_lt _ (by decide)⟩
+  neg := fun a => ⟨(5 - a.val) % 5, Nat.mod_lt _ (by decide)⟩
+  add_assoc := by decide
+  add_comm := by decide
+  zero_add := by decide
+  add_neg := by decide
+
+theorem innerProd_fin5_expand {R : Type} (S : ExactScalarRing R) (u v : Fin 5 → R) :
+    innerProd S u v =
+    S.add (S.add (S.add (S.add (S.mul (S.conj (u 0)) (v 0))
+                               (S.mul (S.conj (u 1)) (v 1)))
+                        (S.mul (S.conj (u 2)) (v 2)))
+                 (S.mul (S.conj (u 3)) (v 3)))
+          (S.mul (S.conj (u 4)) (v 4)) := by
+  unfold innerProd finSum
+  simp only [Fin.foldl_succ_last, Fin.foldl_zero, S.zero_add]
+  rfl
+
+theorem sum_two_sq_eq_zero {R : Type} (F : PositiveDefiniteField R) {a b : R}
+    (h : F.add (F.mul (F.conj a) a) (F.mul (F.conj b) b) = F.zero) :
+    a = F.zero ∧ b = F.zero := by
+  let f : Fin 2 → R := fun i => if i.val = 0 then a else b
+  have hf : Fin.foldl 2 (fun acc i => F.add acc (F.mul (F.conj (f i)) (f i))) F.zero = F.zero := by
+    simp only [Fin.foldl_succ_last, Fin.foldl_zero, F.zero_add]
+    exact h
+  have hall := F.sum_sq_eq_zero f hf
+  exact ⟨hall ⟨0, by decide⟩, hall ⟨1, by decide⟩⟩
+
+theorem conj_eq_zero_iff {R : Type} (F : PositiveDefiniteField R) {a : R} :
+    F.conj a = F.zero ↔ a = F.zero := by
+  constructor
+  · intro h
+    have h1 := congrArg F.conj h
+    rw [F.conj_invol, F.conj_zero] at h1
+    exact h1
+  · intro h; rw [h, F.conj_zero]
+
+/-- **Theorem 12 (Complete Rigidity of $\mathbb{Z}_5$-Covariant `ISQLS(5)` Over $\mathbb{C}$):**
+    Over ANY `PositiveDefiniteField F` (including $\mathbb{C}$ and $\mathbb{R}$), EVERY
+    $\mathbb{Z}_5$-covariant `ISQLS(5)` core matrix `M : Fin 5 → Fin 5 → R` satisfying the
+    standard zero-diagonal, orthonormal, and involution-symmetry hypotheses of
+    `thm_group_covariant_mcisqls` MUST collapse to the unique classical idempotent symmetric
+    Latin square `(i, j) ↦ |(3(i + j)) mod 5⟩` (cardinality 5).
+    In particular, NO non-classical $\mathbb{Z}_5$-covariant `ISQLS(5)` — and hence NO
+    $\mathbb{Z}_5$-covariant `MCISQLS(5)` — exists over $\mathbb{C}$! -/
+public theorem thm_z5_covariant_isqls5_classical {R : Type} (F : PositiveDefiniteField R)
+    (M : Fin 5 → Fin 5 → R) (eps : Fin 5 → R)
+    (h0 : ∀ d, d ≠ z5Group.zero → M d z5Group.zero = F.zero)
+    (hdiag : ∀ d, d ≠ z5Group.zero → M d d = F.zero)
+    (hortho : ∀ d1 d2, d1 ≠ z5Group.zero → d2 ≠ z5Group.zero →
+      innerProd F.toExactScalarRing (M d1) (M d2) = kronecker F.toExactScalarRing d1 d2)
+    (heps_nz : ∀ d, eps d ≠ F.zero)
+    (hsym : ∀ d r, d ≠ z5Group.zero → M (z5Group.neg d) (z5Group.sub r d) = F.mul (eps d) (M d r)) :
+    ∀ i j : Fin 5,
+      SameRay F.toExactScalarRing
+        (groupCovariantQLS F.toExactScalarRing z5Group M i j)
+        (stdBasis F.toExactScalarRing ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩) := by
+  let S := F.toExactScalarRing
+  -- Name the 6 free entries of rows 1 and 2:
+  let x : R := M 1 2
+  let y : R := M 1 3
+  let z : R := M 1 4
+  let u : R := M 2 1
+  let v : R := M 2 3
+  let w : R := M 2 4
+  have h1ne0 : (1 : Fin 5) ≠ z5Group.zero := by decide
+  have h2ne0 : (2 : Fin 5) ≠ z5Group.zero := by decide
+  have h3ne0 : (3 : Fin 5) ≠ z5Group.zero := by decide
+  have h4ne0 : (4 : Fin 5) ≠ z5Group.zero := by decide
+  -- Zero entries in rows 1..4:
+  have m10 : M 1 0 = S.zero := h0 1 h1ne0
+  have m11 : M 1 1 = S.zero := hdiag 1 h1ne0
+  have m20 : M 2 0 = S.zero := h0 2 h2ne0
+  have m22 : M 2 2 = S.zero := hdiag 2 h2ne0
+  have m30 : M 3 0 = S.zero := h0 3 h3ne0
+  have m33 : M 3 3 = S.zero := hdiag 3 h3ne0
+  have m40 : M 4 0 = S.zero := h0 4 h4ne0
+  have m44 : M 4 4 = S.zero := hdiag 4 h4ne0
+  -- Express rows 3 and 4 via symmetry from rows 2 and 1:
+  have m41 : M 4 1 = S.mul (eps 1) x := hsym 1 2 h1ne0
+  have m42 : M 4 2 = S.mul (eps 1) y := hsym 1 3 h1ne0
+  have m43 : M 4 3 = S.mul (eps 1) z := hsym 1 4 h1ne0
+  have m34 : M 3 4 = S.mul (eps 2) u := hsym 2 1 h2ne0
+  have m31 : M 3 1 = S.mul (eps 2) v := hsym 2 3 h2ne0
+  have m32 : M 3 2 = S.mul (eps 2) w := hsym 2 4 h2ne0
+  -- Extract the 2 norm equations and 6 orthogonality equations:
+  have hN1 : S.add (S.add (S.mul (S.conj x) x) (S.mul (S.conj y) y)) (S.mul (S.conj z) z) = S.one := by
+    have h := hortho 1 1 h1ne0 h1ne0
+    rw [innerProd_fin5_expand S] at h
+    simpa [kronecker, m10, m11, x, y, z, S.conj_zero, S.zero_mul, S.zero_add] using h
+  have hN2 : S.add (S.add (S.mul (S.conj u) u) (S.mul (S.conj v) v)) (S.mul (S.conj w) w) = S.one := by
+    have h := hortho 2 2 h2ne0 h2ne0
+    rw [innerProd_fin5_expand S] at h
+    simpa [kronecker, m20, m22, u, v, w, S.conj_zero, S.zero_mul, S.zero_add, S.add_zero] using h
+  have h12 : S.add (S.mul (S.conj y) v) (S.mul (S.conj z) w) = S.zero := by
+    have h := hortho 1 2 h1ne0 h2ne0
+    rw [innerProd_fin5_expand S] at h
+    simpa [kronecker, m10, m11, m20, m22, y, z, v, w, S.conj_zero, S.zero_mul, S.mul_zero, S.zero_add] using h
+  have h14 : S.add (S.mul (S.conj x) y) (S.mul (S.conj y) z) = S.zero := by
+    have h := hortho 1 4 h1ne0 h4ne0
+    rw [innerProd_fin5_expand S] at h
+    have h' : S.mul (eps 1) (S.add (S.mul (S.conj x) y) (S.mul (S.conj y) z)) = S.zero := by
+      have h0' : S.add (S.mul (S.conj x) (S.mul (eps 1) y)) (S.mul (S.conj y) (S.mul (eps 1) z)) = S.zero := by
+        simpa [kronecker, m10, m11, m40, m44, m42, m43, x, y, z, S.conj_zero, S.zero_mul, S.mul_zero, S.zero_add, S.add_zero] using h
+      rw [S.left_distrib]
+      have ha : S.mul (eps 1) (S.mul (S.conj x) y) = S.mul (S.conj x) (S.mul (eps 1) y) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 1) (S.conj x), S.mul_assoc]
+      have hb : S.mul (eps 1) (S.mul (S.conj y) z) = S.mul (S.conj y) (S.mul (eps 1) z) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 1) (S.conj y), S.mul_assoc]
+      rw [ha, hb]; exact h0'
+    exact (F.mul_eq_zero _ _ h').resolve_left (heps_nz 1)
+  have h13 : S.add (S.mul (S.conj x) w) (S.mul (S.conj z) u) = S.zero := by
+    have h := hortho 1 3 h1ne0 h3ne0
+    rw [innerProd_fin5_expand S] at h
+    have h' : S.mul (eps 2) (S.add (S.mul (S.conj x) w) (S.mul (S.conj z) u)) = S.zero := by
+      have h0' : S.add (S.mul (S.conj x) (S.mul (eps 2) w)) (S.mul (S.conj z) (S.mul (eps 2) u)) = S.zero := by
+        simpa [kronecker, m10, m11, m30, m33, m32, m34, x, z, w, u, S.conj_zero, S.zero_mul, S.mul_zero, S.zero_add, S.add_zero] using h
+      rw [S.left_distrib]
+      have ha : S.mul (eps 2) (S.mul (S.conj x) w) = S.mul (S.conj x) (S.mul (eps 2) w) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 2) (S.conj x), S.mul_assoc]
+      have hb : S.mul (eps 2) (S.mul (S.conj z) u) = S.mul (S.conj z) (S.mul (eps 2) u) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 2) (S.conj z), S.mul_assoc]
+      rw [ha, hb]; exact h0'
+    exact (F.mul_eq_zero _ _ h').resolve_left (heps_nz 2)
+  have h23 : S.add (S.mul (S.conj u) v) (S.mul (S.conj w) u) = S.zero := by
+    have h := hortho 2 3 h2ne0 h3ne0
+    rw [innerProd_fin5_expand S] at h
+    have h' : S.mul (eps 2) (S.add (S.mul (S.conj u) v) (S.mul (S.conj w) u)) = S.zero := by
+      have h0' : S.add (S.mul (S.conj u) (S.mul (eps 2) v)) (S.mul (S.conj w) (S.mul (eps 2) u)) = S.zero := by
+        simpa [kronecker, m20, m22, m30, m33, m31, m34, u, v, w, S.conj_zero, S.zero_mul, S.mul_zero, S.zero_add, S.add_zero] using h
+      rw [S.left_distrib]
+      have ha : S.mul (eps 2) (S.mul (S.conj u) v) = S.mul (S.conj u) (S.mul (eps 2) v) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 2) (S.conj u), S.mul_assoc]
+      have hb : S.mul (eps 2) (S.mul (S.conj w) u) = S.mul (S.conj w) (S.mul (eps 2) u) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 2) (S.conj w), S.mul_assoc]
+      rw [ha, hb]; exact h0'
+    exact (F.mul_eq_zero _ _ h').resolve_left (heps_nz 2)
+  have h24 : S.add (S.mul (S.conj u) x) (S.mul (S.conj v) z) = S.zero := by
+    have h := hortho 2 4 h2ne0 h4ne0
+    rw [innerProd_fin5_expand S] at h
+    have h' : S.mul (eps 1) (S.add (S.mul (S.conj u) x) (S.mul (S.conj v) z)) = S.zero := by
+      have h0' : S.add (S.mul (S.conj u) (S.mul (eps 1) x)) (S.mul (S.conj v) (S.mul (eps 1) z)) = S.zero := by
+        simpa [kronecker, m20, m22, m40, m44, m41, m43, u, v, x, z, S.conj_zero, S.zero_mul, S.mul_zero, S.zero_add, S.add_zero] using h
+      rw [S.left_distrib]
+      have ha : S.mul (eps 1) (S.mul (S.conj u) x) = S.mul (S.conj u) (S.mul (eps 1) x) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 1) (S.conj u), S.mul_assoc]
+      have hb : S.mul (eps 1) (S.mul (S.conj v) z) = S.mul (S.conj v) (S.mul (eps 1) z) := by
+        rw [← S.mul_assoc, S.mul_comm (eps 1) (S.conj v), S.mul_assoc]
+      rw [ha, hb]; exact h0'
+    exact (F.mul_eq_zero _ _ h').resolve_left (heps_nz 1)
+  have h34 : S.add (S.mul (S.conj v) x) (S.mul (S.conj w) y) = S.zero := by
+    have h := hortho 3 4 h3ne0 h4ne0
+    rw [innerProd_fin5_expand S] at h
+    have h0' : S.add (S.mul (S.conj (S.mul (eps 2) v)) (S.mul (eps 1) x))
+                     (S.mul (S.conj (S.mul (eps 2) w)) (S.mul (eps 1) y)) = S.zero := by
+      simpa [kronecker, m30, m33, m40, m44, m31, m32, m41, m42, v, w, x, y, S.conj_zero, S.zero_mul, S.mul_zero, S.zero_add, S.add_zero] using h
+    have hfac : S.mul (S.mul (S.conj (eps 2)) (eps 1)) (S.add (S.mul (S.conj v) x) (S.mul (S.conj w) y)) = S.zero := by
+      rw [S.left_distrib]
+      have ha : S.mul (S.mul (S.conj (eps 2)) (eps 1)) (S.mul (S.conj v) x) =
+                S.mul (S.conj (S.mul (eps 2) v)) (S.mul (eps 1) x) := by
+        rw [S.conj_mul, S.mul_assoc (S.conj (eps 2)) (eps 1), ← S.mul_assoc (eps 1) (S.conj v) x,
+            S.mul_comm (eps 1) (S.conj v), S.mul_assoc (S.conj v) (eps 1) x, ← S.mul_assoc]
+      have hb : S.mul (S.mul (S.conj (eps 2)) (eps 1)) (S.mul (S.conj w) y) =
+                S.mul (S.conj (S.mul (eps 2) w)) (S.mul (eps 1) y) := by
+        rw [S.conj_mul, S.mul_assoc (S.conj (eps 2)) (eps 1), ← S.mul_assoc (eps 1) (S.conj w) y,
+            S.mul_comm (eps 1) (S.conj w), S.mul_assoc (S.conj w) (eps 1) y, ← S.mul_assoc]
+      rw [ha, hb]; exact h0'
+    have hce_nz : S.mul (S.conj (eps 2)) (eps 1) ≠ S.zero := by
+      intro hcz
+      cases F.mul_eq_zero _ _ hcz with
+      | inl h1 => exact heps_nz 2 ((conj_eq_zero_iff F).mp h1)
+      | inr h2 => exact heps_nz 1 h2
+    exact (F.mul_eq_zero _ _ hfac).resolve_left hce_nz
+  -- Helper: x = y = z = 0 is impossible from hN1
+  have hxyz_ne : ¬ (x = S.zero ∧ y = S.zero ∧ z = S.zero) := by
+    rintro ⟨hx, hy, hz⟩
+    rw [hx, hy, hz, S.mul_zero, S.zero_add, S.zero_add] at hN1
+    exact F.one_ne_zero hN1.symm
+  -- Step A: Prove w = 0!
+  have hw0 : w = S.zero := by
+    by_cases hw : w = S.zero
+    · exact hw
+    · exfalso
+      -- Conjugate h34: v * conj(x) + w * conj(y) = 0, so v * conj(x) = -(w * conj(y))
+      have h34c : S.add (S.mul v (S.conj x)) (S.mul w (S.conj y)) = S.zero := by
+        have hc := congrArg S.conj h34
+        rw [S.conj_add, S.conj_mul, S.conj_mul, S.conj_invol, S.conj_invol, S.conj_zero] at hc
+        exact hc
+      have hvx : S.mul v (S.conj x) = S.neg (S.mul w (S.conj y)) := by
+        rw [S.add_comm] at h34c
+        exact S.neg_eq_of_add_eq_zero h34c
+      -- Multiply h12 by conj(x) and substitute hvx => w * (conj(z)*conj(x) - conj(y)^2) = 0
+      have hm12 : S.mul w (S.add (S.mul (S.conj z) (S.conj x)) (S.neg (S.mul (S.conj y) (S.conj y)))) = S.zero := by
+        have h1 : S.mul (S.conj x) (S.add (S.mul (S.conj y) v) (S.mul (S.conj z) w)) = S.zero := by
+          rw [h12, S.mul_zero]
+        rw [S.left_distrib] at h1
+        have t1 : S.mul (S.conj x) (S.mul (S.conj y) v) = S.mul w (S.neg (S.mul (S.conj y) (S.conj y))) := by
+          rw [S.mul_comm (S.conj x), S.mul_assoc (S.conj y) v (S.conj x), hvx, S.mul_neg, S.mul_neg,
+              S.mul_comm (S.conj y) (S.mul w (S.conj y)), S.mul_assoc]
+        have t2 : S.mul (S.conj x) (S.mul (S.conj z) w) = S.mul w (S.mul (S.conj z) (S.conj x)) := by
+          rw [S.mul_comm (S.conj x), S.mul_assoc (S.conj z) w (S.conj x),
+              S.mul_comm w (S.conj x), ← S.mul_assoc, S.mul_comm (S.mul (S.conj z) (S.conj x)) w]
+        rw [t1, t2, S.add_comm, ← S.left_distrib] at h1
+        exact h1
+      have hczx : S.mul (S.conj z) (S.conj x) = S.mul (S.conj y) (S.conj y) := by
+        have hdiff := (F.mul_eq_zero _ _ hm12).resolve_left hw
+        have hneg := S.neg_eq_of_add_eq_zero hdiff
+        have hneg2 := congrArg S.neg hneg
+        rw [S.neg_neg, S.neg_neg] at hneg2
+        exact hneg2.symm
+      have hxz : S.mul x z = S.mul y y := by
+        have hc := congrArg S.conj hczx
+        rw [S.conj_mul, S.conj_mul, S.conj_invol, S.conj_invol, S.conj_invol, S.mul_comm z x] at hc
+        exact hc
+      -- Multiply h14 by y => (|x|^2 + |y|^2) * z = 0!
+      have hm14 : S.mul (S.add (S.mul (S.conj x) x) (S.mul (S.conj y) y)) z = S.zero := by
+        have h1 : S.mul y (S.add (S.mul (S.conj x) y) (S.mul (S.conj y) z)) = S.zero := by
+          rw [h14, S.mul_zero]
+        rw [S.left_distrib] at h1
+        have t1 : S.mul y (S.mul (S.conj x) y) = S.mul (S.mul (S.conj x) x) z := by
+          rw [S.mul_comm y (S.mul (S.conj x) y), S.mul_assoc (S.conj x) y y, ← hxz, ← S.mul_assoc]
+        have t2 : S.mul y (S.mul (S.conj y) z) = S.mul (S.mul (S.conj y) y) z := by
+          rw [← S.mul_assoc, S.mul_comm y (S.conj y)]
+        rw [t1, t2, ← S.right_distrib] at h1
+        exact h1
+      cases F.mul_eq_zero _ _ hm14 with
+      | inl hxy0 =>
+        have ⟨hx0, hy0⟩ := sum_two_sq_eq_zero F hxy0
+        rw [hy0, S.conj_zero, S.zero_mul, S.zero_add] at h12
+        have hz0 : z = S.zero := (conj_eq_zero_iff F).mp ((F.mul_eq_zero _ _ h12).resolve_right hw)
+        exact hxyz_ne ⟨hx0, hy0, hz0⟩
+      | inr hz0 =>
+        rw [hz0, S.mul_zero] at hxz
+        have hy0 : y = S.zero := by
+          cases F.mul_eq_zero y y hxz.symm with
+          | inl h => exact h
+          | inr h => exact h
+        rw [hz0, S.conj_zero, S.zero_mul, S.add_zero] at h13
+        have hx0 : x = S.zero := (conj_eq_zero_iff F).mp ((F.mul_eq_zero _ _ h13).resolve_right hw)
+        exact hxyz_ne ⟨hx0, hy0, hz0⟩
+  -- Step B: Plug w = 0 into h23, h13, h12, h34 to force v = 0, x = 0, z = 0, u ≠ 0, y ≠ 0!
+  rw [hw0, S.conj_zero, S.zero_mul, S.add_zero] at h23
+  rw [hw0, S.mul_zero, S.zero_add] at h13
+  rw [hw0, S.mul_zero, S.add_zero] at h12
+  rw [hw0, S.conj_zero, S.zero_mul, S.add_zero] at h34
+  have hv0 : v = S.zero := by
+    cases F.mul_eq_zero _ _ h23 with
+    | inl hcu =>
+      exfalso
+      have hu0 : u = S.zero := (conj_eq_zero_iff F).mp hcu
+      have hv_ne : v ≠ S.zero := by
+        intro hvz
+        rw [hu0, hvz, hw0, S.mul_zero, S.zero_add, S.zero_add] at hN2
+        exact F.one_ne_zero hN2.symm
+      have hy0 : y = S.zero := (conj_eq_zero_iff F).mp ((F.mul_eq_zero _ _ h12).resolve_right hv_ne)
+      have hx0 : x = S.zero := (F.mul_eq_zero _ _ h34).resolve_left (fun h => hv_ne ((conj_eq_zero_iff F).mp h))
+      rw [hu0, S.conj_zero, S.zero_mul, S.zero_add] at h24
+      have hz0 : z = S.zero := (F.mul_eq_zero _ _ h24).resolve_left (fun h => hv_ne ((conj_eq_zero_iff F).mp h))
+      exact hxyz_ne ⟨hx0, hy0, hz0⟩
+    | inr hvz => exact hvz
+  have hu_ne : u ≠ S.zero := by
+    intro hu0
+    rw [hu0, hv0, hw0, S.mul_zero, S.zero_add, S.zero_add] at hN2
+    exact F.one_ne_zero hN2.symm
+  have hz0 : z = S.zero := (conj_eq_zero_iff F).mp ((F.mul_eq_zero _ _ h13).resolve_right hu_ne)
+  rw [hv0, S.conj_zero, S.zero_mul, S.add_zero] at h24
+  have hx0 : x = S.zero := (F.mul_eq_zero _ _ h24).resolve_left (fun h => hu_ne ((conj_eq_zero_iff F).mp h))
+  have hy_ne : y ≠ S.zero := by
+    intro hy0
+    exact hxyz_ne ⟨hx0, hy0, hz0⟩
+  -- Step C: Show every cell (i, j) is SameRay to stdBasis |(3(i+j)) mod 5⟩!
+  intro i j
+  by_cases hij : i = j
+  · subst hij
+    refine ⟨S.one, F.one_ne_zero, fun k => ?_⟩
+    simp only [groupCovariantQLS, ↓reduceIte]
+    have hidx : (⟨(3 * (i.val + i.val)) % 5, Nat.mod_lt _ (by decide)⟩ : Fin 5) = i := by
+      apply Fin.ext; dsimp; omega
+    rw [hidx]
+    exact (S.one_mul _).symm
+  · let d : Fin 5 := z5Group.sub j i
+    have hd_ne0 : d ≠ z5Group.zero := by
+      intro hd0
+      apply hij
+      have h1 : (j.val + (5 - i.val) % 5) % 5 = 0 := congrArg Fin.val hd0
+      apply Fin.ext; omega
+    -- Case split on d ∈ {1, 2, 3, 4}:
+    have hcases : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 := by
+      have hv : d.val ≠ 0 := fun h => hd_ne0 (Fin.ext h)
+      have hlt := d.isLt
+      rcases (by omega : d.val = 1 ∨ d.val = 2 ∨ d.val = 3 ∨ d.val = 4) with h | h | h | h
+      · exact Or.inl (Fin.ext h)
+      · exact Or.inr (Or.inl (Fin.ext h))
+      · exact Or.inr (Or.inr (Or.inl (Fin.ext h)))
+      · exact Or.inr (Or.inr (Or.inr (Fin.ext h)))
+    have hcell : ∀ k : Fin 5, groupCovariantQLS S z5Group M i j k = M d (z5Group.sub k i) := by
+      intro k; simp only [groupCovariantQLS, hij, ↓reduceIte, d]
+    rcases hcases with hd1 | hd2 | hd3 | hd4
+    · -- d = 1: M 1 has sole nonzero entry y at r = 3
+      refine ⟨y, hy_ne, fun k => ?_⟩
+      rw [hcell k, hd1]
+      have hiff : z5Group.sub k i = 3 ↔ k = ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := by
+        have hdj : (j.val + (5 - i.val) % 5) % 5 = 1 := congrArg Fin.val hd1
+        simp only [Fin.ext_iff, z5Group, FinAbelianGroup.sub]; omega
+      by_cases hk : z5Group.sub k i = 3
+      · rw [hk, hiff.mp hk, stdBasis]; simp only [↓reduceIte]; exact (S.mul_one y).symm
+      · have hkne : k ≠ ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := mt hiff.mpr hk
+        rw [stdBasis]; simp only [hkne, ↓reduceIte]
+        change M 1 (z5Group.sub k i) = S.mul y S.zero
+        rw [S.mul_zero]
+        have hr := (z5Group.sub k i).isLt
+        have hrv : (z5Group.sub k i).val ≠ 3 := fun h => hk (Fin.ext h)
+        rcases (by omega : (z5Group.sub k i).val = 0 ∨ (z5Group.sub k i).val = 1 ∨ (z5Group.sub k i).val = 2 ∨ (z5Group.sub k i).val = 4) with h | h | h | h
+        · have heq : z5Group.sub k i = 0 := Fin.ext h; rw [heq]; exact m10
+        · have heq : z5Group.sub k i = 1 := Fin.ext h; rw [heq]; exact m11
+        · have heq : z5Group.sub k i = 2 := Fin.ext h; rw [heq]; exact hx0
+        · have heq : z5Group.sub k i = 4 := Fin.ext h; rw [heq]; exact hz0
+    · -- d = 2: M 2 has sole nonzero entry u at r = 1
+      refine ⟨u, hu_ne, fun k => ?_⟩
+      rw [hcell k, hd2]
+      have hiff : z5Group.sub k i = 1 ↔ k = ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := by
+        have hdj : (j.val + (5 - i.val) % 5) % 5 = 2 := congrArg Fin.val hd2
+        simp only [Fin.ext_iff, z5Group, FinAbelianGroup.sub]; omega
+      by_cases hk : z5Group.sub k i = 1
+      · rw [hk, hiff.mp hk, stdBasis]; simp only [↓reduceIte]; exact (S.mul_one u).symm
+      · have hkne : k ≠ ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := mt hiff.mpr hk
+        rw [stdBasis]; simp only [hkne, ↓reduceIte]
+        change M 2 (z5Group.sub k i) = S.mul u S.zero
+        rw [S.mul_zero]
+        have hr := (z5Group.sub k i).isLt
+        have hrv : (z5Group.sub k i).val ≠ 1 := fun h => hk (Fin.ext h)
+        rcases (by omega : (z5Group.sub k i).val = 0 ∨ (z5Group.sub k i).val = 2 ∨ (z5Group.sub k i).val = 3 ∨ (z5Group.sub k i).val = 4) with h | h | h | h
+        · have heq : z5Group.sub k i = 0 := Fin.ext h; rw [heq]; exact m20
+        · have heq : z5Group.sub k i = 2 := Fin.ext h; rw [heq]; exact m22
+        · have heq : z5Group.sub k i = 3 := Fin.ext h; rw [heq]; exact hv0
+        · have heq : z5Group.sub k i = 4 := Fin.ext h; rw [heq]; exact hw0
+    · -- d = 3: M 3 has sole nonzero entry eps 2 * u at r = 4
+      have hcu_ne : S.mul (eps 2) u ≠ S.zero := fun h =>
+        (F.mul_eq_zero _ _ h).elim (heps_nz 2) hu_ne
+      refine ⟨S.mul (eps 2) u, hcu_ne, fun k => ?_⟩
+      rw [hcell k, hd3]
+      have hiff : z5Group.sub k i = 4 ↔ k = ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := by
+        have hdj : (j.val + (5 - i.val) % 5) % 5 = 3 := congrArg Fin.val hd3
+        simp only [Fin.ext_iff, z5Group, FinAbelianGroup.sub]; omega
+      by_cases hk : z5Group.sub k i = 4
+      · rw [hk, hiff.mp hk, stdBasis]; simp only [↓reduceIte]; rw [m34]; exact (S.mul_one _).symm
+      · have hkne : k ≠ ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := mt hiff.mpr hk
+        rw [stdBasis]; simp only [hkne, ↓reduceIte]
+        change M 3 (z5Group.sub k i) = S.mul (S.mul (eps 2) u) S.zero
+        rw [S.mul_zero]
+        have hr := (z5Group.sub k i).isLt
+        have hrv : (z5Group.sub k i).val ≠ 4 := fun h => hk (Fin.ext h)
+        rcases (by omega : (z5Group.sub k i).val = 0 ∨ (z5Group.sub k i).val = 1 ∨ (z5Group.sub k i).val = 2 ∨ (z5Group.sub k i).val = 3) with h | h | h | h
+        · have heq : z5Group.sub k i = 0 := Fin.ext h; rw [heq]; exact m30
+        · have heq : z5Group.sub k i = 1 := Fin.ext h; rw [heq, m31, hv0, S.mul_zero]
+        · have heq : z5Group.sub k i = 2 := Fin.ext h; rw [heq, m32, hw0, S.mul_zero]
+        · have heq : z5Group.sub k i = 3 := Fin.ext h; rw [heq]; exact m33
+    · -- d = 4: M 4 has sole nonzero entry eps 1 * y at r = 2
+      have hcy_ne : S.mul (eps 1) y ≠ S.zero := fun h =>
+        (F.mul_eq_zero _ _ h).elim (heps_nz 1) hy_ne
+      refine ⟨S.mul (eps 1) y, hcy_ne, fun k => ?_⟩
+      rw [hcell k, hd4]
+      have hiff : z5Group.sub k i = 2 ↔ k = ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := by
+        have hdj : (j.val + (5 - i.val) % 5) % 5 = 4 := congrArg Fin.val hd4
+        simp only [Fin.ext_iff, z5Group, FinAbelianGroup.sub]; omega
+      by_cases hk : z5Group.sub k i = 2
+      · rw [hk, hiff.mp hk, stdBasis]; simp only [↓reduceIte]; rw [m42]; exact (S.mul_one _).symm
+      · have hkne : k ≠ ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩ := mt hiff.mpr hk
+        rw [stdBasis]; simp only [hkne, ↓reduceIte]
+        change M 4 (z5Group.sub k i) = S.mul (S.mul (eps 1) y) S.zero
+        rw [S.mul_zero]
+        have hr := (z5Group.sub k i).isLt
+        have hrv : (z5Group.sub k i).val ≠ 2 := fun h => hk (Fin.ext h)
+        rcases (by omega : (z5Group.sub k i).val = 0 ∨ (z5Group.sub k i).val = 1 ∨ (z5Group.sub k i).val = 3 ∨ (z5Group.sub k i).val = 4) with h | h | h | h
+        · have heq : z5Group.sub k i = 0 := Fin.ext h; rw [heq]; exact m40
+        · have heq : z5Group.sub k i = 1 := Fin.ext h; rw [heq, m41, hx0, S.mul_zero]
+        · have heq : z5Group.sub k i = 3 := Fin.ext h; rw [heq, m43, hz0, S.mul_zero]
+        · have heq : z5Group.sub k i = 4 := Fin.ext h; rw [heq]; exact m44
+
 end
 end QlsFrontier

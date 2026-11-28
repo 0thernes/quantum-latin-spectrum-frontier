@@ -7,7 +7,7 @@ public import QlsFrontier
 /-!
 # Statement-Only Headline Challenge Definitions (`Challenge.lean`)
 
-Exports all 28 headline theorem statement abbreviations (`Stmt_*`) verified by the
+Exports all 31 headline theorem statement abbreviations (`Stmt_*`) verified by the
 6-kernel Palomar Comparator (`comparator.json`). Kept well under Palomar's strict
 1,000-line / 100 KiB limit.
 -/
@@ -21,6 +21,19 @@ open QlsFrontier
 abbrev Stmt_isqls4_impossible : Prop :=
   ∀ {R : Type} (F : PositiveDefiniteField R) (Q : Fin 4 → Fin 4 → Fin 4 → R),
     ¬ IsISQLS F.toExactScalarRing Q
+
+abbrev Stmt_z5_covariant_isqls5_classical : Prop :=
+  ∀ {R : Type} (F : PositiveDefiniteField R) (M : Fin 5 → Fin 5 → R) (eps : Fin 5 → R),
+    (∀ d, d ≠ z5Group.zero → M d z5Group.zero = F.zero) →
+    (∀ d, d ≠ z5Group.zero → M d d = F.zero) →
+    (∀ d1 d2, d1 ≠ z5Group.zero → d2 ≠ z5Group.zero →
+      innerProd F.toExactScalarRing (M d1) (M d2) = kronecker F.toExactScalarRing d1 d2) →
+    (∀ d, eps d ≠ F.zero) →
+    (∀ d r, d ≠ z5Group.zero → M (z5Group.neg d) (z5Group.sub r d) = F.mul (eps d) (M d r)) →
+    ∀ i j : Fin 5,
+      SameRay F.toExactScalarRing
+        (groupCovariantQLS F.toExactScalarRing z5Group M i j)
+        (stdBasis F.toExactScalarRing ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩)
 
 abbrev Stmt_bjorck_non_cyclotomic : Prop :=
   ∀ (m : Nat), m ≥ 1 → ∀ (k : Nat), k ≥ 1 →
@@ -183,6 +196,13 @@ abbrev Stmt_mcisqls_11_fifth_int : Prop :=
   upperTriCheck 11 cells_mc11_fifth = true ∧
   cells_mc11_fifth.Pairwise (fun c1 c2 => canonSignInt (znCellVecInt 11 5 mat_mc11_fifth c1.1 c1.2) ≠ canonSignInt (znCellVecInt 11 5 mat_mc11_fifth c2.1 c2.2))
 
+abbrev Stmt_mcisqls_13_cubic : Prop :=
+  checkZCubic13MCISQLS 13 52 mat_mc13_cubic = true ∧
+  upperTriCheck 13 cells_mc13_cubic = true ∧
+  cells_mc13_cubic.Pairwise (fun c1 c2 =>
+    zcubic13CanonFlat (znCellVecZCubic13 13 52 mat_mc13_cubic c1.1 c1.2) ≠
+    zcubic13CanonFlat (znCellVecZCubic13 13 52 mat_mc13_cubic c2.1 c2.2))
+
 abbrev Stmt_mcisqls_16_biquad : Prop :=
   checkZBiQuad2_113MCISQLS 16 101700 (-1) mat_mc16_biquad = true ∧
   upperTriCheck 16 cells_mc16_biquad = true ∧
@@ -200,6 +220,13 @@ abbrev Stmt_mcisqls_19_int : Prop :=
   upperTriCheck 19 cells_mc19 = true ∧
   cells_mc19.Pairwise (fun c1 c2 => canonSignInt (znCellVecInt 19 19 mat_mc19 c1.1 c1.2) ≠ canonSignInt (znCellVecInt 19 19 mat_mc19 c2.1 c2.2))
 
+abbrev Stmt_mcisqls_23_zsqrt2 : Prop :=
+  checkZSqrtMCISQLS 2 23 23 1 (znSub 23) (fun a _ => znNeg 23 a) mat_mc23_zsqrt2 = true ∧
+  upperTriCheck 23 cells_mc23_zsqrt2 = true ∧
+  cells_mc23_zsqrt2.Pairwise (fun c1 c2 =>
+    zsqrtCanonFlat (groupCellVecZSqrt 2 23 23 (znSub 23) mat_mc23_zsqrt2 c1.1 c1.2) ≠
+    zsqrtCanonFlat (groupCellVecZSqrt 2 23 23 (znSub 23) mat_mc23_zsqrt2 c2.1 c2.2))
+
 abbrev Stmt_adversarial_boundary_checks : Prop :=
   ((bjorckCD 0 3).1 = 0 ∧ (bjorckCD 0 3).2 = 1) ∧
   checkZnIntMCISQLS 7 2 tampered_mc7_half = false ∧
@@ -208,7 +235,8 @@ abbrev Stmt_adversarial_boundary_checks : Prop :=
   Zeta6.hermDot (petrescuCol 0) ((petrescuCol 1).set 1 (Zeta6.powMod6 2)) ≠ Zeta6.zero ∧
   (bjorckSig 23 (List.range 23) 0 0 = bjorckSig 23 (List.range 23) 1 1 ∧
    bjorckSig 23 (List.range 23) 0 0 = bjorckSig 23 (List.range 23) 22 22) ∧
-  checkZBiQuad2_113MCISQLS 16 101700 (-1) tampered_mc16_biquad = false
+  checkZBiQuad2_113MCISQLS 16 101700 (-1) tampered_mc16_biquad = false ∧
+  checkZCubic13MCISQLS 13 52 tampered_mc13_cubic = false
 
 end
 end Challenge
