@@ -270,7 +270,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("comparator.json sets solution_module=PalomarSolution", comp.get("solution_module") == "PalomarSolution", "bug", str(comp.get("solution_module")), "lean/comparator.json"),
         ("comparator.json lists exact 31 canonical Palomar targets", isinstance(theorems_list, list) and len(theorems_list) == 31 and set(theorems_list) == {f"Palomar.{t}" for t in PALOMAR_31}, "conflict", f"len={len(theorems_list)}", "lean/comparator.json"),
         ("comparator.json enforces strict 3 permitted axioms & empty definition_names", set(comp.get("permitted_axioms", [])) == {"propext", "Classical.choice", "Quot.sound"} and comp.get("definition_names") == [], "hole", str(comp.get("permitted_axioms")), "lean/comparator.json"),
-        ("formalization.yaml present with valid Palomar v2.1.0 metadata", all(k in form_yaml for k in ("targets_count: 31", "audited_declarations_count: 48", "leanprover/lean4:v4.35.0", "mathlib_dependency: false", "ai_authorship: false")), "gap", "", "formalization.yaml"),
+        ("formalization.yaml present with valid Palomar v0.4 / v2.1.0 metadata", all(k in form_yaml for k in ('version: "v0.4"', 'release_version: "2.1.0"', "sorry_count: 0", "leanprover/lean4:v4.35.0", "mathlib_dependency: false", "ai_authorship: false")), "gap", "", "formalization.yaml"),
         ("lean/Challenge.lean compact & human-auditable (<=1000 lines, <100 KiB)", 0 < len(ch_lines) <= 1000 and ch_size < 102400, "concern", f"lines={len(ch_lines)}, bytes={ch_size}", "lean/Challenge.lean"),
         ("lean/PalomarChallenge.lean compact (< 80 non-empty lines)", 0 < len(pc_nonempty) < 80, "concern", f"lines={len(pc_nonempty)}", "lean/PalomarChallenge.lean"),
         ("lean/lake-manifest.json present with empty packages list", (ROOT / "lean/lake-manifest.json").exists() and lm.get("packages") == [], "gap", str(lm.get("packages")), "lean/lake-manifest.json"),
@@ -982,7 +982,7 @@ def run_suite(cycle: int) -> dict[str, Any]:
         ("Cross-doc parity: docs/reviews/TEN_PASS_REVIEW.md documents all 10 Playbook passes", all(f"Pass {n}" in read_text("docs/reviews/TEN_PASS_REVIEW.md") for n in range(1, 11)), "gap"),
         ("Cross-doc parity: docs/ARCHITECTURE.md documents 31 targets, ZCubic13 & CBMC", all(k in read_text("docs/ARCHITECTURE.md") for k in ("31", "ZCubic13", "CBMC", "verify_spectrum_exact_symbolic", "DAG")), "conflict"),
         ("Cross-doc parity: llms.txt references Version 2.1.0 & 31 targets", "2.1.0" in read_text("llms.txt") and "31" in read_text("llms.txt"), "conflict"),
-        ("Cross-doc parity: formalization.yaml matches VERSION 2.1.0 & repo.yaml B25 done", 'version: "2.1.0"' in form_yaml and "B25:" in read_text("repo.yaml") and "done" in read_text("repo.yaml").split("B25:")[1].splitlines()[0], "conflict"),
+        ("Cross-doc parity: formalization.yaml matches VERSION 2.1.0 & repo.yaml B25 done", 'release_version: "2.1.0"' in form_yaml and 'version: "v0.4"' in form_yaml and "B25:" in read_text("repo.yaml") and "done" in read_text("repo.yaml").split("B25:")[1].splitlines()[0], "conflict"),
     ]
     assert 44 + 10 + 1 + 13 + 73 + 19 + len(nf_checks) == 192
     for title, ok, tax in nf_checks:

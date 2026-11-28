@@ -2,7 +2,7 @@
   "schema_version": "2.1.0",
   "repo": "quantum-latin-spectrum-frontier",
   "cycle": 3,
-  "timestamp_utc": "2026-11-28T04:35:41.503405+00:00",
+  "timestamp_utc": "2026-11-28T04:41:48.304152+00:00",
   "total_checks": 1000,
   "unique_titles": 1000,
   "passed": 1000,
@@ -168,7 +168,7 @@
     {
       "id": "H0012",
       "section": "Lean 4.35.0 Formalization",
-      "title": "formalization.yaml present with valid Palomar v2.1.0 metadata",
+      "title": "formalization.yaml present with valid Palomar v0.4 / v2.1.0 metadata",
       "status": "PASS",
       "taxonomy": null,
       "target": "formalization.yaml",
@@ -9027,7 +9027,7 @@
       "title": "Live RFC 3161 (.tsr) & Bitcoin OTS (.ots) verification + negative tamper test PASS",
       "status": "PASS",
       "taxonomy": null,
-      "target": "[PASS] TSR OK (SHA-256 c972aa0b081109a1..., 5995 bytes)\n  [PASS] OTS OK (SHA-256 c972aa0b081109a1..., 3 calendar attestations, 810 bytes)\n  [PASS] Negative tamp",
+      "target": "[PASS] TSR OK (SHA-256 c972aa0b081109a1..., 5995 bytes)\n  [PASS] OTS OK (SHA-256 c972aa0b081109a1..., 3 calendar attestations, 845 bytes)\n  [PASS] Negative tamp",
       "detail": ""
     },
     {

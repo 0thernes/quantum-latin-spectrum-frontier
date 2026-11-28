@@ -27,10 +27,18 @@ def find_tectonic() -> str:
 
 def main() -> None:
     tectonic = find_tectonic()
-    pdf_src = PAPER / "build" / "main.pdf"
-    bbl_src = PAPER / "build" / "main.bbl"
-    assert pdf_src.exists(), f"Missing {pdf_src}; run tectonic first"
-    assert bbl_src.exists(), f"Missing {bbl_src}; run tectonic --keep-intermediates first"
+    build_dir = PAPER / "build"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    # Always compile paper/main.tex freshly so dist/ PDF and main.bbl can never go stale
+    subprocess.run(
+        [tectonic, "-X", "compile", str(PAPER / "main.tex"), "--outdir", str(build_dir), "--keep-intermediates", "--keep-logs"],
+        cwd=str(ROOT),
+        check=True,
+    )
+    pdf_src = build_dir / "main.pdf"
+    bbl_src = build_dir / "main.bbl"
+    assert pdf_src.exists(), f"Missing {pdf_src}; tectonic compile failed"
+    assert bbl_src.exists(), f"Missing {bbl_src}; tectonic --keep-intermediates failed"
 
     pdf_dst = DIST / "Donahue_2026_Quantum_Latin_Spectrum_Frontier.pdf"
     shutil.copy2(pdf_src, pdf_dst)
