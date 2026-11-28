@@ -44,6 +44,13 @@ classification:
     - "03B35"
 
 sources:
+  - title: "Exact Closure of the Quantum Latin Square Cardinality Spectrum (v >= 8) and Resolution of MCISQLS(n) Across All Congruence Classes Modulo 4"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://github.com/0thernes/quantum-latin-spectrum-frontier"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Original preprint (0TH-2026-023, v2.1.0) presenting and formalizing the closed-form constructions, non-existence, rigidity, and direct-product theorems."
   - title: "On the cardinality of quantum Latin squares"
     authors:
       - "Zhang"
@@ -51,8 +58,8 @@ sources:
       - "Cao"
     id: "https://arxiv.org/abs/2607.19969"
     type: "paper"
-    relationship: "solves-open-problem"
-    note: "Closes 87/87 open QLS(v) cardinality spectrum cases for all v >= 8 (including QLS(23, 528), 13/13 at v=9, 73/73 at v=11) plus 14/19 exact at v=7; 5 cases {37..40, 42} at v=7 remain numerical/open."
+    relationship: "other"
+    note: "Poses open QLS(v) cardinality spectrum problems resolved here: closes 87/87 open cases for all v >= 8 (including QLS(23, 528), 13/13 at v=9, 73/73 at v=11) plus 14/19 exact at v=7; 5 cases {37..40, 42} at v=7 remain numerical/open."
   - title: "Punctured orthonormal arrays and quantum Latin squares"
     authors:
       - "Das"
@@ -67,8 +74,8 @@ sources:
       - "Cao"
     id: "https://arxiv.org/abs/2609.24653"
     type: "paper"
-    relationship: "solves-open-problem"
-    note: "Resolves all three open congruence classes n == 0, 1, 3 (mod 4) via 9 kernel-verified MCISQLS orders {7,8,9,11,13,16,17,19,23}, unrestricted maximal-cardinality direct product, ISQLS(4) impossibility, and Z_5-covariant ISQLS(5) complex rigidity."
+    relationship: "other"
+    note: "Poses open MCISQLS(n) problems across congruence classes n == 0, 1, 3 (mod 4) resolved here via 9 kernel-verified orders {7,8,9,11,13,16,17,19,23}, unrestricted maximal-cardinality direct product, ISQLS(4) impossibility, and Z_5-covariant ISQLS(5) complex rigidity."
   - title: "Orthogonal quantum Latin squares of maximal cardinality"
     authors:
       - "Lv"
