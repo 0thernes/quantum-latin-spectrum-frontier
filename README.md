@@ -35,6 +35,8 @@ This repository resolves two interlocked open-problem families from the July–S
    - Verified across **Lean 4.35.0 (6 kernels), x86-64 NASM 128-bit Assembly, ISO C11 (+ 100k fuzz, 72/72 C mutants & CBMC bounded model checking), C++20, `#![forbid(unsafe_code)]` Rust, Zig, Eshkol, Python exact `Fraction` oracle (+ 12/12 surgical mutation kill), Moonlab 3-qubit WASM (64-operator UEB + 500 entangling circuits), QGTL Fubini–Study geometry ($g_{tt}$ max err $1.29 \times 10^{-8}$), and C11/JS-BigInt QRNG mixers**.
    - **Strict Epistemic Labelling:** Moonlab, QGTL, QRNG, and Eshkol stages are classical CPU computations outside the Lean 4 proof trust base; no quantum hardware is claimed.
 
+For orders 9 and 11, the 13 and 73 individual recipes are checked in exact algebraic number fields by [the symbolic verifier](python/verify_spectrum_exact_symbolic.py). Lean checks the structural decomposition and selected building blocks, including the order-23 witness. At order 7 the values 37, 38, 39, 40 and 42 have numerical evidence only. [Proof coverage](LIMITATIONS.md)
+
 ---
 
 ## Verbatim Lean 4.35.0 Kernel Axiom Audit (`lean/VerifyAxioms.lean`)
