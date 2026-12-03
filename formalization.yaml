@@ -27,9 +27,13 @@ project:
     (1/23)Z[sqrt(2)]). Paired with zero-float symbolic verification of all 101/101 exact
     spectrum recipes (87/87 for v >= 8 + 14/19 at v = 7) and 10 additional polyglot engines.
   authors:
-    - "Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-    - "Alexander Stephen Donahue (@0thernes, 0_0@0thernes.art, ORCID: 0009-0006-8168-9648)"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
 
 classification:
@@ -49,38 +53,38 @@ sources:
       - "Alexander Stephen Donahue"
     id: "https://github.com/0thernes/quantum-latin-spectrum-frontier"
     type: "original-proof"
-    relationship: "formalizes"
-    note: "Original preprint (0TH-2026-023, v2.1.0) presenting and formalizing the closed-form constructions, non-existence, rigidity, and direct-product theorems."
-  - title: "On the cardinality of quantum Latin squares"
+    relationship: "other"
+    note: "Original independent research preprint (0TH-2026-023, v2.1.0; Independent Researcher, Spokane, WA, USA) presenting and formalizing the closed-form constructions, non-existence, rigidity, and direct-product theorems."
+  - title: "On the possible cardinalities of quantum Latin squares"
     authors:
-      - "Zhang"
-      - "Lv"
-      - "Cao"
+      - "Yuyuan Zhang"
+      - "Mingzhen Lv"
+      - "Haitao Cao"
     id: "https://arxiv.org/abs/2607.19969"
     type: "paper"
     relationship: "other"
     note: "Poses open QLS(v) cardinality spectrum problems resolved here: closes 87/87 open cases for all v >= 8 (including QLS(23, 528), 13/13 at v=9, 73/73 at v=11) plus 14/19 exact at v=7; 5 cases {37..40, 42} at v=7 remain numerical/open."
-  - title: "Punctured orthonormal arrays and quantum Latin squares"
+  - title: "A Quantum Latin Square of Order Six with Cardinality 29"
     authors:
-      - "Das"
-      - "Kumar"
+      - "Aishwarya P. Das"
+      - "Durgesh Kumar"
     id: "https://arxiv.org/abs/2608.12607"
     type: "paper"
     relationship: "background"
     note: "POA(6, 28) building block re-verified symbolically in SymPy and combined with rational rotation W_R to close QLS(11, 108)."
-  - title: "Maximal idempotent symmetric quantum Latin squares"
+  - title: "Symmetric Quantum Latin Squares with Maximal Cardinality"
     authors:
-      - "Zhang"
-      - "Cao"
+      - "Yiwen Zhang"
+      - "Haitao Cao"
     id: "https://arxiv.org/abs/2609.24653"
     type: "paper"
     relationship: "other"
     note: "Poses open MCISQLS(n) problems across congruence classes n == 0, 1, 3 (mod 4) resolved here via 9 kernel-verified orders {7,8,9,11,13,16,17,19,23}, unrestricted maximal-cardinality direct product, ISQLS(4) impossibility, and Z_5-covariant ISQLS(5) complex rigidity."
-  - title: "Orthogonal quantum Latin squares of maximal cardinality"
+  - title: "Orthogonal Quantum Latin Squares with Maximal Cardinality from Full-Rank Factorizations"
     authors:
-      - "Lv"
-      - "Zhang"
-      - "Cao"
+      - "Mingzhen Lv"
+      - "Yuyuan Zhang"
+      - "Haitao Cao"
     id: "https://arxiv.org/abs/2609.29070"
     type: "paper"
     relationship: "background"
@@ -105,7 +109,7 @@ status:
 automation:
   methods:
     - method: "manual"
-      notes: "Alexander Stephen Donahue directed problem selection, formal statement fidelity audits, non-vacuity and adversarial checks, epistemic boundary enforcement, and final publication review. ai_authorship: false."
+      notes: "Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA) directed problem selection, formal statement fidelity audits, non-vacuity and adversarial checks, epistemic boundary enforcement, and final publication review. ai_authorship: false."
     - method: "agent"
       models:
         - "Gemini (Antigravity)"

@@ -33,7 +33,7 @@ abbrev Stmt_z5_covariant_isqls5_classical : Prop :=
     ∀ i j : Fin 5,
       SameRay F.toExactScalarRing
         (groupCovariantQLS F.toExactScalarRing z5Group M i j)
-        (stdBasis F.toExactScalarRing ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (by decide)⟩)
+        (stdBasis F.toExactScalarRing ⟨(3 * (i.val + j.val)) % 5, Nat.mod_lt _ (Nat.zero_lt_succ 4)⟩)
 
 abbrev Stmt_bjorck_non_cyclotomic : Prop :=
   ∀ (m : Nat), m ≥ 1 → ∀ (k : Nat), k ≥ 1 →
@@ -133,31 +133,31 @@ abbrev Stmt_mcisqls11_rational_family : Prop :=
 abbrev Stmt_bjorck_p23_card_528 : Prop :=
   isPerm 23 perm_p23_528 = true ∧
   reps_p23_528.length = 528 ∧
-  reps_p23_528.all (fun (i, j) => i < 23 && j < 23) = true ∧
+  reps_p23_528.all (fun c => c.1 < 23 && c.2 < 23) = true ∧
   reps_p23_528.Pairwise (fun c1 c2 => bjorckSig 23 perm_p23_528 c1.1 c1.2 ≠ bjorckSig 23 perm_p23_528 c2.1 c2.2)
 
 abbrev Stmt_bjorck_p11_p19_p31_cyclic_venn : Prop :=
   (isPerm 11 perm_p11_120 = true ∧ reps_p11_120.length = 120 ∧
-   reps_p11_120.all (fun (i, j) => i < 11 && j < 11) = true ∧
+   reps_p11_120.all (fun c => c.1 < 11 && c.2 < 11) = true ∧
    reps_p11_120.Pairwise (fun c1 c2 => bjorckSig 11 perm_p11_120 c1.1 c1.2 ≠ bjorckSig 11 perm_p11_120 c2.1 c2.2)) ∧
   (isPerm 19 perm_p19_360 = true ∧ reps_p19_360.length = 360 ∧
-   reps_p19_360.all (fun (i, j) => i < 19 && j < 19) = true ∧
+   reps_p19_360.all (fun c => c.1 < 19 && c.2 < 19) = true ∧
    reps_p19_360.Pairwise (fun c1 c2 => bjorckSig 19 perm_p19_360 c1.1 c1.2 ≠ bjorckSig 19 perm_p19_360 c2.1 c2.2)) ∧
   (isPerm 31 perm_p31_960 = true ∧ reps_p31_960.length = 960 ∧
-   reps_p31_960.all (fun (i, j) => i < 31 && j < 31) = true ∧
+   reps_p31_960.all (fun c => c.1 < 31 && c.2 < 31) = true ∧
    reps_p31_960.Pairwise (fun c1 c2 => bjorckSig 31 perm_p31_960 c1.1 c1.2 ≠ bjorckSig 31 perm_p31_960 c2.1 c2.2))
 
 abbrev Stmt_bjorck_p7_card_41 : Prop :=
   isPerm 7 perm_p7_41 = true ∧
   reps_p7_41.length = 41 ∧
-  reps_p7_41.all (fun (i, j) => i < 7 && j < 7) = true ∧
+  reps_p7_41.all (fun c => c.1 < 7 && c.2 < 7) = true ∧
   reps_p7_41.Pairwise (fun c1 c2 => bjorckSig 7 perm_p7_41 c1.1 c1.2 ≠ bjorckSig 7 perm_p7_41 c2.1 c2.2)
 
 abbrev Stmt_petrescu_p7_card_45 : Prop :=
   checkPetrescuHadamard = true ∧
   isPerm 7 petrescuPerm = true ∧
   reps_petrescu_45.length = 45 ∧
-  reps_petrescu_45.all (fun (i, j) => i < 7 && j < 7) = true ∧
+  reps_petrescu_45.all (fun c => c.1 < 7 && c.2 < 7) = true ∧
   reps_petrescu_45.Pairwise (fun c1 c2 => petrescuRaySig c1.1 c1.2 ≠ petrescuRaySig c2.1 c2.2)
 
 abbrev Stmt_golden_poa5_card_20 : Prop :=

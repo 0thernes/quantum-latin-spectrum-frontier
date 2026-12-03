@@ -367,8 +367,8 @@ public def bjorckCD (m : Nat) : Nat → Int × Int
   | 0 => (0, 1)
   | 1 => (1, 0)
   | k + 1 =>
-    let (c, d) := bjorckCD m k
-    (-(2 * (m : Int) + 1) * c + ((m : Int) + 1) * d, -((m : Int) + 1) * c)
+    let p := bjorckCD m k
+    (-(2 * (m : Int) + 1) * p.1 + ((m : Int) + 1) * p.2, -((m : Int) + 1) * p.1)
 
 /-- **Modular Invariant:** For ALL `m ≥ 1` and ALL `k ≥ 1`, `bjorckCD m k` has
     first coordinate `≡ 1 (mod m + 1)`, hence is strictly nonzero! -/
