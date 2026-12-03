@@ -67,8 +67,8 @@ abbrev Stmt_dual_punctured_odd_order : Prop :=
     (P : (i j : Fin m) → i ≠ j → Fin (m - 1) → R)
     (Q1 Q2 : Fin m → Fin m → Fin m → R),
     IsQLS S A → IsPOA S m P → IsQLS S Q1 → IsQLS S Q2 →
-    (∀ j : Fin m, Q1 ⟨0, by omega⟩ j = stdBasis S j) →
-    (∀ j : Fin m, Q2 ⟨0, by omega⟩ j = stdBasis S j) →
+    (∀ j : Fin m, Q1 ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm⟩ j = stdBasis S j) →
+    (∀ j : Fin m, Q2 ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm⟩ j = stdBasis S j) →
     IsQLS S (dualPuncturedBlock S m hm A P Q1 Q2)
 
 abbrev Stmt_dual_punctured_subspaces_disjoint : Prop :=

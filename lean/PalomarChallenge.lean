@@ -302,20 +302,24 @@ public def dualPuncturedBlock {R : Type} (S : ExactScalarRing R) (m : Nat) (hm :
           A ⟨i.val, hi⟩ ⟨j.val, hj⟩ ⟨k.val, hk⟩
         else S.zero
       else
-        if _hk : k.val < m - 1 then S.zero
+        if hk : k.val < m - 1 then S.zero
         else
-          Q1 ⟨i.val + 1, by omega⟩ ⟨j.val - (m - 1), by omega⟩ ⟨k.val - (m - 1), by omega⟩
+          Q1 ⟨i.val + 1, Nat.lt_of_lt_of_eq (Nat.add_lt_add_right hi 1) (Nat.sub_add_cancel (Nat.le_of_succ_le hm))⟩
+             ⟨j.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hj) j.isLt⟩
+             ⟨k.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hk) k.isLt⟩
     else
       if hj : j.val < m - 1 then
-        if _hk : k.val < m - 1 then S.zero
+        if hk : k.val < m - 1 then S.zero
         else
-          Q2 ⟨j.val + 1, by omega⟩ ⟨i.val - (m - 1), by omega⟩ ⟨k.val - (m - 1), by omega⟩
+          Q2 ⟨j.val + 1, Nat.lt_of_lt_of_eq (Nat.add_lt_add_right hj 1) (Nat.sub_add_cancel (Nat.le_of_succ_le hm))⟩
+             ⟨i.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hi) i.isLt⟩
+             ⟨k.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hk) k.isLt⟩
       else
-        let im : Fin m := ⟨i.val - (m - 1), by omega⟩
-        let jm : Fin m := ⟨j.val - (m - 1), by omega⟩
+        let im : Fin m := ⟨i.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hi) i.isLt⟩
+        let jm : Fin m := ⟨j.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hj) j.isLt⟩
         if hij : im = jm then
-          if _hk : k.val < m - 1 then S.zero
-          else stdBasis S jm ⟨k.val - (m - 1), by omega⟩
+          if hk : k.val < m - 1 then S.zero
+          else stdBasis S jm ⟨k.val - (m - 1), Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hk) k.isLt⟩
         else
           if hk : k.val < m - 1 then
             P im jm hij ⟨k.val, hk⟩
@@ -677,8 +681,8 @@ abbrev Stmt_dual_punctured_odd_order : Prop :=
     (P : (i j : Fin m) → i ≠ j → Fin (m - 1) → R)
     (Q1 Q2 : Fin m → Fin m → Fin m → R),
     IsQLS S A → IsPOA S m P → IsQLS S Q1 → IsQLS S Q2 →
-    (∀ j : Fin m, Q1 ⟨0, by omega⟩ j = stdBasis S j) →
-    (∀ j : Fin m, Q2 ⟨0, by omega⟩ j = stdBasis S j) →
+    (∀ j : Fin m, Q1 ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm⟩ j = stdBasis S j) →
+    (∀ j : Fin m, Q2 ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm⟩ j = stdBasis S j) →
     IsQLS S (dualPuncturedBlock S m hm A P Q1 Q2)
 abbrev Stmt_dual_punctured_subspaces_disjoint : Prop :=
   ∀ {R : Type} (F : PositiveDefiniteField R) {a b : Nat} (u v : Fin (a + b) → R),
