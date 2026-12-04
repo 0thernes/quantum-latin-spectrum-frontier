@@ -9,23 +9,35 @@ project:
     Zero-Mathlib Lean 4.35.0 formalization (31 Palomar Comparator targets, 9 non-vacuity
     witnesses including the exact quotient division field RatQ : ExactField and classical
     Z_5 core, and 8 adversarial boundary refutations = 48 audited declarations strictly
-    within [propext, Classical.choice, Quot.sound]) proving: (1) universal Musto-Vicary
-    Hadamard Schur-product IsQLS, literal Björck non-cyclotomic alpha_p^k != 1 and exact
-    Paley autocorrelation cancellation (p in {7,11,19,23,31}), deterministic cyclic-Venn
-    QLS(23,528) closing all v >= 12 plus QLS(p, p^2-1) for p in {11,19,31}, Björck
-    QLS(7,41), Petrescu BH(7,6) QLS(7,45), Dual-Punctured Odd-Order Decomposition on
-    C^(m-1) (+) C^m with subspace ray disjointness, Golden-Ratio POA(5,20), and Sparse
-    QLS(5,25); (2) exact impossibility of ISQLS(4) over any PositiveDefiniteField,
-    complete complex rigidity of Z_5-covariant ISQLS(5) over any PositiveDefiniteField
-    (forcing classical cardinality 5), Group-Translation Covariant reduction, unrestricted
-    maximal-cardinality Quantum Direct Product IsMCISQLS(nm) for all n, m >= 1 over any
-    ExactField, CP^(n-1) equal-norm real-ray equivalence bridge, infinite 1-parameter
-    rational families MCISQLS(7)(t) and MCISQLS(11)(t), and all 9 exact closed-form
-    MCISQLS(n) orders n in {7, 8, 9, 11, 13, 16, 17, 19, 23} (11 witnesses, including
-    cyclic abelian cubic MCISQLS(13) over Z[theta]/(theta^3 - 11*theta^2 + 31*theta - 13)
-    retiring sporadic exception n=13, biquadratic MCISQLS(16), and MCISQLS(23) over
-    (1/23)Z[sqrt(2)]). Paired with zero-float symbolic verification of all 101/101 exact
-    spectrum recipes (87/87 for v >= 8 + 14/19 at v = 7) and 10 additional polyglot engines.
+    within [propext, Classical.choice, Quot.sound]) structured into four explicitly
+    scoped layers: (1) Nine unconditional structural theorems directly over IsQLS, IsPOA,
+    IsISQLS, IsMCISQLS, IsComplexHadamard, and SameRay: Musto-Vicary Hadamard Schur-product
+    IsQLS, Dual-Punctured Odd-Order IsQLS on C^(m-1) (+) C^m and subspace ray disjointness,
+    ISQLS(4) impossibility over any PositiveDefiniteField, complete complex rigidity of
+    Z_5-covariant ISQLS(5) over any PositiveDefiniteField (forcing classical cardinality 5),
+    Group-Translation Covariant IsISQLS reduction, unrestricted Quantum Direct Product
+    (IsISQLS and maximal-cardinality IsMCISQLS(nm) for all n, m >= 1 over any ExactField),
+    and the CP^(n-1) equal-norm real-ray +-1 equivalence bridge; (2) Two conditional
+    algebraic Björck declarations (thm_bjorck_non_cyclotomic, thm_bjorck_alpha_pow_ne_one)
+    proving the recurrence invariant c_k != 0, c_k % (m+1) = 1 and proving alpha^k != 1
+    conditionally under explicit quadratic-equation and Z-linear-independence hypotheses
+    on (1, alpha) (plus trace cancellation and Paley autocorrelation checks for
+    p in {7,11,19,23,31}; proving linear independence for the concrete complex root alpha_p
+    lies outside the compared Lean declarations); (3) Two supporting polynomial identity
+    declarations (thm_mcisqls7_rational_family, thm_mcisqls11_rational_family) certifying
+    integer norm and orthogonality identities over (p, q) in Z^2 without constructing full
+    IsMCISQLS arrays, proving maximality, excluding (p, q) = (0, 0), or proving infinitude
+    of distinct families inside the compared statements; and (4) Seventeen finite signature
+    and algebraic-ring certificate declarations (Björck p in {7,11,19,23,31} and Petrescu
+    p=7 phase-exponent signature checks, Boolean orthogonality/distinctness checkers for
+    POA(5,20) and QLS(5,25), and 11 order-specific finite ring certificates for
+    n in {7, 8, 9, 11, 13, 16, 17, 19, 23} over Z, Z[sqrt(2)], Z[sqrt(5)], ZCubic13, and
+    ZBiQuad2_113) plus 1 adversarial boundary target: Lean certifies these finite signatures
+    and ring-level checker computations, while connecting them to constructed Hilbert-space
+    QLS/POA arrays, SameRay ray cardinalities, and IsMCISQLS over the ambient exact number
+    fields relies on a separate mathematical bridge outside the compared Lean statements.
+    Paired with zero-float symbolic verification of all 101/101 exact spectrum recipes
+    (87/87 for v >= 8 + 14/19 at v = 7) and 10 additional polyglot engines outside Lean.
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -52,9 +64,39 @@ sources:
     authors:
       - "Alexander Stephen Donahue"
     id: "https://github.com/0thernes/quantum-latin-spectrum-frontier"
-    type: "original-proof"
+    type: "preprint"
     relationship: "other"
-    note: "Original independent research preprint (0TH-2026-023, v2.1.0; Independent Researcher, Spokane, WA, USA) presenting and formalizing the closed-form constructions, non-existence, rigidity, and direct-product theorems."
+    note: "Independent research preprint (0TH-2026-023, v2.1.0; Independent Researcher, Spokane, WA, USA) accompanying this formalization, presenting the original structural theorems, non-existence/rigidity proofs, supporting rational-family identities, and finite algebraic certificates."
+  - title: "Quantum Latin squares and unitary error bases"
+    authors:
+      - "Benjamin Musto"
+      - "Jamie Vicary"
+    id: "https://doi.org/10.26421/QIC16.15-16-4"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Also arXiv:1504.02715. Introduces quantum Latin squares and the Hadamard Schur-product QLS construction formalized directly in thm_hadamard_schur_isQLS and IsQLS."
+  - title: "Functions of Modulus 1 on Z_n Whose Fourier Transforms Have Constant Modulus, and 'Cyclic n-Roots'"
+    authors:
+      - "Göran Björck"
+    id: "https://doi.org/10.1007/978-94-009-0665-5_10"
+    type: "paper"
+    relationship: "adapts"
+    note: "Introduces the circulant Björck unimodular / complex Hadamard sequences adapted in the conditional algebraic power/recurrence theorems (thm_bjorck_non_cyclotomic, thm_bjorck_alpha_pow_ne_one) and finite phase-signature certificates (thm_bjorck_p23_card_528, thm_bjorck_p11_p19_p31_cyclic_venn, thm_bjorck_p7_card_41)."
+  - title: "Existence of continuous families of complex Hadamard matrices of certain prime dimensions and related results"
+    authors:
+      - "Mihai Petrescu"
+    id: "https://openalex.org/W2409041780"
+    type: "thesis"
+    relationship: "adapts"
+    note: "Ph.D. dissertation, University of California, Los Angeles (UCLA), 1997. Introduces the order-7 complex Hadamard family containing the Butson-type matrix P_7(0) / BH(7,6) adapted in the finite Zeta6 Hadamard and phase-signature certificate thm_petrescu_p7_card_45."
+  - title: "A Concise Guide to Complex Hadamard Matrices"
+    authors:
+      - "Wojciech Tadej"
+      - "Karol Życzkowski"
+    id: "https://doi.org/10.1007/s11080-006-8220-2"
+    type: "paper"
+    relationship: "background"
+    note: "Also arXiv:quant-ph/0512154. Catalogs the Björck C_p and Petrescu P_7(0) complex Hadamard matrices used as building blocks."
   - title: "On the possible cardinalities of quantum Latin squares"
     authors:
       - "Yuyuan Zhang"
@@ -63,7 +105,7 @@ sources:
     id: "https://arxiv.org/abs/2607.19969"
     type: "paper"
     relationship: "other"
-    note: "Poses open QLS(v) cardinality spectrum problems resolved here: closes 87/87 open cases for all v >= 8 (including QLS(23, 528), 13/13 at v=9, 73/73 at v=11) plus 14/19 exact at v=7; 5 cases {37..40, 42} at v=7 remain numerical/open."
+    note: "Poses open QLS(v) cardinality spectrum problems addressed by our structural theorems (thm_dual_punctured_odd_order, thm_dual_punctured_subspaces_disjoint), finite signature/checker certificates in Lean, and zero-float symbolic verification of 87/87 open cases for v >= 8 plus 14/19 exact at v = 7 (5 cases {37..40, 42} at v = 7 remain numerical/open)."
   - title: "A Quantum Latin Square of Order Six with Cardinality 29"
     authors:
       - "Aishwarya P. Das"
@@ -71,15 +113,15 @@ sources:
     id: "https://arxiv.org/abs/2608.12607"
     type: "paper"
     relationship: "background"
-    note: "POA(6, 28) building block re-verified symbolically in SymPy and combined with rational rotation W_R to close QLS(11, 108)."
+    note: "POA(6, 28) building block re-verified symbolically in SymPy outside Lean and combined with rational rotation W_R to close QLS(11, 108)."
   - title: "Symmetric Quantum Latin Squares with Maximal Cardinality"
     authors:
       - "Yiwen Zhang"
       - "Haitao Cao"
     id: "https://arxiv.org/abs/2609.24653"
     type: "paper"
-    relationship: "other"
-    note: "Poses open MCISQLS(n) problems across congruence classes n == 0, 1, 3 (mod 4) resolved here via 9 kernel-verified orders {7,8,9,11,13,16,17,19,23}, unrestricted maximal-cardinality direct product, ISQLS(4) impossibility, and Z_5-covariant ISQLS(5) complex rigidity."
+    relationship: "adapts"
+    note: "Poses open MCISQLS(n) problems across n == 0, 1, 3 (mod 4) and establishes an odd-order direct product (Lemma 4.5); generalized unconditionally for all n, m >= 1 in thm_mcisqls_direct_product_maximal, paired with ISQLS(4) impossibility, Z_5-covariant ISQLS(5) rigidity, supporting rational-family polynomial identities, and 11 finite ring certificates across 9 orders."
   - title: "Orthogonal Quantum Latin Squares with Maximal Cardinality from Full-Rank Factorizations"
     authors:
       - "Mingzhen Lv"
@@ -93,12 +135,23 @@ sources:
 status:
   scope: >-
     Zero-Mathlib Lean 4.35.0 formalization of 31 Palomar Comparator targets (48 audited
-    declarations) across all 6 independent proof kernels (lean, leanchecker-paranoid,
-    lean4lean, nanoda, con-leche, con-ron). Lean toolchain: leanprover/lean4:v4.35.0;
-    comparator config: lean/comparator.json (PalomarChallenge -> PalomarSolution);
-    mathlib_dependency: false. Open boundaries explicitly preserved: QLS(7) {37..40, 42}
-    (numerical only), 5 sporadic MCISQLS exceptions {5, 12, 15, 20, 32}, non-symmetric
-    MCIQLS(6), and MCOQLS(d < 64).
+    declarations). Lean toolchain: leanprover/lean4:v4.35.0; comparator config:
+    lean/comparator.json (PalomarChallenge -> PalomarSolution); mathlib_dependency: false.
+    Exact verification boundary of the 31 compared declarations: (a) 9 structural theorems
+    directly prove IsQLS, IsISQLS, IsMCISQLS, SameRay, ISQLS(4) impossibility, and
+    Z_5-covariant ISQLS(5) classical rigidity; (b) thm_bjorck_non_cyclotomic and
+    thm_bjorck_alpha_pow_ne_one are conditional algebraic results assuming Z-linear
+    independence of (1, alpha) rather than proving irrationality of concrete complex alpha_p;
+    (c) thm_mcisqls7_rational_family and thm_mcisqls11_rational_family prove supporting
+    integer polynomial norm/orthogonality identities rather than full IsMCISQLS
+    constructions, maximality, non-zero denominator exclusion, or infinitude of distinct
+    families; (d) the 6 finite QLS/POA targets and 11 order-specific MCISQLS targets
+    verify finite phase-signature, Boolean checker, and algebraic-ring certificates whose
+    interpretation as constructed Hilbert-space QLS/POA arrays, SameRay cardinalities, or
+    IsMCISQLS witnesses over the ambient exact number fields requires a separate argument
+    outside the compared Lean statements. Open problems explicitly preserved: QLS(7)
+    {37..40, 42} (numerical only), 5 sporadic MCISQLS exceptions {5, 12, 15, 20, 32},
+    non-symmetric MCIQLS(6), and MCOQLS(d < 64).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -123,7 +176,9 @@ review:
   status: "self-assessed"
   notes: >-
     Independent preprint (0TH-2026-023, v2.1.0); not externally peer-reviewed. All 31
-    Palomar targets and 48 audited declarations pass all 6 independent Lean 4.35.0 kernels
-    plus a live tamper-injecting negative comparator gate, 10 additional polyglot engines,
-    CBMC bounded model checking, 12/12 Python oracle mutation kill, and 1,000/1,000
-    zero-padding hardening checks.
+    Palomar targets and 48 audited declarations are checked in the repository's own
+    Lean 4.35.0 CI (lake build, VerifyAxioms.lean, leanchecker, local multi-checker CI,
+    and a tamper-injecting negative comparator gate) alongside 10 additional polyglot
+    engines, CBMC bounded model checking, 12/12 Python oracle mutation kill, and
+    1,000/1,000 zero-padding hardening checks, distinct from Palomar's own recorded
+    verification run.
